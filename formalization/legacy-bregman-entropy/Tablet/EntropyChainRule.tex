@@ -1,0 +1,92 @@
+\begin{lemma}[Finite-family chain rule and random-order averaging]
+Let $(X_i)_{i\in I}$ be a finite family of finite-valued random variables on
+a finite probability space, with $X_i$ taking values in a finite set $A_i$.
+For an ordering $i_1,\dots,i_m$ of $I$,
+\[
+  \Ent((X_i)_{i\in I})
+  =
+  \sum_{a=1}^m
+    \Ent\bigl(X_{i_a}\mid X_{i_1},\dots,X_{i_{a-1}}\bigr).
+\]
+Consequently, if an ordering $\Pi=(\Pi_1,\dots,\Pi_m)$ of $I$ is sampled
+independently of the underlying probability space, with any probability law
+$q$ on the finite set of orderings of $I$, then
+\[
+  \Ent((X_i)_{i\in I})
+  =
+  \sum_{\pi}
+    q(\pi)
+    \sum_{a=1}^m
+      \Ent\bigl(X_{\pi_a}\mid X_{\pi_1},\dots,X_{\pi_{a-1}}\bigr),
+\]
+where the outer sum ranges over all orderings $\pi$ of $I$.
+\end{lemma}
+\begin{proof}
+First prove the two-variable identity.  Let $Y$ and $Z$ be finite-valued
+random variables.  Expanding the definition of entropy from
+\noderef{FiniteEntropy} gives
+\[
+  \Ent(Y,Z)
+  =
+  -\sum_{y,z}\Prob{Y=y,\ Z=z}\log\Prob{Y=y,\ Z=z}.
+\]
+Terms with $\Prob{Y=y,\ Z=z}=0$ contribute zero.  On a nonzero joint fiber,
+$\Prob{Y=y}$ is also nonzero and the conditional fiber probability used in
+\noderef{ConditionalEntropy} is
+\[
+  \Prob{Z=z\mid Y=y}
+  =
+  \frac{\Prob{Y=y,\ Z=z}}{\Prob{Y=y}}.
+\]
+Thus
+$\Prob{Y=y,\ Z=z}=\Prob{Y=y}\Prob{Z=z\mid Y=y}$ on every nonzero joint
+fiber.  Splitting the logarithm of this product gives
+\[
+  -\Prob{Y=y,\ Z=z}\log\Prob{Y=y,\ Z=z}
+  =
+  -\Prob{Y=y,\ Z=z}\log\Prob{Y=y}
+  -
+  \Prob{Y=y,\ Z=z}\log\Prob{Z=z\mid Y=y}.
+\]
+After summing over $z$, the first part is
+$-\Prob{Y=y}\log\Prob{Y=y}$, and summing over $y$ gives $\Ent(Y)$.  The
+second part is exactly the weighted conditional-entropy contribution
+$\Prob{Y=y}\Ent(Z\mid Y=y)$ from \noderef{ConditionalEntropy}; summing over
+$y$ gives $\Ent(Z\mid Y)$.  Hence
+\[
+  \Ent(Y,Z)=\Ent(Y)+\Ent(Z\mid Y).
+\]
+
+Now fix an ordering $i_1,\dots,i_m$ of $I$.  Apply the two-variable identity
+with
+\[
+  Y=(X_{i_1},\dots,X_{i_{a-1}})
+  \quad\text{and}\quad
+  Z=X_{i_a}
+\]
+for $a=1,\dots,m$.  Inductively, after revealing the first $a$ variables in
+the ordering,
+\[
+  \Ent(X_{i_1},\dots,X_{i_a})
+  =
+  \sum_{b=1}^a
+    \Ent\bigl(X_{i_b}\mid X_{i_1},\dots,X_{i_{b-1}}\bigr).
+\]
+The case $a=0$ is the entropy of the unique empty tuple and the empty sum;
+the induction step is precisely the two-variable identity applied to the
+previous tuple and the next variable.  Taking $a=m$ gives the displayed
+identity because $(i_1,\dots,i_m)$ lists every element of $I$, so the final
+tuple is the whole family $(X_i)_{i\in I}$ up to the chosen coordinate order.
+
+For the averaged assertion, the pointwise identity just proved holds for
+each ordering $\pi$ separately.  Multiply the equality for $\pi$ by its
+probability $q(\pi)$ and sum over the finite set of orderings.  The left side
+is independent of $\pi$, so it factors as
+\[
+  \Ent((X_i)_{i\in I})\sum_\pi q(\pi)=\Ent((X_i)_{i\in I}),
+\]
+since $q$ is a probability law.  The right side is exactly the displayed
+average of the ordered conditional-entropy sums.  Independence is the reason
+the law $q$ of the random ordering is an external weighting and does not
+change the distribution of the random variables themselves.
+\end{proof}

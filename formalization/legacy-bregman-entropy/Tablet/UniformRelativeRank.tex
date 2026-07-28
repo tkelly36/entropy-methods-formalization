@@ -1,0 +1,13 @@
+\begin{lemma}[Uniform relative rank]
+Let $I$ be a finite set, let $i\in T\subseteq I$, and choose an ordering of
+$I$ uniformly at random.  The number of elements of $T$ which occur at or
+after $i$ is uniform on $\{1,\dots,|T|\}$.
+\end{lemma}
+\begin{proof}
+The relative ordering induced on $T$ is uniform because every ordering of
+$T$ has the same number of extensions to an ordering of $I$.  Therefore the
+position of the distinguished element $i$ inside that induced ordering is
+uniform on $\{1,\dots,|T|\}$.  If the position from the beginning is $a$,
+then the number of elements of $T$ at or after $i$ is $|T|-a+1$; this
+reverses the same finite interval and hence is also uniform.
+\end{proof}

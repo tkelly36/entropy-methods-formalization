@@ -1,0 +1,15 @@
+\begin{lemma}[Uniform entropy]
+Let $X$ be a finite-valued random variable whose distribution is uniform on a
+nonempty finite set $S$: for every $s\in S$,
+$\Prob{X=s}=1/|S|$.  Then
+\[
+  \Ent(X)=\log |S|.
+\]
+\end{lemma}
+\begin{proof}
+SKETCH:
+Using \noderef{FiniteEntropy}, each of the $|S|$ summands is
+$-(1/|S|)\log(1/|S|)$.  Since $S$ is nonempty, $|S|>0$, and
+$\log(1/|S|)=-\log |S|$.  Summing the $|S|$ equal terms gives
+$\log |S|$.
+\end{proof}

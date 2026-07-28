@@ -25,7 +25,9 @@ is its public mirror.
 ## Organization
 
 - `paper/` contains the self-contained three-section source manuscript.
-- `formalization/` will contain the buildable Lean/Trellis artifact.
+- `formalization/` will contain the buildable Lean/Trellis artifact; its
+  `legacy-bregman-entropy/` subdirectory preserves the stopped, superseded
+  tablet as an explicitly non-buildable migration reference.
 - `PROJECT_BRIEF.md` fixes the target registry and exact asymptotic interface.
 - `TRELLIS_HUMAN_INPUT.md` records the formalization hierarchy and soundness
   policy.

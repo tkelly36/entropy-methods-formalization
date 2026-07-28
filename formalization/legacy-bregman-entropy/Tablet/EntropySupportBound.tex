@@ -1,0 +1,15 @@
+\begin{lemma}[Support bound]
+Let $X$ be a random variable taking values in a nonempty finite set $S$.
+Then
+\[
+  \Ent(X)\leq \log |S|.
+\]
+\end{lemma}
+\begin{proof}
+SKETCH:
+By \noderef{FiniteEntropy}, the entropy is the finite sum
+$-\sum_s p_X(s)\log p_X(s)$.  Compare the distribution of $X$ with the
+uniform distribution on $S$.  Nonnegativity of relative entropy gives
+$0\leq \sum_s p_X(s)\log(p_X(s)/(1/|S|))$, which rearranges to the displayed
+upper bound.
+\end{proof}

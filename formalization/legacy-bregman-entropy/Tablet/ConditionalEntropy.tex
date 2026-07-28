@@ -1,0 +1,11 @@
+\begin{definition}
+Let $X\colon\Omega\to S$ and $Y\colon\Omega\to T$ be finite-valued random
+variables on a finite probability space.  The conditional entropy of $X$
+given $Y$ is
+\[
+  \Ent(X\mid Y)=\sum_{t\in T}\Prob{Y=t}\Ent(X\mid Y=t),
+\]
+where values $t$ with $\Prob{Y=t}=0$ contribute zero, and on a nonzero fiber
+the conditional distribution is obtained by dividing
+$\Prob{X=s,\;Y=t}$ by $\Prob{Y=t}$.
+\end{definition}

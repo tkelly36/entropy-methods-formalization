@@ -1,0 +1,18 @@
+\begin{lemma}[Conditional support bound]
+Let $X$ and $Y$ be finite-valued random variables.  Suppose that, after
+conditioning on $Y=t$, the conditional range of $X$ has at most $m(t)$
+elements, with $m(t)>0$.  Then
+\[
+  \Ent(X\mid Y)\leq \Expect{\log m(Y)}
+  =\sum_t \Prob{Y=t}\log m(t).
+\]
+\end{lemma}
+\begin{proof}
+SKETCH:
+For each value $t$ with $\Prob{Y=t}>0$, apply the support bound
+\noderef{EntropySupportBound} to the conditional distribution on the fiber
+$Y=t$.  The entropy of that conditional distribution is at most
+$\log m(t)$.  Values of $t$ with probability zero contribute zero by
+\noderef{ConditionalEntropy}.  Multiplying by $\Prob{Y=t}$ and summing over
+$t$ gives the claimed expectation bound.
+\end{proof}

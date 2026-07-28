@@ -1,0 +1,31 @@
+\begin{theorem}[Br\'egman--Minc]
+For every $n\times n$ zero--one matrix $A$ with row sums
+$r_1,\dots,r_n$,
+\[
+  \operatorname{per}(A)\leq \prod_{i=1}^n (r_i!)^{1/r_i},
+\]
+with the right-hand side interpreted as zero if some $r_i=0$.
+\end{theorem}
+\begin{proof}
+SKETCH:
+If the set $\mathcal S(A)$ of supported permutations is empty, then the
+permanent is zero and the inequality is immediate.  Otherwise every row
+sum $r_i$ is positive.  Choose $\sigma$ uniformly from $\mathcal S(A)$ and
+independently choose a uniform random ordering of the rows.  The entropy of
+the uniformly chosen $\sigma$ is $\log|\mathcal S(A)|$ by
+\noderef{UniformEntropy}.  Revealing the values of $\sigma$ in the random
+row order and applying the chain rule \noderef{EntropyChainRule} together
+with the conditional support bound \noderef{ConditionalEntropySupportBound}
+gives
+\[
+  \log|\mathcal S(A)|\leq \sum_i \Expect{\log N_i},
+\]
+where $N_i$ is the number of admissible columns in row $i$ still unused when
+row $i$ is revealed.  For fixed $\sigma$ and $i$, the columns in row $i$
+correspond through $j\mapsto \sigma^{-1}(j)$ to a set of exactly $r_i$ rows
+containing $i$, and \noderef{UniformRelativeRank} says that $N_i$ is uniform
+on $\{1,\dots,r_i\}$.  Therefore
+$\Expect{\log N_i}=(1/r_i)\log(r_i!)$.  Summing over $i$ gives
+$\log|\mathcal S(A)|\leq \sum_i (1/r_i)\log(r_i!)$, and exponentiating gives
+the stated product bound.
+\end{proof}

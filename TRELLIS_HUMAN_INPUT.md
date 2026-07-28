@@ -45,6 +45,28 @@ Build reusable modules in this order:
 Keep Section 1 independent of matrices and hypergraphs. Keep Section 2
 independent of the Luria-specific hypergraph interfaces.
 
+## Legacy Bregman migration reference
+
+The superseded Bregman-only tablet is preserved under
+`migration/legacy-bregman-entropy/Tablet` at archive commit `cd42df3`.
+Consult it before rebuilding the finite-family chain rule, random-order
+averaging, uniform relative rank, conditional support bound, and induced-law
+interfaces. In particular, `EntropyChainRule.tex` contains a useful complete
+natural-language proof plan, while `UniformRelativeRank` and
+`ConditionalEntropySupportBound` had passed correspondence and
+substantiveness in the old run.
+
+This archive used an older random-variable-on-a-sample-space interface, while
+the active project uses `FiniteProbabilityLaw`. Adapt arguments to the active
+definitions; do not import or copy declarations unchanged. The archived Lean
+theorem files contain `sorry` and the archive approves no axioms. The current
+`paper/main.tex` remains the correspondence source of truth.
+
+Do not port the archived `FiniteProbability`, `FiniteEntropy`, or
+`ConditionalEntropy` declarations; the active law-based API supersedes them.
+Do not port the old `BregmanMinc.lean` statement, whose `if`-packaged zero-row
+case conflicts with the source manuscript's explicit branch structure.
+
 ## Exact asymptotics
 
 The main Luria target is the eventual-ε theorem in the source note. Do not
