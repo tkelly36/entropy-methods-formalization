@@ -1,0 +1,661 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{mystyle}
+
+\newcommand{\Ent}{\mathrm{H}}
+\newcommand{\Law}{\mathcal{L}}
+\newcommand{\DKL}[2]{D_{\mathrm{KL}}\!\left(#1\,\middle\|\,#2\right)}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\PM}{\operatorname{PM}}
+\newcommand{\e}{\mathrm{e}}
+
+\begin{document}
+
+\title{Finite Entropy Methods for Matchings}
+\author{Formalization source note}
+\date{}
+
+\begin{abstract}
+  We develop a reusable finite entropy library and apply it to two counting
+  theorems.  The first application is Radhakrishnan's entropy proof of the
+  Br\'egman--Minc permanent bound.  The second is Luria's asymptotic upper
+  bound for perfect matchings in regular uniform hypergraphs with small
+  codegrees.  All logarithms are natural.  Every asymptotic hypothesis and
+  conclusion in the final theorem is written with explicit quantifiers.
+\end{abstract}
+
+\maketitle
+
+This note is an independently written formalization interface.  Its entropy
+definitions and elementary results follow Samotij~\cite{Sa26}; the proofs in
+Sections~2 and~3 follow Radhakrishnan~\cite{Ra97} and
+Luria~\cite{Lu17}, respectively.
+
+\section{Finite entropy}
+
+\subsection{Probability laws and entropy}
+
+Throughout this section, every type and every probability space is finite.
+For a finite nonempty set $S$, a \emph{probability law} on $S$ is a function
+$p\colon S\to\mathbb R$ such that $p(s)\geq0$ for every $s$ and
+$\sum_{s\in S}p(s)=1$.  If $X$ is an $S$-valued random variable, its law is
+$p_X(s)=\Prob{X=s}$.  This formulation permits the Lean development to use
+either finite probability spaces or Mathlib's finite probability-mass
+functions without changing the statements below.
+
+\begin{definition}[Entropy]\label{def:entropy}
+  The entropy in nats of a finite-valued random variable $X$ is
+  \[
+    \Ent(X)\coloneqq-\sum_s p_X(s)\log p_X(s),
+  \]
+  with $0\log0=0$.
+\end{definition}
+
+\begin{proposition}[Range bound]\label{prop:entropy-range-bound}
+  If $X$ takes values in a nonempty finite set $S$, then
+  \[
+    0\leq \Ent(X)\leq\log|S|.
+  \]
+  Equality holds in the upper bound if and only if $p_X(s)=1/|S|$ for every
+  $s\in S$.  In particular, a uniform random element of $S$ has entropy
+  $\log|S|$.
+\end{proposition}
+
+\begin{proof}
+  Nonnegativity follows term by term because $-p\log p\geq0$ for
+  $p\in[0,1]$.  For the upper bound, apply
+  Theorem~\ref{thm:relative-entropy-nonnegative} below to the law of $X$ and
+  the uniform law on $S$, then use Lemma~\ref{lem:entropy-relative-uniform}.
+  The equality condition in relative entropy gives the stated equality
+  condition here.
+\end{proof}
+
+\subsection{Conditional entropy and the chain rule}
+
+For a pair $(X,Y)$ with joint mass $p_{X,Y}$, define, whenever $p_Y(y)>0$,
+\[
+  p_{X\mid y}(x)=\frac{p_{X,Y}(x,y)}{p_Y(y)}.
+\]
+On a null fiber $p_Y(y)=0$, set $p_{X\mid y}(x)=0$ for every $x$.  This
+choice is harmless because the fiber is multiplied by $p_Y(y)$ below, and it
+fixes a total convention suitable for Lean.
+
+\begin{definition}[Conditional entropy]\label{def:conditional-entropy}
+  The conditional entropy of $X$ given $Y$ is
+  \[
+    \Ent(X\mid Y)
+      \coloneqq\sum_y p_Y(y)\left(-\sum_x
+        p_{X\mid y}(x)\log p_{X\mid y}(x)\right).
+  \]
+  Conditioning on a finite tuple means conditioning on the corresponding
+  product-valued random variable.
+\end{definition}
+
+\begin{proposition}[Conditional range bound]
+  \label{prop:conditional-entropy-range-bound}
+  Suppose that for every nonnull value $y$ of $Y$, the conditional support
+  of $X$ is contained in a nonempty finite set $S_y$.  Then
+  \[
+    \Ent(X\mid Y)\leq\sum_y p_Y(y)\log|S_y|
+      =\Expect{\log|S_Y|}.
+  \]
+\end{proposition}
+
+\begin{proof}
+  Apply Proposition~\ref{prop:entropy-range-bound} to the conditional law on
+  each nonnull fiber and average with weights $p_Y(y)$.  Null fibers
+  contribute zero.
+\end{proof}
+
+\begin{lemma}[Two-variable chain rule]\label{lem:entropy-pair-chain-rule}
+  For all finite-valued $X$ and $Y$,
+  \[
+    \Ent(X,Y)=\Ent(Y)+\Ent(X\mid Y).
+  \]
+\end{lemma}
+
+\begin{proof}
+  On every nonnull fiber,
+  $p_{X,Y}(x,y)=p_Y(y)p_{X\mid y}(x)$.  Expand the entropy of the joint law,
+  split the logarithm of this product, and sum first over $x$.  Null fibers
+  contribute zero on both sides.
+\end{proof}
+
+\begin{theorem}[Finite chain rule]\label{thm:entropy-chain-rule}
+  For a finite sequence $X_1,\ldots,X_m$,
+  \[
+    \Ent(X_1,\ldots,X_m)
+      =\sum_{i=1}^m \Ent(X_i\mid X_1,\ldots,X_{i-1}).
+  \]
+  The equality remains valid after averaging over any independently sampled
+  random ordering of the indices.
+\end{theorem}
+
+\begin{proof}
+  Apply Lemma~\ref{lem:entropy-pair-chain-rule} inductively to the successive
+  prefixes.  For the second assertion, apply the first assertion pointwise to
+  every ordering and average the resulting finite collection of equalities.
+\end{proof}
+
+\begin{proposition}[Deterministic maps do not increase entropy]
+  \label{prop:entropy-deterministic-map}
+  If $Y=f(X)$ for a function $f$, then $\Ent(Y)\leq\Ent(X)$.
+  If there is also a function $g$ with $X=g(Y)$ almost surely, then
+  $\Ent(X)=\Ent(Y)$.
+\end{proposition}
+
+\begin{proof}
+  Since $Y$ is determined on every fiber of $X$, we have
+  $\Ent(Y\mid X)=0$.  The two-variable chain rule gives
+  \[
+    \Ent(X)=\Ent(X,Y)=\Ent(Y)+\Ent(X\mid Y)\geq\Ent(Y).
+  \]
+  If $X$ is also determined by $Y$, then $\Ent(X\mid Y)=0$, yielding
+  equality.
+\end{proof}
+
+\subsection{Relative entropy}
+
+For probability laws $q$ and $p$ on the same finite set, write $q\ll p$ when
+$p(s)=0$ implies $q(s)=0$.
+
+\begin{definition}[Relative entropy]\label{def:relative-entropy}
+  If $q\ll p$, define
+  \[
+    \DKL{q}{p}\coloneqq
+      \sum_{s:q(s)>0}q(s)\log\frac{q(s)}{p(s)}.
+  \]
+\end{definition}
+
+\begin{definition}[Cross-entropy]\label{def:cross-entropy}
+  If $\Law(X)\ll\Law(Y)$ and $X,Y$ take values in the same finite set, define
+  \[
+    \Ent(X;Y)\coloneqq-\sum_s p_X(s)\log p_Y(s).
+  \]
+\end{definition}
+
+\begin{lemma}[Cross-entropy identity]\label{lem:relative-cross-entropy}
+  Under the hypotheses of Definition~\ref{def:cross-entropy},
+  \[
+    \DKL{\Law(X)}{\Law(Y)}=\Ent(X;Y)-\Ent(X).
+  \]
+\end{lemma}
+
+\begin{proof}
+  Restrict the sum to the support of $X$ and expand
+  $\log(p_X(s)/p_Y(s))$ as $\log p_X(s)-\log p_Y(s)$.
+\end{proof}
+
+\begin{theorem}[Nonnegativity of relative entropy]
+  \label{thm:relative-entropy-nonnegative}
+  If $q\ll p$, then $\DKL{q}{p}\geq0$.  Equality holds if and only if $q=p$.
+\end{theorem}
+
+\begin{proof}
+  For $u>0$, $\log u\geq1-u^{-1}$, with equality only at $u=1$.
+  Consequently,
+  \[
+    \DKL{q}{p}
+      \geq\sum_{s:q(s)>0}(q(s)-p(s))
+      \geq\sum_s q(s)-\sum_s p(s)=0.
+  \]
+  Equality forces $p(s)=q(s)$ on the support of $q$, and also forces $p$ to
+  give zero mass outside that support.  Thus $p=q$.  The converse is
+  immediate.
+\end{proof}
+
+\begin{lemma}[Entropy relative to the uniform law]
+  \label{lem:entropy-relative-uniform}
+  Let $U_S$ be the uniform law on a nonempty finite set $S$.  For every
+  $S$-valued $X$,
+  \[
+    \Ent(X)=\log|S|-\DKL{\Law(X)}{U_S}.
+  \]
+\end{lemma}
+
+\begin{proof}
+  The cross-entropy $\Ent(X;U_S)$ equals $\log|S|$.  Substitute this into
+  Lemma~\ref{lem:relative-cross-entropy}.
+\end{proof}
+
+\begin{lemma}[Entropy defect as relative entropy]
+  \label{lem:subadditivity-relative-entropy}
+  For finite-valued $X_1,\ldots,X_m$, let
+  $X_1\otimes\cdots\otimes X_m$ denote the product law with the same
+  marginals.  Then
+  \[
+    \sum_{i=1}^m\Ent(X_i)-\Ent(X_1,\ldots,X_m)
+      =\DKL{\Law(X_1,\ldots,X_m)}
+              {\Law(X_1)\otimes\cdots\otimes\Law(X_m)}.
+  \]
+\end{lemma}
+
+\begin{proof}
+  Expand the relative entropy.  On the support of the joint law, the
+  denominator is the product of the marginal masses.  Distribute the
+  logarithm across this product and sum each marginal term over all other
+  coordinates.
+\end{proof}
+
+\begin{theorem}[Data processing]\label{thm:data-processing}
+  Suppose $q\ll p$ are laws on a finite set $S$ and $T\colon S\to R$ is a
+  function to another finite set.  For the pushforward laws,
+  \[
+    \DKL{T_*q}{T_*p}\leq\DKL{q}{p}.
+  \]
+\end{theorem}
+
+\begin{proof}
+  Decompose both laws over the fibers of $T$.  Applying the two-variable
+  chain-rule expansion for relative entropy gives
+  \[
+    \DKL{q}{p}-\DKL{T_*q}{T_*p}
+      =\sum_{r:T_*q(r)>0}T_*q(r)
+        \DKL{q(\,\cdot\mid T=r)}{p(\,\cdot\mid T=r)}.
+  \]
+  Each term is nonnegative by
+  Theorem~\ref{thm:relative-entropy-nonnegative}.  Fibers of zero $q$-mass
+  contribute zero under the fixed null-fiber convention.
+\end{proof}
+
+\subsection{Conditioning and subadditivity}
+
+Two variables $X,Y$ are independent when their joint law is the product of
+their marginals.  Variables $X,Z$ are conditionally independent given $Y$
+when, on every nonnull fiber $Y=y$, their conditional joint law is the
+product of their conditional marginals.
+
+\begin{theorem}[Conditioning reduces entropy]
+  \label{thm:conditioning-reduces-entropy}
+  For finite-valued $X,Y,Z$,
+  \[
+    \Ent(X\mid Y,Z)\leq\Ent(X\mid Y)\leq\Ent(X).
+  \]
+  Equality holds in the second inequality exactly when $X$ and $Y$ are
+  independent.  Equality holds in the first exactly when $X$ and $Z$ are
+  conditionally independent given $Y$.
+\end{theorem}
+
+\begin{proof}
+  Expanding Lemma~\ref{lem:subadditivity-relative-entropy} for two variables
+  yields
+  \[
+    \Ent(X)-\Ent(X\mid Y)
+      =\DKL{\Law(X,Y)}{\Law(X)\otimes\Law(Y)}.
+  \]
+  Apply nonnegativity and its equality case.  Apply the same identity on
+  each nonnull fiber $Y=y$ to $(X,Z)$ and average with weights $p_Y(y)$.
+  This gives the first inequality and exactly the stated conditional
+  equality criterion.
+\end{proof}
+
+\begin{theorem}[Subadditivity]\label{thm:entropy-subadditivity}
+  For finite-valued $X_1,\ldots,X_m$,
+  \[
+    \Ent(X_1,\ldots,X_m)\leq\sum_{i=1}^m\Ent(X_i).
+  \]
+  Equality holds if and only if the variables are mutually independent.
+\end{theorem}
+
+\begin{proof}
+  Combine Lemma~\ref{lem:subadditivity-relative-entropy} with nonnegativity
+  of relative entropy.  Its equality case says precisely that the joint law
+  is the product of the marginals.
+\end{proof}
+
+\begin{theorem}[Conditional subadditivity]
+  \label{thm:conditional-entropy-subadditivity}
+  For finite-valued $X_1,\ldots,X_m,Y$,
+  \[
+    \Ent(X_1,\ldots,X_m\mid Y)
+      \leq\sum_{i=1}^m\Ent(X_i\mid Y).
+  \]
+  Equality holds if and only if the $X_i$ are conditionally independent
+  given $Y$.
+\end{theorem}
+
+\begin{proof}
+  Apply Theorem~\ref{thm:entropy-subadditivity} on every nonnull fiber of
+  $Y$ and average.  Equality of the average of nonnegative defects is
+  equivalent to equality on every positive-mass fiber.
+\end{proof}
+
+\subsection{Binary entropy}
+
+\begin{definition}[Binary entropy]\label{def:binary-entropy}
+  For $p\in[0,1]$, define
+  \[
+    h(p)=\Ent(\Ber(p))=-p\log p-(1-p)\log(1-p).
+  \]
+\end{definition}
+
+\begin{theorem}[Binomial lower-tail estimate]
+  \label{thm:binary-entropy-binomial-tail}
+  If $n\geq1$ and $0\leq r\leq n/2$, then
+  \[
+    \sum_{j=0}^{r}\binom nj
+      \leq\exp\!\left(nh(r/n)\right).
+  \]
+\end{theorem}
+
+\begin{proof}
+  Let $(X_1,\ldots,X_n)$ be the indicator vector of a uniformly chosen
+  subset of $[n]$ having size at most $r$, and let $\Sigma$ be the number of
+  such subsets.  Uniformity and subadditivity give
+  \[
+    \log\Sigma=\Ent(X_1,\ldots,X_n)
+      \leq\sum_{i=1}^n h(\Expect{X_i}).
+  \]
+  Symmetry and the bound on the subset size give
+  $\Expect{X_i}\leq r/n$.  Since
+  $h'(p)=\log((1-p)/p)$ on $(0,1)$, $h$ is increasing on $[0,1/2]$.
+  Hence every summand is at most $h(r/n)$; exponentiating proves the claim.
+\end{proof}
+
+\section{The entropy proof of Br\'egman's theorem}
+
+\subsection{The randomised chain rule}
+
+For finite sets $A,I$, a nonempty family $\mathcal X\subseteq A^I$, an
+ordering $\prec$ of $I$, and $x\in\mathcal X$, put
+\[
+  A_i^{\prec,x}
+    =\{y_i:y\in\mathcal X\text{ and }y_j=x_j\text{ for every }j\prec i\}.
+\]
+
+\begin{lemma}[Randomised chain rule]\label{lem:randomised-chain-rule}
+  If $\prec$ is any random ordering of $I$, independent of a uniform random
+  $x\in\mathcal X$, then
+  \[
+    \log|\mathcal X|
+      \leq\sum_{i\in I}\Expect{\log|A_i^{\prec,x}|}.
+  \]
+\end{lemma}
+
+\begin{proof}
+  Fix an ordering.  Apply the chain rule to the coordinate vector of the
+  uniform random element $x$.  On a fiber determined by the earlier
+  coordinates, coordinate $i$ has support contained in
+  $A_i^{\prec,x}$, so Proposition~\ref{prop:entropy-range-bound} bounds its
+  conditional entropy by $\log|A_i^{\prec,x}|$.  Sum over $i$, then average
+  the resulting inequality over the independent ordering.  The entropy of
+  the uniform vector is $\log|\mathcal X|$.
+\end{proof}
+
+\begin{lemma}[Uniform relative rank]\label{lem:uniform-relative-rank}
+  Let $i\in T\subseteq I$ and choose an ordering of the finite set $I$
+  uniformly.  The number of elements of $T$ that occur at or after $i$ is
+  uniform on $\{1,\ldots,|T|\}$.
+\end{lemma}
+
+\begin{proof}
+  Restricting a uniformly random ordering of $I$ to $T$ gives a uniformly
+  random ordering of $T$.  The rank of the distinguished element $i$ is
+  therefore uniform; reversing the rank gives the claimed variable.
+\end{proof}
+
+\subsection{The permanent bound}
+
+Let $A=(a_{ij})_{i,j\in[n]}$ be a zero--one matrix.  Write
+$R_i=\{j:a_{ij}=1\}$ and $r_i=|R_i|$.  Let $\mathcal S(A)$ be the set of
+permutations $\sigma$ of $[n]$ for which $\sigma(i)\in R_i$ for every $i$.
+Thus $|\mathcal S(A)|=\operatorname{per}(A)$.
+
+\begin{theorem}[Br\'egman--Minc]\label{thm:bregman-minc}
+  The following two assertions hold for every finite zero--one square
+  matrix $A$.
+  \begin{enumerate}[(i)]
+    \item If some row sum $r_i$ is zero, then
+      $\operatorname{per}(A)=0$.
+    \item If every $r_i$ is positive, then
+      \[
+        \operatorname{per}(A)
+          \leq\prod_{i=1}^n(r_i!)^{1/r_i}.
+      \]
+  \end{enumerate}
+  The Lean interface must keep these cases separate, so it never forms the
+  expression $1/0$.
+\end{theorem}
+
+\begin{proof}
+  A zero row rules out every supported permutation, proving (i).  For (ii),
+  the assertion is immediate if $\mathcal S(A)$ is empty.  Otherwise choose
+  $\sigma$ uniformly from $\mathcal S(A)$ and independently choose a
+  uniformly random ordering of the rows.  Reveal $\sigma(j)$ in that order.
+  When row $i$ is reached, let $N_i$ be the number of columns in $R_i$ not
+  used by previously revealed rows.  The randomised chain rule gives
+  \[
+    \log|\mathcal S(A)|\leq\sum_{i=1}^n\Expect{\log N_i}.
+  \]
+
+  Fix $\sigma$ and $i$.  The map $j\mapsto\sigma^{-1}(j)$ sends $R_i$ to a
+  set $T_i(\sigma)$ of $r_i$ rows containing $i$.  A column $j\in R_i$ is
+  still available precisely when $\sigma^{-1}(j)$ occurs at or after $i$.
+  Lemma~\ref{lem:uniform-relative-rank} therefore makes $N_i$, conditional
+  on $\sigma$, uniform on $\{1,\ldots,r_i\}$.  Hence
+  \[
+    \Expect{\log N_i\mid\sigma}
+      =\frac1{r_i}\sum_{s=1}^{r_i}\log s
+      =\frac{\log(r_i!)}{r_i}.
+  \]
+  Sum over $i$ and exponentiate.
+\end{proof}
+
+\section{Luria's hypergraph matching bound}
+
+\subsection{Finite hypergraphs and the quantified asymptotic statement}
+
+For this section, a finite hypergraph is a pair $H=(V,E)$ with $V$ finite
+and $E$ a set of subsets of $V$.  It is $k$-uniform if every edge has
+cardinality $k$, and $d$-regular if every vertex belongs to exactly $d$
+edges.  For distinct vertices $u,v$, their codegree is
+\[
+  \deg_H(u,v)=|\{f\in E:u,v\in f\}|,
+\]
+and $\Delta_2(H)$ is the maximum codegree, with value zero when $|V|<2$.
+A perfect matching is a subset of pairwise disjoint edges whose union is
+$V$.  Write $\PM(H)$ for the finite set of perfect matchings and
+$M(H)=|\PM(H)|$.
+
+The following is Theorem~3.1 of Luria~\cite{Lu17}, with the notation changed
+as requested: $k$ is the uniformity and $d$ is the degree.  Its
+eventual-$\varepsilon$ conclusion is the precise meaning of the paper's
+$o(1)$ notation.
+
+\begin{theorem}[Luria]\label{thm:luria-perfect-matchings}
+  Fix an integer $k\geq2$.  For every $m\in\mathbb N$, let $H_m$ be a
+  $k$-uniform, $d_m$-regular hypergraph on $n_m\geq1$ vertices, and put
+  $\Delta_m=\Delta_2(H_m)$.  Suppose
+  \[
+    d_m\longrightarrow\infty
+    \qquad\text{and}\qquad
+    \frac{\Delta_m}{d_m}\longrightarrow0.
+  \]
+  Then, for every real $\varepsilon>0$, for all sufficiently large $m$,
+  \[
+    M(H_m)
+      \leq
+      \exp\!\left(
+        \frac{n_m}{k}
+        \bigl(\log d_m-(k-1)+\varepsilon\bigr)
+      \right).
+  \]
+  All natural numbers in this formula are coerced to real numbers.  This is
+  equivalent to
+  \[
+    M(H_m)\leq
+      \left((1+o(1))\frac{d_m}{\e^{k-1}}\right)^{n_m/k}.
+  \]
+\end{theorem}
+
+\subsection{Bad edges and available choices}
+
+Fix a $k$-uniform $d$-regular $H=(V,E)$ with $|V|=n$, maximum codegree
+$\Delta$, and a perfect matching $X$.  For $v\in V$, let $X_v$ be the edge
+of $X$ containing $v$.  Call $f\in E$ \emph{bad for $X$} if
+$|f\cap e|>1$ for some $e\in X$; write $E_X^B$ for the bad edges and
+$E_{X,v}^B=\{f\in E_X^B:v\in f\}$.
+
+\begin{lemma}[Bad-edge count]\label{lem:luria-bad-edges}
+  With the preceding notation,
+  \[
+    |E_X^B|\leq\frac nk\binom{k}{2}\Delta
+    \qquad\text{and}\qquad
+    \sum_{v\in V}|E_{X,v}^B|
+      \leq n\binom{k}{2}\Delta.
+  \]
+\end{lemma}
+
+\begin{proof}
+  A perfect matching has $n/k$ edges.  For each $e\in X$ and each pair of
+  vertices in $e$, at most $\Delta$ edges of $H$ contain that pair.  Every
+  bad edge is counted at least once, which proves the first bound.  Every
+  bad edge has $k$ vertices, so double-counting its incidences with vertices
+  and applying the first bound proves the second.
+\end{proof}
+
+Assign independent uniform priorities $\alpha_v\in[0,1]$ and expose vertices
+in decreasing priority order.  Ties form a null set and may be resolved by
+any fixed rule.  Given $X$ and the values exposed before $v$, let $N_v$ be
+the number of edges that remain possible as the value of $X_v$.  Put
+$N_v=1$ when another vertex of $X_v$ has already been exposed; this makes
+$\log N_v=0$ in that case.
+
+\begin{lemma}[Available-edge bound]\label{lem:luria-availability}
+  Fix $X,v$ and condition on $\alpha_v=t$.  On the event that $v$ is first
+  among the vertices of $X_v$,
+  \[
+    \Expect{N_v\mid X,\alpha_v=t,\ v\text{ first in }X_v}
+      \leq1+|E_{X,v}^B|+d\,t^{k(k-1)}.
+  \]
+  Moreover, conditional on $\alpha_v=t$, the event that $v$ is first in
+  $X_v$ has probability $t^{k-1}$.
+\end{lemma}
+
+\begin{proof}
+  The second assertion says exactly that the other $k-1$ priorities in
+  $X_v$ lie below $t$.  The edge $X_v$ is always possible, and every bad
+  edge through $v$ may be bounded by probability one.  If an edge $f$
+  through $v$ is neither $X_v$ nor bad, the matching edges $X_w$ for
+  $w\in f\setminus\{v\}$ are distinct, disjoint from one another, and
+  disjoint from $X_v$.  All their $k(k-1)$ vertices must have priority below
+  $t$ for $f$ still to be available.  This has probability
+  $t^{k(k-1)}$, independently of the priorities within $X_v$.  Sum the
+  availability indicators and use that at most $d$ edges contain $v$.
+\end{proof}
+
+\subsection{Entropy and the integral estimate}
+
+\begin{lemma}[Entropy integral bound]\label{lem:luria-entropy-integral}
+  Under the preceding hypotheses,
+  \[
+    \log M(H)
+      \leq n\int_0^1 t^{k-1}
+        \log\!\left(1+d\,t^{k(k-1)}+\binom{k}{2}\Delta\right)\,dt,
+  \]
+  whenever $M(H)>0$.
+\end{lemma}
+
+\begin{proof}
+  Choose $X$ uniformly from $\PM(H)$.  The coordinate vector
+  $(X_v)_{v\in V}$ and the matching $X$ determine one another, so
+  Proposition~\ref{prop:entropy-deterministic-map} identifies their
+  entropies.  For each fixed priority vector, use the chain rule on this
+  coordinate vector in its induced order and the conditional support bound
+  to get
+  \[
+    \Ent(X)\leq\sum_{v\in V}\Expect{\log N_v}.
+  \]
+  Average over the priorities and condition first on $X$ and
+  $\alpha_v=t$.  Lemma~\ref{lem:luria-availability} and Jensen's inequality
+  for the concave logarithm give
+  \[
+    \Expect{\log N_v\mid X,\alpha_v=t}
+      \leq t^{k-1}\log\!\left(
+        1+|E_{X,v}^B|+d\,t^{k(k-1)}
+      \right).
+  \]
+  Sum over $v$.  A second application of Jensen gives
+  \begin{align*}
+    \sum_{v\in V}\log\!\left(1+|E_{X,v}^B|+d\,t^{k(k-1)}\right)
+    &\leq n\log\!\left(
+      1+d\,t^{k(k-1)}+\frac1n\sum_v|E_{X,v}^B|
+    \right)\\
+    &\leq n\log\!\left(
+      1+d\,t^{k(k-1)}+\binom{k}{2}\Delta
+    \right),
+  \end{align*}
+  where Lemma~\ref{lem:luria-bad-edges} gives the last inequality.  Finally
+  $\Ent(X)=\log M(H)$ because $X$ is uniform.
+\end{proof}
+
+\begin{lemma}[Luria integral limit]\label{lem:luria-integral-limit}
+  Fix $k\geq2$.  If $d_m\to\infty$ and $\Delta_m/d_m\to0$, then
+  \[
+    k\int_0^1 t^{k-1}
+      \log\!\left(1+d_m t^{k(k-1)}+\binom{k}{2}\Delta_m\right)\,dt
+      -\log d_m
+      \longrightarrow -(k-1).
+  \]
+\end{lemma}
+
+\begin{proof}
+  Since $d_m\to\infty$, we may discard a finite initial segment and assume
+  $d_m>0$.
+  Substitute $u=t^k$ and put
+  \[
+    \eta_m=\frac{1+\binom{k}{2}\Delta_m}{d_m}.
+  \]
+  The hypotheses give $\eta_m\to0$.  The expression on the left, before
+  subtracting $\log d_m$, becomes
+  \[
+    \log d_m+\int_0^1\log(u^{k-1}+\eta_m)\,du.
+  \]
+  Let $\delta_m=\eta_m^{1/(k-1)}$.  For $u\in[0,1]$,
+  \[
+    u^{k-1}\leq u^{k-1}+\eta_m
+      \leq(u+\delta_m)^{k-1}.
+  \]
+  Hence the remaining integral is squeezed between
+  \[
+    (k-1)\int_0^1\log u\,du=-(k-1)
+  \]
+  and
+  \[
+    (k-1)\int_0^1\log(u+\delta_m)\,du
+      =(k-1)\bigl((1+\delta_m)\log(1+\delta_m)
+        -\delta_m\log\delta_m-1\bigr).
+  \]
+  The upper endpoint tends to $-(k-1)$ because $\delta_m\to0$ and
+  $\delta\log\delta\to0$ as $\delta\downarrow0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:luria-perfect-matchings}]
+  Fix $\varepsilon>0$.  If $M(H_m)=0$, the desired inequality is automatic.
+  Otherwise Lemma~\ref{lem:luria-entropy-integral} applies.  By
+  Lemma~\ref{lem:luria-integral-limit}, for all sufficiently large $m$ the
+  integral in that bound is at most
+  \[
+    \frac1k\bigl(\log d_m-(k-1)+\varepsilon\bigr).
+  \]
+  Multiply by $n_m$ and exponentiate.  This proves the quantified eventual
+  conclusion.
+\end{proof}
+
+\subsection{Formalization policy and future extensions}
+
+The definitions in Section~1 are reusable library deliverables and must not
+be hidden in either matching proof.  The two applications may share only
+those accepted entropy and random-ordering interfaces.  No project axiom is
+pre-approved.  In particular, continuous-priority integration, finite
+conditional-independence equality cases, and asymptotic real analysis must be
+proved or reported as genuine blockers.
+
+Future sections may add corollaries of Theorem~\ref{thm:luria-perfect-matchings}
+or the partite setting arising in work of Dai, Divoux, and Kelly.  Those
+extensions are intentionally outside the present target set.
+
+\bibliographystyle{amsabbrv}
+\bibliography{ref}
+
+\end{document}

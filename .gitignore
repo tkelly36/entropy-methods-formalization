@@ -1,0 +1,16 @@
+# LaTeX auxiliary files
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+
+# Lean build products
+formalization/.lake/
+formalization/lake-packages/
+
+# Local system files
+.DS_Store
