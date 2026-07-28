@@ -11,6 +11,11 @@ The explanatory manuscript is independently written from the cited sources.
 The repository links to the papers and does not contain journal or arXiv PDF
 copies.
 
+The authoritative repository is hosted on
+[Georgia Tech GitHub Enterprise](https://github.gatech.edu/tkelly36/entropy-methods-formalization).
+The [GitHub.com repository](https://github.com/tkelly36/entropy-methods-formalization)
+is its public mirror.
+
 ## Sources
 
 - [Wojciech Samotij, *Entropy methods in combinatorics*](https://arxiv.org/abs/2607.24414)
@@ -35,6 +40,6 @@ positive `ε`, the required upper bound holds eventually along every sequence
 whose degrees tend to infinity and whose maximum-codegree/degree ratio tends
 to zero.
 
-The live Trellis viewer will be linked here after the revised project is
-initialized. The completed side-by-side formalization viewer will be added
-under `docs/` once the paper targets close.
+The live [Trellis proof tablet viewer](http://127.0.0.1:3301/trellis/entropy-methods/)
+shows the active supervisor state. The completed side-by-side formalization
+viewer will be added under `docs/` once the paper targets close.
