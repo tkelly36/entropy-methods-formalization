@@ -1,0 +1,51 @@
+\begin{helper}[Direct product-cube firstness probability laws]
+Let \(V\) be a finite set and let \(m:V\to2^V\) be a finite firstness-set
+assignment.  There exists a disintegration stage \(S\) for \(m\), with the
+same explicit product-cube realization as in
+\(\noderef{LuriaFiniteProductPriorityDirectProductCubeDisintegrationStageConstruction}\),
+such that the firstness-conditioned probability operator of \(S\) satisfies
+the following probability-law facts.  For every finite-comparison event
+\(B\),
+\[
+  0\le P^{\mathrm{first}}_{v,t}(B).
+\]
+If
+\[
+  P_{v,t}(F_{v,t})>0,\qquad
+  F_{v,t}=\{\omega:\alpha_\omega(u)<t
+      \text{ for all }u\in m(v),\ u\ne v\},
+\]
+then
+\[
+  P^{\mathrm{first}}_{v,t}(\Omega)=1.
+\]
+Moreover, if a finite-comparison event \(B\) agrees with \(F_{v,t}\) on the
+fiber \(\alpha_v=t\), then in the same positive-mass case
+\[
+  P^{\mathrm{first}}_{v,t}(B)=1.
+\]
+\end{helper}
+\begin{proof}
+Apply
+\(\noderef{LuriaFiniteProductPriorityDirectProductCubeDisintegrationStageConstruction}\)
+to the given finite firstness-set assignment \(m\).  Its statement supplies
+one disintegration stage \(S\) for \(m\), an explicit equivalence between
+the priority sample space of \(S\) and the product cube
+\[
+  \{\alpha:V\to\mathbb R:0\le \alpha(a)\le1
+      \text{ for all }a\in V\},
+\]
+and the coordinate identity identifying the stored priority with the
+corresponding product-cube coordinate.  The same statement also asserts,
+for this very stage \(S\), firstness-conditioned nonnegativity for every
+finite-comparison event, whole-space normalization when
+\(P_{v,t}(F_{v,t})>0\), and concentration on every finite-comparison event
+that agrees with \(F_{v,t}\) on the fiber \(\alpha_v=t\).
+
+These four pieces of data are exactly the four components required in the
+present helper: the product-cube realization, nonnegativity,
+positive-branch normalization of \(\Omega\), and positive-branch
+fiber-firstness concentration.  Therefore the stage supplied by
+\(\noderef{LuriaFiniteProductPriorityDirectProductCubeDisintegrationStageConstruction}\)
+is the required witness.
+\end{proof}

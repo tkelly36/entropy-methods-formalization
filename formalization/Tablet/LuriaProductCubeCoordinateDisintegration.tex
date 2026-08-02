@@ -1,0 +1,63 @@
+\begin{helper}[One-coordinate product-cube disintegration]
+For every coordinate \(v\) and every bounded finite-comparison function
+\(G\), the unconditional product-cube expectation of \(G\) is the integral
+over \(t\in[0,1]\) of the coordinate-section expectation obtained by fixing
+\(\alpha_v=t\).
+\end{helper}
+\begin{proof}
+By \(\noderef{LuriaProductCubeUnconditionalExpectation}\), the left-hand
+side is the integral of \(G\) with respect to the product-cube measure.  By
+\(\noderef{LuriaProductCubeMeasure}\), this measure is the finite product of
+normalized Lebesgue measure on the coordinate intervals.  Since \(G\) is a
+bounded finite-comparison function, \(\noderef{LuriaProductCubeAnalyticFieldFacts}\)
+states that \(G\) is integrable for this product measure.
+
+Split a point \(\omega\in\Omega_V\) into the coordinate
+\(s=\alpha_v(\omega)\in[0,1]\) and the remaining coordinates
+\(\eta\in\Omega_V\) whose \(v\)-coordinate will be overwritten.  The
+transport map
+\[
+  (s,\eta)\longmapsto
+  \bigl(\operatorname{update}(\eta,v,s)\bigr)
+\]
+is the identity on every coordinate different from \(v\) and has
+\(v\)-coordinate equal to \(s\).  Under this coordinate split, the transported
+measure is the product of one-dimensional Lebesgue measure \(ds\) on
+\([0,1]\) and the same remaining product-cube measure in the \(\eta\)
+variables, exactly because \(\noderef{LuriaProductCubeMeasure}\) defines the
+cube measure as a finite coordinate product.  The pulled-back integrand is
+\[
+  (s,\eta)\longmapsto
+  G\bigl(\operatorname{update}(\eta,v,s)\bigr).
+\]
+It is integrable: the coordinate-update map is measurable for the product
+measurable structure, and the absolute integral of this pullback is the
+absolute integral of \(G\) under the above measure-preserving coordinate
+identification, which is finite by the integrability clause of
+\(\noderef{LuriaProductCubeAnalyticFieldFacts}\).
+
+Finite-product Fubini may therefore be applied to this integrable pullback.
+It gives
+\[
+  \int_{\Omega_V} G(\omega)\,d\mu(\omega)
+  =
+  \int_0^1
+    \left(
+      \int_{\Omega_V}
+        G\bigl(\operatorname{update}(\eta,v,t)\bigr)\,d\mu(\eta)
+    \right)\,dt .
+\]
+For \(0\le t\le1\), the inner integral is precisely the section expectation
+defined in \(\noderef{LuriaProductCubeConditionalExpectation}\).  Values of
+\(t\) outside \([0,1]\) do not affect the interval integral over \(0\) to
+\(1\), and the same definition totalizes the section operator to \(0\) there.
+Substituting the definition of the unconditional expectation and the
+definition of the conditional expectation into the Fubini identity gives
+exactly
+\[
+  \operatorname{E}(G)
+  =
+  \int_0^1
+    \operatorname{E}(G\mid \alpha_v=t)\,dt .
+\]
+\end{proof}

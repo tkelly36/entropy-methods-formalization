@@ -1,0 +1,73 @@
+\begin{helper}[Nonbad available edges imply the lower-tail event]
+In the setting of the Luria priority experiment, fix \(v\), \(t\in[0,1]\),
+and an edge \(f\in E(H)\) containing \(v\).  Assume the first-in-\(X_v\)
+event has positive conditional probability, \(f\ne X_v\), and
+\(f\notin E^B_{X,v}\).  Then the firstness-conditioned probability that
+\(f\) is available is at most \(t^{k(k-1)}\).
+\end{helper}
+\begin{proof}
+By \(\noderef{LuriaPriorityExperiment}\), the edge-availability probability
+is the firstness-conditioned probability of the event
+\(f\in A_v(\alpha)\), where \(A_v(\alpha)\) is the available-edge set from
+\(\noderef{LuriaAvailableEdges}\).  We prove that, on the fiber
+\(\alpha_v=t\) and the event that \(v\) is first in \(X_v\), this
+availability event implies a lower-tail event on \(k(k-1)\) vertices.
+
+Suppose \(f\) is available.  Since \(f\ne X_v\), the specification of
+\(\noderef{LuriaAvailableEdges}\) leaves two possible branches.  The
+bad-edge branch is impossible because the hypotheses say
+\(f\notin E^B_{X,v}\).  Therefore the lower-tail branch holds: for every
+\(w\in f\setminus\{v\}\), the inequalities
+\[
+  \alpha_u<\alpha_v=t \qquad (u\in X_w).
+\]
+Because \(f\notin E^B_{X,v}\), the definition of
+\(\noderef{LuriaBadEdgesThrough}\) and \(\noderef{LuriaBadEdges}\) says
+that no matching edge meets \(f\) in more than one vertex.  Hence the
+matching edges \(X_w\), for \(w\in f\setminus\{v\}\), are pairwise distinct
+and none is \(X_v\).  The perfect matching statement
+\(\noderef{HypergraphPerfectMatching}\) says distinct matching edges are
+disjoint and cover vertices by their unique matching edge, so these
+\(X_w\)'s are pairwise disjoint and disjoint from \(X_v\).
+
+The edge \(f\) is \(k\)-uniform by \(\noderef{HypergraphKUniform}\), and it
+contains \(v\), so \(|f\setminus\{v\}|=k-1\).  Each \(X_w\) is an edge of
+\(H\), again by \(\noderef{HypergraphPerfectMatching}\), and therefore has
+cardinality \(k\) by \(\noderef{HypergraphKUniform}\).  Thus the disjoint
+union
+\[
+  A=\bigcup_{w\in f\setminus\{v\}} X_w
+\]
+has cardinality \(k(k-1)\), does not contain \(v\), and is disjoint from
+\(X_v\).  The implication above shows that availability of \(f\) implies
+\(\alpha_u<t\) for every \(u\in A\) on the \(\alpha_v=t\), firstness fiber.
+Before applying monotonicity, record both finite-comparison premises required
+by that field of \(\noderef{LuriaPriorityExperiment}\).  The availability
+event
+\[
+  B(\omega)=\{f\in A_v(\alpha_\omega)\}
+\]
+is finite-comparison by the experiment's edge-availability field.  The
+lower-tail event
+\[
+  D(\omega)=\{\alpha_\omega(u)<t\text{ for every }u\in A\}
+\]
+is finite-comparison by the experiment's lower-tail finite-comparison field.
+The implication just proved is exactly the hypothesis
+\[
+  \alpha_\omega(v)=t,\quad v\text{ first in }X_v,\quad B(\omega)
+  \quad\Longrightarrow\quad D(\omega).
+\]
+Since the firstness probability is positive by assumption, the monotonicity
+field of \(\noderef{LuriaPriorityExperiment}\), applied with these two
+finite-comparison premises, gives
+\[
+  \Pr(B\mid\alpha_v=t,\ v\text{ first})
+  \le
+  \Pr(D\mid\alpha_v=t,\ v\text{ first}).
+\]
+Finally
+\(\noderef{LuriaIndependentUniformPriorities}\), as exported through
+\(\noderef{LuriaPriorityExperiment}\), evaluates that lower-tail probability
+as \(t^{|A|}=t^{k(k-1)}\).
+\end{proof}

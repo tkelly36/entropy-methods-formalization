@@ -1,0 +1,67 @@
+\begin{lemma}
+Let \(p\) be a finite probability law on the product
+\(\prod_{i=1}^m\Omega_i\), where every \(\Omega_i\) is finite.  Then
+\[
+  \Ent(X_1,\ldots,X_m)
+  =
+  \sum_{i=1}^m \Ent(X_i\mid X_1,\ldots,X_{i-1}),
+\]
+where the \(i\)-th summand is the conditional entropy of the left coordinate
+in the pushed-forward pair law
+\[
+  x\longmapsto (x_i,(x_j)_{j<i}).
+\]
+\end{lemma}
+\begin{proof}
+For \(0\le k\le m\), let \(P_k\) be the prefix law obtained from \(p\) by
+the pushforward map \(x\mapsto (x_1,\ldots,x_k)\), as in
+\(\noderef{FinitePushforward}\).  The law \(P_0\) is supported on the unique
+empty tuple, so \(\noderef{FiniteEntropySubsingleton}\) gives
+\(\Ent(P_0)=0\).
+
+For \(i=1,\ldots,m\), let \(Q_i\) be the pushed-forward pair law
+\[
+  x\longmapsto (x_i,(x_1,\ldots,x_{i-1})).
+\]
+Applying \(\noderef{EntropyPairChainRule}\) to \(Q_i\) gives
+\[
+  \Ent(Q_i)
+  =
+  \Ent((Q_i)_{\mathrm{right}})
+  + \Ent_{Q_i}(X_i\mid X_1,\ldots,X_{i-1}).
+\]
+The conditional entropy term is exactly the \(i\)-th summand, by
+\(\noderef{FiniteConditionalEntropy}\) and its null-fiber convention from
+\(\noderef{FiniteConditionalMass}\).
+
+The right marginal of \(Q_i\) is \(P_{i-1}\).  Indeed, by
+\(\noderef{FiniteMarginalRight}\) and the definition of
+\(\noderef{FinitePushforward}\), its mass at a prefix
+\((x_1,\ldots,x_{i-1})\) is the sum of \(p(x)\) over all full vectors with
+that prefix, which is exactly the defining fiber sum for \(P_{i-1}\).  In
+Lean this identification is the composition law
+\(\noderef{FinitePushforwardComp}\) for the pair map followed by the right
+projection.
+
+Similarly, \(Q_i\) has the same entropy as \(P_i\).  The map
+\((x_i,(x_1,\ldots,x_{i-1}))\mapsto (x_1,\ldots,x_i)\) and its inverse are
+deterministic encodings of one another, so the equality part of
+\(\noderef{EntropyDeterministicMap}\) identifies their entropies; the
+pushforward equality again follows from \(\noderef{FinitePushforwardComp}\).
+Thus, for each \(i\),
+\[
+  \Ent(P_i)=\Ent(P_{i-1})
+    +\Ent(X_i\mid X_1,\ldots,X_{i-1}).
+\]
+
+Summing these identities over \(i=1,\ldots,m\) and applying
+\(\noderef{FiniteTelescopingSum}\) gives
+\[
+  \Ent(P_m)
+  =
+  \sum_{i=1}^m \Ent(X_i\mid X_1,\ldots,X_{i-1}).
+\]
+Finally \(P_m\) is deterministically equivalent to the original full product
+law \(p\), again by \(\noderef{EntropyDeterministicMap}\).  Substituting this
+identification proves the fixed-order chain rule.
+\end{proof}

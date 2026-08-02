@@ -1,0 +1,40 @@
+\begin{helper}[Coefficientwise monotonicity for finite indicator combinations]
+Fix a Luria priority experiment \(\mathcal E\) in the sense of
+\(\noderef{LuriaPriorityExperiment}\).  Let \(I\) be a finite index set, let
+\(c_i,e_i\in\mathbb R\) be two coefficient families with \(c_i\le e_i\) for
+every \(i\in I\), and let \(B_i\subseteq\Omega\) be finite-comparison events
+in the priority sample space of \(\mathcal E\).  Then
+\[
+  \mathcal E.\Expect\!\left(\sum_{i\in I}c_i{\bf 1}_{B_i}\right)
+  \le
+  \mathcal E.\Expect\!\left(\sum_{i\in I}e_i{\bf 1}_{B_i}\right).
+\]
+\end{helper}
+\begin{proof}
+By \(\noderef{LuriaPriorityExperiment}\), unconditional expectation in
+\(\mathcal E\) is linear on every finite linear combination of indicators of
+finite-comparison events.  Therefore
+\[
+  \mathcal E.\Expect\!\left(\sum_{i\in I}c_i{\bf 1}_{B_i}\right)
+  =
+  \sum_{i\in I} c_i\,\mathcal E.\Expect({\bf 1}_{B_i})
+\]
+and similarly
+\[
+  \mathcal E.\Expect\!\left(\sum_{i\in I}e_i{\bf 1}_{B_i}\right)
+  =
+  \sum_{i\in I} e_i\,\mathcal E.\Expect({\bf 1}_{B_i}).
+\]
+The same node states that each finite-comparison indicator has nonnegative
+unconditional expectation, so
+\(\mathcal E.\Expect({\bf 1}_{B_i})\ge0\) for every \(i\).  Since
+\(c_i\le e_i\), multiplying by this nonnegative number gives
+\[
+  c_i\,\mathcal E.\Expect({\bf 1}_{B_i})
+  \le
+  e_i\,\mathcal E.\Expect({\bf 1}_{B_i})
+\]
+for each \(i\).  Summing these finitely many inequalities over \(I\) and then
+using the two linearity identities above gives the claimed expectation
+inequality.
+\end{proof}

@@ -1,0 +1,83 @@
+\begin{lemma}[Transported first/nonfirst split for the log available count]
+Fix the Luria available-edge data of \(\noderef{LuriaAvailableEdges}\) and a
+finite product priority calculus of
+\(\noderef{LuriaFiniteProductPriorityCalculus}\) for the matching-edge map
+\(v\mapsto X_v\).  For every vertex \(v\) and every real \(t\),
+\[
+\begin{aligned}
+  E_{v,t}\bigl(\log N_v(\alpha_\omega)\bigr)
+  &=
+    \Pr_{v,t}\bigl(v\text{ first in }X_v\bigr)
+      E^F_{v,t}\bigl(\log N_v(\alpha_\omega)\bigr) \\
+  &\quad+
+    \bigl(1-\Pr_{v,t}(v\text{ first in }X_v)\bigr)\cdot0 .
+\end{aligned}
+\]
+Here \(E_{v,t}\) and \(\Pr_{v,t}\) denote conditioning on
+\(\alpha_v=t\), while \(E^F_{v,t}\) denotes the calculus conditional
+expectation after additionally conditioning on the product firstness event.
+\end{lemma}
+\begin{proof}
+By \(\noderef{LuriaAvailableFiniteComparisonSupport}\), the function
+\[
+  G(\omega)=\log N_v(\alpha_\omega)
+\]
+is a bounded finite-comparison function, so the firstness-normalization
+field of \(\noderef{LuriaFiniteProductPriorityCalculus}\) applies to \(G\).
+That field uses the product firstness event
+\[
+  F_{v,t}^{\rm prod}
+   =\{\omega:\alpha_\omega(u)<t
+       \text{ for every }u\in X_v,\ u\ne v\}.
+\]
+It gives
+\[
+  E_{v,t}({\bf 1}_{F_{v,t}^{\rm prod}}G)
+  =
+  \Pr_{v,t}(F_{v,t}^{\rm prod})\,E^F_{v,t}(G).
+\]
+
+The event used by \(\noderef{LuriaAvailableEdges}\) is instead
+\[
+  F_v^{\rm avail}
+   =\{\omega:\alpha_\omega(u)<\alpha_\omega(v)
+       \text{ for every }u\in X_v,\ u\ne v\}.
+\]
+On the fiber \(\alpha_v=t\), these two events have exactly the same truth
+value.  This is just substitution of \(t\) for \(\alpha_\omega(v)\) in the
+firstness equivalence stated in \(\noderef{LuriaAvailableEdges}\).  The
+fiber-congruence field of \(\noderef{LuriaFiniteProductPriorityCalculus}\)
+therefore transports conditional probability:
+\[
+  \Pr_{v,t}(F_{v,t}^{\rm prod})
+   =\Pr_{v,t}(F_v^{\rm avail}).
+\]
+The same fiber-congruence field transports conditional expectations of
+fiberwise equal functions, so
+\[
+  E_{v,t}({\bf 1}_{F_{v,t}^{\rm prod}}G)
+   =E_{v,t}({\bf 1}_{F_v^{\rm avail}}G).
+\]
+
+It remains to replace \(E_{v,t}({\bf 1}_{F_v^{\rm avail}}G)\) by
+\(E_{v,t}(G)\).  On the complement of \(F_v^{\rm avail}\),
+\(\noderef{LuriaAvailableEdges}\) states that the available count is
+\(N_v=1\).  Hence \(G=\log 1=0\) there.  On \(F_v^{\rm avail}\), of course
+\({\bf 1}_{F_v^{\rm avail}}G=G\).  Thus the two functions agree everywhere,
+and a second use of fiber-congruence gives
+\[
+  E_{v,t}(G)=E_{v,t}({\bf 1}_{F_v^{\rm avail}}G).
+\]
+Combining these three equalities with the firstness-normalization identity
+gives
+\[
+  E_{v,t}(G)
+  =
+  \Pr_{v,t}(F_v^{\rm avail})\,E^F_{v,t}(G).
+\]
+Adding the zero term
+\((1-\Pr_{v,t}(F_v^{\rm avail}))\cdot0\) rewrites this as the displayed
+first/nonfirst split.  The argument did not use \(0\le t\le1\), so the
+total-operator conventions of \(\noderef{LuriaFiniteProductPriorityCalculus}\)
+cover \(t=0\), \(t=1\), and \(t\notin[0,1]\).
+\end{proof}

@@ -1,0 +1,33 @@
+\begin{helper}[Construction of Luria available-edge data]
+For every perfect matching \(X\) in a finite hypergraph \(H\), there is
+available-edge data in the sense of \(\noderef{LuriaAvailableEdges}\).
+\end{helper}
+\begin{proof}
+Let \(X\) be a perfect matching.  By the definition of perfect matching in
+\(\noderef{HypergraphPerfectMatching}\), the union of the edges of \(X\) is
+the whole vertex set \(V\).  Hence for every vertex \(v\) there is at least
+one matching edge \(e\in X\) containing \(v\).  Choose one such edge and call
+it \(X_v\).
+
+This chosen edge is unique.  Indeed, if \(e\in X\) also contains \(v\), then
+both \(X_v\) and \(e\) are matching edges containing the common vertex \(v\).
+The pairwise-disjointness clause in \(\noderef{HypergraphPerfectMatching}\)
+therefore forbids \(X_v\ne e\).  Thus \(X_v=e\).
+
+For a priority function \(\alpha:V\to\mathbb R\), declare that \(v\) is first
+in its matching edge when every other vertex \(u\in X_v\) has
+\(\alpha_u<\alpha_v\).  Define the available edges through \(v\) to be exactly
+those hyperedges \(f\in E(H)\) containing \(v\) for which \(v\) is first in
+\(X_v\) and, in addition, one of the following alternatives holds:
+\(f=X_v\); or \(f\) is a bad edge through \(v\) in the sense of
+\(\noderef{LuriaBadEdgesThrough}\); or every other vertex \(w\in f\) has all
+vertices of its matching edge below \(v\)'s priority.  This is precisely the
+availability predicate required by \(\noderef{LuriaAvailableEdges}\).
+
+Finally define the available count to be the cardinality of this available
+edge set on the firstness event, and to be \(1\) off the firstness event.  If
+\(v\) is first, then the matching edge \(X_v\) itself satisfies the displayed
+availability predicate, so the available set is nonempty and the count is
+positive.  The definitions immediately give the stated count identities and
+all fields of \(\noderef{LuriaAvailableEdges}\).
+\end{proof}

@@ -1,0 +1,57 @@
+\begin{lemma}[Luria integral limit]
+Fix an integer \(k\geq2\).  If \(d_m\to\infty\) and
+\(\Delta_m/d_m\to0\), then
+\[
+  k\int_0^1 t^{k-1}
+    \log\!\left(1+d_m t^{k(k-1)}+\binom{k}{2}\Delta_m\right)\,dt
+    -\log d_m
+    \longrightarrow -(k-1).
+\]
+\end{lemma}
+\begin{proof}
+Since \(d_m\to\infty\), deleting a finite initial segment does not change
+the limit and lets us assume \(d_m>0\).  Substitute \(u=t^k\).  Because
+\(du=k t^{k-1}\,dt\), the expression
+\[
+  k\int_0^1 t^{k-1}
+    \log\!\left(1+d_m t^{k(k-1)}+\binom{k}{2}\Delta_m\right)\,dt
+\]
+becomes
+\[
+  \int_0^1
+    \log\!\left(1+d_m u^{k-1}+\binom{k}{2}\Delta_m\right)\,du .
+\]
+Put
+\[
+  \eta_m=\frac{1+\binom{k}{2}\Delta_m}{d_m}.
+\]
+The hypotheses imply \(\eta_m\to0\): the term \(1/d_m\) tends to \(0\)
+because \(d_m\to\infty\), and the term
+\(\binom{k}{2}\Delta_m/d_m\) tends to \(0\) because \(k\) is fixed and
+\(\Delta_m/d_m\to0\).  Factoring \(d_m\) inside the logarithm gives
+\[
+  \log d_m+\int_0^1\log(u^{k-1}+\eta_m)\,du .
+\]
+After subtracting \(\log d_m\), it remains to prove that the integral tends
+to \(-(k-1)\).
+
+Let \(\delta_m=\eta_m^{1/(k-1)}\).  Then \(\delta_m\to0\), and for every
+\(u\in[0,1]\),
+\[
+  u^{k-1}\leq u^{k-1}+\eta_m\leq (u+\delta_m)^{k-1}.
+\]
+The logarithm is increasing, so the integral is squeezed between
+\[
+  (k-1)\int_0^1\log u\,du=-(k-1)
+\]
+and
+\[
+  (k-1)\int_0^1\log(u+\delta_m)\,du
+  =(k-1)\bigl((1+\delta_m)\log(1+\delta_m)
+    -\delta_m\log\delta_m-1\bigr).
+\]
+The upper endpoint tends to \(-(k-1)\), since
+\(\delta_m\to0\), \((1+\delta_m)\log(1+\delta_m)\to0\), and
+\(\delta_m\log\delta_m\to0\) as \(\delta_m\downarrow0\).  The squeeze
+theorem gives the asserted limit.
+\end{proof}

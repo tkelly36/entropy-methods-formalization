@@ -1,0 +1,76 @@
+\begin{helper}[Available-count logs have a finite availability-cell partition]
+Fix a perfect matching \(X\), the available-edge data
+\(\mathcal A\) of \(\noderef{LuriaAvailableEdges}\), and a Luria priority
+experiment \(\mathcal E\) for \(X\) in the sense of
+\(\noderef{LuriaPriorityExperiment}\).  Then there are finite-comparison
+events \(B_{v,S}\), indexed by a vertex \(v\in V\) and a finite set \(S\) of
+candidate edges, such that
+\[
+  B_{v,S}(\omega)
+  \quad\Longleftrightarrow\quad
+  \bigl(v\text{ is not first in }X_v\text{ and }S=\varnothing\bigr)
+  \ \text{or}\
+  \bigl(v\text{ is first in }X_v\text{ and }
+    \mathcal A.\mathrm{availableEdges}(\alpha_\omega,v)=S\bigr).
+\]
+For every priority sample \(\omega\),
+\[
+  \sum_{v\in V}\log N_v(\omega)
+  =
+  \sum_{v\in V}\sum_S
+    c(S)\mathbf 1_{B_{v,S}}(\omega),
+  \qquad
+  c(S)=
+  \begin{cases}
+    0,&S=\varnothing,\\
+    \log |S|,&S\ne\varnothing,
+  \end{cases}
+\]
+where \(N_v(\omega)=
+\mathcal A.\mathrm{availableCount}(\mathcal E.\mathrm{priority}(\omega),v)\).
+\end{helper}
+\begin{proof}
+For fixed \(v\), firstness in \(X_v\) is a finite-comparison event.  Indeed,
+by \(\noderef{LuriaAvailableEdges}\), \(v\) is first exactly when the matching
+edge \(X_v\) is available for \(v\): availability of \(X_v\) implies
+firstness by the available-edge specification, while firstness implies
+availability of \(X_v\) by the matching-edge availability clause.  The event
+that a fixed edge is available is one of the finite-comparison events supplied
+by \(\noderef{LuriaPriorityExperiment}\).
+
+For fixed \(v\) and fixed finite edge set \(S\), the event
+\[
+  \mathcal A.\mathrm{availableEdges}(\alpha_\omega,v)=S
+\]
+is also finite-comparison.  Equality to \(S\) is equivalent to the finite
+conjunction, over all candidate edge sets \(f\), of the statements
+\[
+  f\in\mathcal A.\mathrm{availableEdges}(\alpha_\omega,v)
+  \quad\Longleftrightarrow\quad
+  f\in S.
+\]
+Each left-hand membership event is finite-comparison by
+\(\noderef{LuriaPriorityExperiment}\); the right-hand side is fixed; and the
+experiment interface is closed under complements and finite intersections.
+
+Define \(B_{v,S}\) by the equivalence displayed in the statement.  It is a
+finite union of finite intersections of the firstness event, its complement,
+the fixed condition \(S=\varnothing\), and the event that the available-edge
+set is exactly \(S\).  Hence every \(B_{v,S}\) is finite-comparison.
+
+Now fix a sample \(\omega\) and a vertex \(v\).  If \(v\) is first, then the
+unique true cell among the \(B_{v,S}(\omega)\) is the cell
+\(S=\mathcal A.\mathrm{availableEdges}(\alpha_\omega,v)\).  This set is
+nonempty, because \(\noderef{LuriaAvailableEdges}\) says the matching edge
+\(X_v\) is available on firstness.  The same node states that on firstness
+\[
+  N_v(\omega)=
+  |\mathcal A.\mathrm{availableEdges}(\alpha_\omega,v)|,
+\]
+so the inner sum over \(S\) is \(\log N_v(\omega)\).  If \(v\) is not first,
+then the unique true cell is \(S=\varnothing\), the coefficient is
+\(c(\varnothing)=0\), and
+\(\noderef{LuriaAvailableEdges}\) states \(N_v(\omega)=1\); hence the inner
+sum is again \(\log N_v(\omega)\).  Summing this identity over the finite
+vertex set \(V\) gives the displayed finite linear-combination formula.
+\end{proof}

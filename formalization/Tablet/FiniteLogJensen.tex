@@ -1,0 +1,17 @@
+\begin{helper}[Finite logarithmic Jensen inequality]
+Let \(I\) be a finite index set.  If \(w_i\ge0\), \(\sum_i w_i=1\), and
+\(x_i>0\) for every \(i\in I\), then
+\[
+  \sum_i w_i\log x_i \le \log\!\left(\sum_i w_i x_i\right).
+\]
+\end{helper}
+\begin{proof}
+The real logarithm is concave on the positive half-line, and each \(x_i\)
+lies in that convex domain.  The hypotheses say exactly that the \(w_i\)
+form a finite convex combination.  Applying finite Jensen's inequality for
+concave functions to \(\log\) on \((0,\infty)\) gives
+\[
+  \sum_i w_i\log x_i \le \log\!\left(\sum_i w_i x_i\right),
+\]
+which is the claim.
+\end{proof}

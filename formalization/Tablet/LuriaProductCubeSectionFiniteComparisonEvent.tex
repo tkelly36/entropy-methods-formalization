@@ -1,0 +1,89 @@
+\begin{helper}[Finite-comparison events are stable under coordinate sections]
+Let \(V\) be finite, let \(v\in V\), and let \(t\in[0,1]\).  If
+\(B\subseteq\Omega_V\) is a finite-comparison event, then the section
+pullback
+\[
+  \eta\longmapsto
+  B\bigl(\operatorname{update}(\eta,v,t)\bigr)
+\]
+is represented, up to pointwise equivalence, by another finite-comparison
+event \(D\subseteq\Omega_V\).  Equivalently, there is a finite-comparison
+event \(D\) such that for every \(\eta\in\Omega_V\),
+\[
+  {\bf 1}_D(\eta)
+    =
+  {\bf 1}_B\bigl(\operatorname{update}(\eta,v,t)\bigr).
+\]
+\end{helper}
+\begin{proof}
+The hypothesis \(t\in[0,1]\) and the definition of the product cube
+\(\Omega_V\) in \(\noderef{LuriaProductCube}\) ensure that
+\(\operatorname{update}(\eta,v,t)\) is again an element of \(\Omega_V\) for
+every \(\eta\in\Omega_V\).  We prove the claim by structural induction on the
+finite-comparison event \(B\), using exactly the generators and Boolean
+closure operations in \(\noderef{LuriaProductCubeFiniteComparisonEvent}\).
+
+First consider the whole-cube generator
+\(B(\alpha)\equiv \mathrm{True}\).  Its section pullback is again the
+whole-cube event, because
+\[
+  B\bigl(\operatorname{update}(\eta,v,t)\bigr)\equiv\mathrm{True}
+\]
+for every \(\eta\).  Choose \(D(\eta)\equiv\mathrm{True}\), which is a
+finite-comparison event by the whole-cube constructor in
+\(\noderef{LuriaProductCubeFiniteComparisonEvent}\).  The pointwise
+equivalence \(D(\eta)\leftrightarrow
+B(\operatorname{update}(\eta,v,t))\) is the trivial equivalence
+\(\mathrm{True}\leftrightarrow\mathrm{True}\), and hence the two indicators
+are pointwise equal.
+
+Next consider an atomic strict coordinate comparison
+\(B(\alpha)\equiv(\alpha_a<\alpha_b)\).  If neither \(a\) nor \(b\) is \(v\),
+the section pullback is the same atom \(\eta_a<\eta_b\).  If \(a=v\) and
+\(b\ne v\), it is \(t<\eta_b\), one of the constant-coordinate strict
+comparison atoms.  If \(a\ne v\) and \(b=v\), it is \(\eta_a<t\), one of the
+coordinate-constant strict comparison atoms.  If \(a=b=v\), it is the
+impossible inequality \(t<t\).  This is represented by the finite-comparison
+proxy \(\eta_v<\eta_v\), which is pointwise false, so its indicator is
+pointwise equal to the pulled-back indicator.
+
+Next consider an atomic coordinate equality
+\(B(\alpha)\equiv(\alpha_a=\alpha_b)\).  If neither coordinate is \(v\), the
+pullback is unchanged.  If \(a=b=v\), the pullback is the tautology \(t=t\);
+represent it by the finite-comparison proxy \(\neg(\eta_v<\eta_v)\), which is
+pointwise true.  If \(a=v\) and \(b\ne v\), the pullback is \(t=\eta_b\).  In
+the linear order on \(\mathbb R\), this is equivalent to
+\[
+  \neg(\eta_b<t)\quad\text{and}\quad \neg(t<\eta_b),
+\]
+because the two negated strict inequalities give \(t\le\eta_b\) and
+\(\eta_b\le t\), hence equality, and equality gives both negations.  The
+right-hand side is a finite-comparison event, since \(\eta_b<t\) and
+\(t<\eta_b\) are primitive strict comparisons and the grammar is closed under
+complement and intersection.  The case \(a\ne v\) and \(b=v\) is identical,
+using \(\neg(\eta_a<t)\wedge\neg(t<\eta_a)\).  Thus every equality atom has a
+finite-comparison proxy with the same indicator as the pulled-back atom.
+
+For an atomic coordinate-constant comparison \(\alpha_a<c\), the pullback is
+\(\eta_a<c\) when \(a\ne v\), and the constant truth value \(t<c\) when
+\(a=v\).  If \(t<c\), represent the tautology by
+\(\neg(\eta_v<\eta_v)\); if not, represent the empty event by
+\(\eta_v<\eta_v\).  The same argument applies to an atom \(c<\alpha_a\):
+for \(a\ne v\) it remains \(c<\eta_a\), while for \(a=v\) the constant truth
+value \(c<t\) is represented by the same true or false proxy according to
+whether \(c<t\) holds.
+
+The Boolean cases are direct.  If \(B\) is the complement of an event whose
+section pullback is represented by \(D\), then the section pullback of \(B\)
+is represented by the complement of \(D\).  If \(B\) is an intersection or
+union and the two section pullbacks are represented by \(D_1\) and \(D_2\),
+then the section pullback is represented by \(D_1\cap D_2\) or
+\(D_1\cup D_2\), respectively.  The same Boolean operation preserves the
+pointwise equivalence, and \(\noderef{LuriaProductCubeFiniteComparisonEvent}\)
+contains exactly these complement, intersection, and union closure rules.
+
+By induction, the desired proxy \(D\) exists for every finite-comparison
+event \(B\).  Pointwise equivalence of \(D\) with the section pullback gives
+pointwise equality of the two \(0\)-\(1\) indicators, which is the stated
+indicator formulation.
+\end{proof}

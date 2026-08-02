@@ -1,0 +1,119 @@
+\begin{definition}
+Let \(V\) be a finite set and let \(m:V\to 2^V\) assign to each vertex a
+distinguished finite set \(m(v)\) containing the vertices whose priorities
+are compared with \(v\).  A finite product priority calculus for \(m\)
+consists of the following data and identities.
+
+The sample space is the product priority cube \([0,1]^V\), represented by a
+total sample type \(\Omega\), with coordinate map
+\(\alpha:\Omega\to(V\to\mathbb R)\).  It supplies total real-valued
+operators for unconditional expectation, conditional expectation and
+conditional probability given \(\alpha_v=t\), and conditional expectation and
+conditional probability given both \(\alpha_v=t\) and the firstness event
+\[
+  F_{v,t}=\{\omega:\alpha_\omega(u)<t
+     \text{ for every }u\in m(v)\setminus\{v\}\}.
+\]
+For \(t\notin[0,1]\) the conditional operators use the convention that
+lower-tail probabilities are \(0\).
+
+The calculus has predicates selecting bounded finite-comparison functions
+and finite-comparison events.  The event predicate contains all atomic
+coordinate comparisons \(\alpha_u<\alpha_w\), \(\alpha_u=\alpha_w\),
+\(\alpha_u<c\), and \(c<\alpha_u\), and is closed under complement, finite
+intersection, and finite union.  For every ordering
+\(\rho:V\simeq\operatorname{Fin}(|V|)\), it records a finite-comparison
+event whose truth set is exactly the cell
+\(\{\omega:\rho_\omega=\rho\}\).  For every conditioning vertex \(v\),
+every real \(t\), and every finite \(A\subseteq V\), it explicitly records
+that the
+lower-tail event
+\[
+  \{\omega:\alpha_\omega(u)<t\text{ for every }u\in A\}
+\]
+is finite-comparison; the parameter \(v\) supplies the trivial whole-event
+witness when \(A=\varnothing\).  Constants, indicators of
+finite-comparison events, and finite linear combinations of such indicators
+are bounded finite-comparison functions; in particular this closure is
+available for finite families indexed by possible finite sets of candidate
+edges.  The unconditional expectation operator and the
+firstness-conditioned expectation operator are linear on the same finite
+linear combinations of finite-comparison event indicators.  In addition,
+unconditional expectations of finite-comparison indicators are nonnegative
+and are monotone under event inclusion.  If a finite-comparison event has
+indicator expectation \(0\), then changing an arbitrary integrand only on
+that event does not change its unconditional expectation.  For those
+functions and events it proves the following exact facts:
+\[
+  0\le \alpha_\omega(v)\le 1,
+\]
+the lower-tail products
+\[
+  \Pr(\alpha_u<t\text{ for all }u\in A\mid \alpha_v=t)=t^{|A|}
+\]
+for \(A\subseteq V\setminus\{v\}\) and \(0\le t\le1\), and
+\[
+  \Pr(\alpha_u<t\text{ for all }u\in A
+       \mid \alpha_v=t,F_{v,t})=t^{|A|}
+\]
+for \(A\subseteq V\setminus\{v\}\), \(A\cap m(v)=\varnothing\), and
+\(0\le t\le1\).  Firstness-conditioned probabilities of
+finite-comparison events are at most \(1\), and they are monotone on the
+positive firstness-mass branch: if \(B\) implies \(D\) on the fiber
+\(\alpha_v=t,F_{v,t}\), then
+\[
+  \Pr(B\mid\alpha_v=t,F_{v,t})
+  \le
+  \Pr(D\mid\alpha_v=t,F_{v,t}).
+\]
+It proves pairwise
+tie-nullness in expectation form,
+\[
+  \Expect {\bf 1}_{\{\alpha_u=\alpha_v\}}=0
+  \qquad (u\ne v).
+\]
+It gives an ordering-valued map
+\(\rho_\omega:V\simeq\operatorname{Fin}(|V|)\), proves that strict larger
+priority means earlier order for this map, and constructs the finite
+pushforward law on orderings with the identity
+\[
+  \Expect F(\rho_\omega)=
+  \sum_{\rho:V\simeq\operatorname{Fin}(|V|)}
+    \Pr_{\mathrm{ord}}(\rho)F(\rho).
+\]
+Finally, every bounded finite-comparison function \(G\) satisfies coordinate
+disintegration
+\[
+  \Expect G=\int_0^1 \Expect(G\mid \alpha_v=t)\,dt
+\]
+and the coordinate-fiber operators depend only on the values in the fiber
+\(\alpha_v=t\): if two functions agree on that fiber, their conditional
+expectations given \(\alpha_v=t\) are equal, and if two events have the same
+truth value on that fiber, their conditional probabilities given
+\(\alpha_v=t\) are equal.  It also satisfies the firstness normalization
+identity
+\[
+  \Expect({\bf 1}_{F_{v,t}}G\mid \alpha_v=t)
+    =\Pr(F_{v,t}\mid\alpha_v=t)\,
+      \Expect(G\mid\alpha_v=t,F_{v,t}).
+\]
+Conditional probabilities are identified with conditional expectations of
+indicators for finite-comparison events.  On the positive-mass branch of the
+firstness conditioning, the same firstness-conditioned operator satisfies
+the finite indicator-sum principle used for available counts: if
+\[
+  \Pr(F_{v,t}\mid \alpha_v=t)>0,
+\]
+\(S\) is a finite set of candidate edges, each \(B_f\) is a
+finite-comparison event, and \(G\) agrees on the fiber
+\(\alpha_v=t\) together with \(F_{v,t}\) with
+\[
+  \sum_{f\in S}{\bf 1}_{B_f},
+\]
+then
+\[
+  \Expect(G\mid \alpha_v=t,F_{v,t})
+  =
+  \sum_{f\in S}\Pr(B_f\mid \alpha_v=t,F_{v,t}).
+\]
+\end{definition}

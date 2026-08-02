@@ -1,0 +1,23 @@
+\begin{theorem}
+For finite-valued \(X_1,\ldots,X_m\),
+\[
+  \Ent(X_1,\ldots,X_m)\leq\sum_{i=1}^m\Ent(X_i).
+\]
+Equality holds if and only if the variables are mutually independent.
+\end{theorem}
+\begin{proof}
+By \(\noderef{EntropyDefectRelativeEntropy}\),
+\[
+  \sum_i\Ent(X_i)-\Ent(X_1,\ldots,X_m)
+  =
+  \DKL{\Law(X_1,\ldots,X_m)}
+      {\Law(X_1)\otimes\cdots\otimes\Law(X_m)}.
+\]
+The right side is nonnegative by
+\(\noderef{RelativeEntropyNonnegative}\), so the displayed identity gives the
+subadditivity inequality.  The equality case in
+\(\noderef{RelativeEntropyNonnegative}\) says that equality occurs exactly
+when the joint law is equal pointwise to the product of the marginals, which
+is the definition of mutual independence in
+\(\noderef{FiniteMutualIndependence}\).
+\end{proof}

@@ -1,0 +1,87 @@
+\begin{theorem}
+Suppose \(q\ll p\) are laws on a finite set \(S\) and \(T\colon S\to R\) is a
+function to another finite set.  For the pushforward laws,
+\[
+  \DKL{T_*q}{T_*p}\leq\DKL{q}{p}.
+\]
+\end{theorem}
+\begin{proof}
+The pushforward absolute-continuity condition needed to define
+\(\DKL{T_*q}{T_*p}\) is supplied by
+\(\noderef{PushforwardAbsolutelyContinuous}\).  For \(r\in R\), write
+\[
+  Q_r=(T_*q)(r),\qquad P_r=(T_*p)(r).
+\]
+By \(\noderef{FinitePushforward}\),
+\[
+  Q_r=\sum_{s:T(s)=r}q(s),\qquad
+  P_r=\sum_{s:T(s)=r}p(s).
+\]
+When \(Q_r>0\), the implication \(T_*q\ll T_*p\) from
+\(\noderef{PushforwardAbsolutelyContinuous}\) gives \(P_r\ne0\), since
+\(P_r=0\) would imply \(Q_r=0\).  The nonnegativity clause of
+\(\noderef{FiniteProbabilityLaw}\) gives \(P_r\ge0\), hence \(P_r>0\).
+
+For every such fiber define laws on the finite fiber \(T^{-1}(r)\) by
+\[
+  q_r(s)=\frac{q(s)}{Q_r},\qquad
+  p_r(s)=\frac{p(s)}{P_r}\qquad (T(s)=r).
+\]
+These are finite probability laws.  Indeed, nonnegativity follows from
+\(\noderef{FiniteProbabilityLaw}\) and the inequalities \(Q_r>0\) and
+\(P_r>0\), and total mass one follows by summing the displayed formulas over
+the fiber and using the two fiber-sum identities from
+\(\noderef{FinitePushforward}\).  On a fiber with \(Q_r=0\), use the same
+null-fiber convention as \(\noderef{FiniteConditionalMass}\): all conditional
+masses are set to \(0\), and the fiber is not included in the sum below.
+
+The fiber law \(q_r\) is absolutely continuous with respect to \(p_r\).  If
+\(p_r(s)=0\), then \(p(s)/P_r=0\), so \(p(s)=0\) because \(P_r>0\).  Since
+\(q\ll p\), \(\noderef{AbsolutelyContinuous}\) gives \(q(s)=0\), and hence
+\(q_r(s)=0\).  Thus \(q_r\ll p_r\).
+
+Now expand the two relative entropies using \(\noderef{FiniteRelativeEntropy}\).
+For the original laws, regroup the finite sum over \(S\) by the fibers of
+\(T\):
+\[
+  \DKL{q}{p}
+  =\sum_{r\in R}\sum_{\substack{s\in S\\T(s)=r\\q(s)>0}}
+      q(s)\log\frac{q(s)}{p(s)}.
+\]
+For the pushforward laws, \(\noderef{FiniteRelativeEntropy}\) and the
+positivity restriction \(Q_r>0\) give
+\[
+  \DKL{T_*q}{T_*p}
+  =\sum_{r:Q_r>0}Q_r\log\frac{Q_r}{P_r}.
+\]
+The terms with \(Q_r=0\) contribute \(0\) by the zero-summand convention in
+\(\noderef{FiniteRelativeEntropy}\), so it remains to compare a fixed
+positive-mass fiber.  For \(s\) in such a fiber with \(q(s)>0\), we have
+\[
+  {q_r(s)\over p_r(s)}
+    ={q(s)/Q_r\over p(s)/P_r}
+    ={q(s)P_r\over p(s)Q_r}.
+\]
+Multiplying the logarithm by \(Q_rq_r(s)=q(s)\), summing over the fiber, and
+using \(\sum_{T(s)=r}q_r(s)=1\), we obtain
+\[
+  Q_r\DKL{q_r}{p_r}
+  =
+  \sum_{\substack{s:T(s)=r\\q(s)>0}}q(s)\log\frac{q(s)}{p(s)}
+  -Q_r\log\frac{Q_r}{P_r}.
+\]
+Summing this identity over all \(r\) with \(Q_r>0\) gives
+\[
+  \DKL{q}{p}-\DKL{T_*q}{T_*p}
+  =
+  \sum_{r:T_*q(r)>0}T_*q(r)\,
+  \DKL{q_r}{p_r}.
+\]
+Each \(q_r\ll p_r\), so \(\noderef{RelativeEntropyNonnegative}\) gives
+\(\DKL{q_r}{p_r}\ge0\).  The weights \(T_*q(r)=Q_r\) are nonnegative by
+\(\noderef{FiniteProbabilityLaw}\).  Hence every term in the displayed sum is
+nonnegative.  Fibers of zero \(q\)-mass contribute zero by the fixed
+null-fiber convention.  Therefore
+\(\DKL{q}{p}-\DKL{T_*q}{T_*p}\ge0\), which is exactly
+\(\DKL{T_*q}{T_*p}\le\DKL{q}{p}\).
+\end{proof}

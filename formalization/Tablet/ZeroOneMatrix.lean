@@ -1,0 +1,7 @@
+import Tablet.Preamble
+import Mathlib.LinearAlgebra.Matrix.Permanent
+
+-- [TABLET NODE: ZeroOneMatrix]
+def ZeroOneMatrix {n : ℕ} (A : Matrix (Fin n) (Fin n) ℕ) : Prop :=
+-- BODY
+  ∀ i j, A i j = 0 ∨ A i j = 1

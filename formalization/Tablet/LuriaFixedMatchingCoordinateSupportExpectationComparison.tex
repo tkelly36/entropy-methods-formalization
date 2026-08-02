@@ -1,0 +1,127 @@
+\begin{helper}[Fixed-matching coordinate supports are bounded in expectation]
+Fix a perfect matching \(X\) of \(H\), the available-edge structures
+\(\mathcal A_Y\) for all perfect matchings \(Y\), and a Luria priority
+experiment \(\mathcal E\) for \(X\).  For an ordering
+\(\rho:V\simeq\operatorname{Fin}(|V|)\) and a vertex \(v\), let
+\[
+  C_{\rho,v}
+  =
+  \{\,Y_v:
+      Y\in\PM(H),\ 
+      Y_u=X_u\text{ whenever }\rho(u)<\rho(v)\,\},
+\]
+where \(Y_u\) and \(X_u\) are the matching edges supplied by
+\(\noderef{LuriaAvailableEdges}\).  Then
+\[
+  \mathcal E.\Expect
+    \sum_{v\in V}\log |C_{\mathcal E.\mathrm{priorityOrdering}(\omega),v}|
+  \le
+  \mathcal E.\Expect
+    \sum_{v\in V}
+      \log \mathcal A_X.\mathrm{availableCount}
+        (\mathcal E.\mathrm{priority}(\omega),v).
+\]
+\end{helper}
+\begin{proof}
+If \(V\) is empty, both displayed vertex sums are empty sums, so the two
+integrands are identically \(0\) and the inequality is immediate.  Assume
+therefore that \(V\) is nonempty.
+
+Let \(T\) be the finite union of all pairwise priority-tie events
+\[
+  \{\omega:\alpha_\omega(u)=\alpha_\omega(w)\},\qquad u\ne w.
+\]
+By \(\noderef{LuriaPriorityExperimentFiniteTieUnionNull}\), \(T\) is a
+finite-comparison event and
+\(\mathcal E.\Expect {\bf 1}_T=0\).
+
+Use \(\noderef{LuriaOrderingSupportFinitePartition}\) to choose
+finite-comparison ordering cells \(O_\rho\) with
+\[
+  O_\rho(\omega)\Longleftrightarrow
+  \mathcal E.\mathrm{priorityOrdering}(\omega)=\rho,
+\]
+and such that the ordering-side log sum is the corresponding finite
+indicator combination.  Use
+\(\noderef{LuriaAvailableLogFinitePartition}\) to choose
+finite-comparison availability cells \(A_{v,S}\), where \(S\) ranges over
+finite sets of candidate edges, with
+\[
+  A_{v,S}(\omega)
+  \Longleftrightarrow
+  \bigl(v\text{ is not first and }S=\varnothing\bigr)
+  \ \text{or}\
+  \bigl(v\text{ is first and }
+    \mathcal A_X.\mathrm{availableEdges}(\alpha_\omega,v)=S\bigr),
+\]
+and such that the available-log vertex sum is the associated finite
+indicator combination with coefficient \(0\) on \(S=\varnothing\) and
+\(\log |S|\) otherwise.
+
+Now refine these two finite partitions simultaneously.  A common cell is
+indexed by a pair
+\[
+  r=(\rho,(S_v)_{v\in V})
+\]
+and is the finite-comparison event
+\[
+  D_r=O_\rho\cap\bigcap_{v\in V}A_{v,S_v}\cap T^c.
+\]
+The finite-comparison property follows from the closure of the experiment's
+finite-comparison events under complements and finite intersections, as
+recorded in \(\noderef{LuriaPriorityExperiment}\).  Give an empty cell the
+coefficient \(0\) on both sides.  If \(D_r\) is nonempty, give it the
+ordering coefficient
+\[
+  c_r=\sum_{v\in V}\log |C_{\rho,v}|
+\]
+and the availability coefficient
+\[
+  e_r=\sum_{v\in V}
+    \begin{cases}
+      0,&S_v=\varnothing,\\
+      \log |S_v|,&S_v\ne\varnothing.
+    \end{cases}
+\]
+Off \(T\), exactly one such common cell contains a given sample \(\omega\):
+the one with
+\(\rho=\mathcal E.\mathrm{priorityOrdering}(\omega)\) and with
+\(S_v=\mathcal A_X.\mathrm{availableEdges}(\alpha_\omega,v)\) when \(v\) is
+first, and \(S_v=\varnothing\) otherwise.  Hence the two original integrands
+agree off \(T\) with the two common-cell finite indicator combinations just
+defined.  Since \(T\) has expectation-zero indicator,
+\(\noderef{LuriaPriorityExperiment}\) allows us to replace each integrand by
+its common-cell version without changing its unconditional expectation.
+
+It remains to check \(c_r\le e_r\) for every nonempty common cell.  Choose
+\(\omega\in D_r\).  Because \(\omega\notin T\), all priorities are distinct,
+and because \(\omega\in O_\rho\), its priority ordering is \(\rho\).  For
+each vertex \(v\), apply
+\(\noderef{LuriaCoordinateSupportTieFreeAvailableComparison}\).  If \(v\) is
+first in \(X_v\), the node gives
+\[
+  |C_{\rho,v}|
+  \le
+  \mathcal A_X.\mathrm{availableCount}(\alpha_\omega,v)
+  =
+  |\mathcal A_X.\mathrm{availableEdges}(\alpha_\omega,v)|
+  =
+  |S_v|,
+\]
+where the last equality comes from the cell \(A_{v,S_v}\).  The set
+\(S_v\) is nonempty in this case because the matching edge \(X_v\) is
+available.  If \(v\) is not first, the same tie-free comparison gives
+\(|C_{\rho,v}|\le1\), while the cell \(A_{v,S_v}\) gives
+\(S_v=\varnothing\) and the available coefficient is \(0=\log 1\).  In both
+cases \(C_{\rho,v}\) is nonempty because it contains the coordinate value
+\(X_v\) of the base matching \(X\), so monotonicity of the real logarithm
+gives the vertexwise inequality between the ordering and availability
+coefficients.  Summing over \(v\) gives \(c_r\le e_r\).
+
+Finally apply
+\(\noderef{LuriaPriorityExperimentFiniteLinearCombinationMono}\) to the two
+finite indicator combinations on the common cells.  Its hypotheses are
+exactly the finite-comparison property of the cells and the coefficientwise
+inequality just proved, so it gives the desired inequality of unconditional
+expectations.
+\end{proof}

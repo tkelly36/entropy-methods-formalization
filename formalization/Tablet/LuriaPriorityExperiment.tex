@@ -1,0 +1,164 @@
+\begin{definition}
+Fix a \(k\)-uniform, \(d\)-regular finite hypergraph \(H=(V,E)\), a perfect
+matching \(X\), and the available-edge data of
+\(\noderef{LuriaAvailableEdges}\).  A Luria priority experiment consists of
+the following formal data.  First there is a priority sample space \(\Omega\)
+and a real-valued priority map
+\[
+  \alpha:\Omega\to(V\to\mathbb R).
+\]
+The experiment provides conditional probability operators after conditioning
+on \(\alpha_v=t\), conditional probability and conditional expectation
+operators after conditioning on both \(\alpha_v=t\) and firstness of \(v\) in
+the matching edge \(X_v\), a conditional expectation operator after
+conditioning only on \(\alpha_v=t\), and an unconditional expectation
+operator on \(\Omega\).  These priority and conditional probability data
+satisfy the independent-uniform-priority predicate of
+\(\noderef{LuriaIndependentUniformPriorities}\).  The experiment also
+records the finite-comparison event predicate inherited from the product
+priority calculus, and it also records the corresponding bounded
+finite-comparison predicate for real-valued functions.  This predicate
+contains finite linear combinations of indicators of finite-comparison
+events and is the class to which the product-cube disintegration applies.
+The finite-comparison event predicate includes the pairwise equality events
+\(\{\omega:\alpha_\omega(u)=\alpha_\omega(w)\}\), closure under complement,
+finite intersection, and finite union, and, for every ordering
+\(\rho:V\simeq\operatorname{Fin}(|V|)\), a finite-comparison event whose
+truth set is exactly the ordering cell \(\{\omega:\rho_\omega=\rho\}\).
+In addition, distinct vertices have zero-probability priority ties, recorded
+in expectation form:
+for every \(u\ne v\),
+\[
+  \Expect_\omega {\bf 1}_{\{\alpha_\omega(u)=\alpha_\omega(v)\}}=0 .
+\]
+
+The experiment also records a finite ordering associated with each priority
+sample.  This is a map
+\[
+  \rho_\omega:V\simeq \operatorname{Fin}(|V|)
+\]
+such that strict priority is respected: if
+\(\alpha_\omega(v)<\alpha_\omega(u)\), then the value of \(u\) under
+\(\rho_\omega\) is smaller than the value of \(v\), so \(u\) is exposed
+before \(v\).  A finite probability law on the set of such orderings is also
+part of the structure, and it represents expectations of functions of the
+induced ordering by the identity
+\[
+  \Expect_\omega F(\rho_\omega)
+    =
+    \sum_{\rho:V\simeq\operatorname{Fin}(|V|)}
+      \Pr_{\mathrm{ord}}(\rho) F(\rho)
+\]
+for every real-valued function \(F\) on the finite set of orderings.
+
+For each fixed vertex \(v\), the experiment records the following integral
+identity for the particular function \(\log N_v\), where \(N_v\) is the
+available count supplied by \(\noderef{LuriaAvailableEdges}\):
+\[
+  \Expect_\omega \log N_v
+    =
+    \int_0^1
+      \Expect_\omega(\log N_v\mid \alpha_v=t)\,dt .
+\]
+It also records that this same function \(\omega\mapsto\log N_v(\omega)\)
+is a bounded finite-comparison function in the stored product-priority
+calculus sense.
+After conditioning on \(\alpha_v=t\), the conditional expectation of this
+same logarithmic available count is required to split as
+\[
+\begin{aligned}
+  \Expect_\omega(\log N_v\mid \alpha_v=t)
+  &=
+    \Pr(v\text{ first in }X_v\mid\alpha_v=t)
+      \Expect_\omega(\log N_v\mid \alpha_v=t,\ v\text{ first in }X_v)\\
+  &\quad+
+    \Pr(v\text{ not first in }X_v\mid\alpha_v=t)
+      0 .
+\end{aligned}
+\]
+
+The named quantities used later are defined from those operators and the
+available-edge data.  The conditional expectation
+\[
+  \Expect{N_v\mid X,\alpha_v=t,\ v\text{ first in }X_v},
+\]
+is the conditional expectation, under \(\alpha_v=t\) and firstness of \(v\)
+in \(X_v\), of the available count \(N_v\) defined in
+\(\noderef{LuriaAvailableEdges}\).  The first-event probability is the
+conditional probability, given \(\alpha_v=t\), of the event that \(v\) is
+first in \(X_v\).  For each candidate edge \(f\), the edge-availability
+probability is the conditional probability, given \(\alpha_v=t\) and
+firstness of \(v\) in \(X_v\), that \(f\) belongs to the available-edge set
+of \(\noderef{LuriaAvailableEdges}\).  Conditional probabilities given
+\(\alpha_v=t\) respect fiber congruence.  Firstness-conditioned
+probabilities of finite-comparison events are at most \(1\), and, when
+\[
+  \Pr(v\text{ first in }X_v\mid\alpha_v=t)>0,
+\]
+they are monotone under implications that hold on the fiber
+\(\alpha_v=t\) together with firstness of \(v\) in \(X_v\).
+For every vertex \(v\), real \(t\), and finite set \(A\subseteq V\), the
+experiment also records that the lower-tail event
+\[
+  \{\omega:\alpha_\omega(u)<t\text{ for every }u\in A\}
+\]
+is finite-comparison, so it may be used as the target event in this
+monotonicity principle.
+
+The experiment also exports the generic unconditional indicator algebra
+inherited from the finite product priority calculus: unconditional
+expectation is linear on finite linear combinations of finite-comparison
+event indicators; every finite-comparison indicator has nonnegative
+unconditional expectation; unconditional expectation of indicators is
+monotone under inclusion of finite-comparison events; and an unconditional
+expectation is unchanged when the integrand is altered only on a
+finite-comparison event whose indicator has expectation \(0\).  It also
+exports finite linearity for firstness-conditioned expectation.  For every
+finite index set \(I\), coefficients \(a_i\), and finite-comparison events
+\(B_i\),
+\[
+  \Expect\!\left(\sum_{i\in I}a_i{\bf 1}_{B_i}
+      \mid \alpha_v=t,\ v\text{ first in }X_v\right)
+  =
+  \sum_{i\in I} a_i
+    \Expect({\bf 1}_{B_i}\mid \alpha_v=t,\ v\text{ first in }X_v).
+\]
+It also exports the probability-law identities for the same
+firstness-conditioned operators.  For every finite-comparison event \(B\),
+\[
+  \Pr(B\mid \alpha_v=t,\ v\text{ first in }X_v)
+  =
+  \Expect({\bf 1}_B\mid \alpha_v=t,\ v\text{ first in }X_v),
+\]
+and this probability is nonnegative.  If the firstness event has positive
+conditional probability given \(\alpha_v=t\), then the whole sample space has
+firstness-conditioned probability \(1\):
+\[
+  \Pr(\Omega\mid \alpha_v=t,\ v\text{ first in }X_v)=1 .
+\]
+Equivalently, in the same positive-mass case, the
+firstness-conditioned probability of the first-in-\(X_v\) event itself is
+\(1\).
+
+Finally, the experiment exports the positive-mass firstness-conditioned
+finite indicator-sum principle.  If
+\[
+  \Pr(v\text{ first in }X_v\mid \alpha_v=t)>0,
+\]
+\(S\) is a finite set of candidate edges, each event \(B_f\) is
+finite-comparison, and \(G\) agrees on the event that \(v\) is first in its
+matching edge with
+\(\sum_{f\in S}{\bf 1}_{B_f}\), then for every \(t\)
+\[
+  \Expect(G\mid \alpha_v=t,\ v\text{ first in }X_v)
+  =
+  \sum_{f\in S}
+    \Pr(B_f\mid \alpha_v=t,\ v\text{ first in }X_v).
+\]
+For every vertex \(v\) and candidate edge \(f\), the event
+\[
+  \{\omega:f\in\mathrm{availableEdges}(\alpha_\omega,v)\}
+\]
+is recorded as finite-comparison, so this principle applies to the finite
+family of edges containing \(v\).
+\end{definition}

@@ -1,0 +1,64 @@
+\begin{helper}[Tie-free coordinate support is available]
+Fix a perfect matching \(X\), a priority sample \(\omega\), an ordering
+\(\rho\), and a vertex \(v\).  Suppose that the experiment ordering of
+\(\omega\) is \(\rho\), that no two vertices have equal priority under
+\(\omega\), and that \(v\) is first in its matching edge \(X_v\).  Consider
+the coordinate-support set consisting of all edges \(Y_v\) obtained from
+perfect matchings \(Y\) whose matching-edge coordinates agree with those of
+\(X\) at every vertex \(u\) with \(\rho(u)<\rho(v)\).  Every edge in this
+coordinate-support set belongs to the available-edge set
+\(\mathcal A_X(\alpha_\omega,v)\).  Consequently the coordinate-support
+cardinality is at most the available count \(N_v(\omega,X)\).  If instead
+\(v\) is not first in \(X_v\), then the same coordinate-support set has
+cardinality at most \(1\), and \(N_v(\omega,X)=1\).
+\end{helper}
+\begin{proof}
+Let \(f=Y_v\) be a member of the displayed coordinate support.  Then \(Y\) is
+a perfect matching, \(Y_v\in H.edges\), and \(v\in Y_v\), by
+\(\noderef{HypergraphPerfectMatching}\) and the matching-edge fields in
+\(\noderef{LuriaAvailableEdges}\).  Since \(v\) is first in \(X_v\), the
+definition of \(\noderef{LuriaAvailableEdges}\) says that it is enough to
+verify one of its three alternatives for \(f\).
+
+If \(f=X_v\), the matching-edge alternative applies.  If \(f\ne X_v\) and
+\(f\) is bad through \(v\), the bad-edge alternative applies.  It remains to
+handle the case \(f\ne X_v\) and \(f\) is not bad through \(v\).  Fix
+\(w\in f\), \(w\ne v\), and \(u\in X_w\).  We prove
+\(\alpha_\omega(u)<\alpha_\omega(v)\).  If not, then
+\(\alpha_\omega(v)\le \alpha_\omega(u)\).  The equality case would be a
+priority tie unless \(u=v\).  If \(u=v\), then \(v,w\in X_w\cap f\), so
+\(f\) has intersection of size at least two with the matching edge \(X_w\);
+this is exactly a bad-through-\(v\) edge, contrary to the present case.
+Thus \(u\ne v\), and the tie-free hypothesis gives
+\(\alpha_\omega(v)<\alpha_\omega(u)\).
+
+By the strict-priority ordering compatibility in
+\(\noderef{LuriaPriorityExperiment}\), the inequality
+\(\alpha_\omega(v)<\alpha_\omega(u)\) implies \(\rho(u)<\rho(v)\).  Hence the
+support condition gives \(Y_u=X_u=X_w\).  The two \(Y\)-matching edges
+\(Y_u\) and \(Y_v=f\) both contain \(w\).  Perfect-matching disjointness from
+\(\noderef{HypergraphPerfectMatching}\) forces them to be equal, so
+\(f=X_w\).  Since \(v\in f=X_w\), the uniqueness clause in
+\(\noderef{LuriaAvailableEdges}\) gives \(X_w=X_v\), contradicting
+\(f\ne X_v\).  Therefore the negation was impossible, and the lower-tail
+alternative in \(\noderef{LuriaAvailableEdges}\) holds for every such \(w\)
+and \(u\).
+
+We have proved that each member of the coordinate support is available.  On
+the first-in-\(X_v\) event, \(\noderef{LuriaAvailableEdges}\) identifies the
+available count with the cardinality of the available-edge set.  Taking
+cardinalities of the proved inclusion gives the asserted bound.
+
+Now suppose \(v\) is not first in \(X_v\).  By the defining firstness
+equivalence in \(\noderef{LuriaAvailableEdges}\), there is a vertex
+\(u\in X_v\), \(u\ne v\), such that
+\(\alpha_\omega(u)<\alpha_\omega(v)\) fails.  Since there are no priority
+ties, this implies \(\alpha_\omega(v)<\alpha_\omega(u)\).  The strict-priority
+ordering compatibility in \(\noderef{LuriaPriorityExperiment}\) gives
+\(\rho(u)<\rho(v)\).  Hence every perfect matching \(Y\) contributing to the
+coordinate support satisfies \(Y_u=X_u=X_v\).  Both \(Y_u\) and \(Y_v\)
+contain \(v\), so perfect-matching disjointness forces \(Y_v=Y_u=X_v\).
+Thus every support value is the single edge \(X_v\), and the support
+cardinality is at most \(1\).  The nonfirst convention in
+\(\noderef{LuriaAvailableEdges}\) gives \(N_v(\omega,X)=1\).
+\end{proof}

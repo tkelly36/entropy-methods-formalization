@@ -1,0 +1,233 @@
+\begin{helper}[Coordinate supports are bounded by available counts]
+Let \(H\) be a finite \(k\)-uniform, \(d\)-regular hypergraph on \(V\), with
+\(k>0\), and assume that the set \(\PM(H)\) of perfect matchings is nonempty.
+For each perfect matching \(X\), let \(\mathcal A_X\) be the available-edge
+structure of \(\noderef{LuriaAvailableEdges}\), and let \(\mathcal E_X\) be a
+Luria priority experiment for \(X\) in the sense of
+\(\noderef{LuriaPriorityExperiment}\).  Assume that all these experiments have
+the same ordering law \(q\) on the finite set
+\(V\simeq\operatorname{Fin}(|V|)\); equivalently,
+\(\mathcal E_X.\mathrm{priorityOrderingLaw}=q\) for every perfect matching
+\(X\).  Then
+\[
+  \log M(H)
+  \le
+  \mathbb E_{X\sim \mathrm{Unif}(\PM(H))}
+    \sum_{v\in V}
+      \mathbb E_{\omega\sim \mathcal E_X}
+      \log N_v(\omega,X),
+\]
+where \(N_v(\omega,X)\) denotes
+\(\mathcal A_X.\mathrm{availableCount}(\alpha_\omega,v)\).
+\end{helper}
+\begin{proof}
+Write \(\Omega_X\) for the priority sample space of \(\mathcal E_X\), write
+\(\alpha_\omega\) for its priority vector, and write
+\[
+  \rho_\omega:V\simeq\operatorname{Fin}(|V|)
+\]
+for the ordering attached to the same priority sample.  The set \(\PM(H)\) is
+finite and nonempty, so \(\noderef{UniformProbabilityLaw}\) gives the uniform
+law on it.  By \(\noderef{HypergraphPerfectMatchingCount}\), \(M(H)\) is the
+cardinality of this finite type of perfect matchings.
+
+For a perfect matching \(X\), let \(X_v\) denote the unique edge of \(X\)
+containing \(v\).  This is the matching-edge map supplied by
+\(\noderef{LuriaAvailableEdges}\); its existence, vertex membership, and
+uniqueness are recorded there.  Since \(k>0\), every edge in a perfect matching
+is nonempty, and \(\noderef{LuriaPerfectMatchingCoordinateEncoding}\) gives the
+two coordinate facts needed below: the map
+\[
+  X\longmapsto (v\mapsto X_v)
+\]
+from \(\PM(H)\) to \((\mathcal P(V))^V\) is injective, and its image has
+cardinality \(M(H)\).
+
+Apply \(\noderef{RandomisedChainRuleCoordinateSupports}\) to the nonempty
+finite set \(\PM(H)\) with this coordinate encoding and with coordinate index
+set \(V\).  The ordering sample space is the finite type
+\(V\simeq\operatorname{Fin}(|V|)\), the ordering law is the single common
+law \(q\), and the ordering attached to an ordering-sample \(\rho\) is
+\(\rho\) itself.  Thus the ordering sample and the uniformly chosen perfect
+matching are sampled independently, exactly as required by
+\(\noderef{RandomisedChainRuleCoordinateSupports}\) and by the paper's
+choice of priorities before the matching is inspected.  In the resulting
+finite average, the summand attached to a base matching \(X\) and an ordering
+\(\rho\) is
+\(\sum_v\log |A_v^{\rho,X}|\), where \(A_v^{\rho,X}\) is the set of possible
+values of the \(v\)-coordinate among perfect matchings whose coordinates
+agree with \(X\) at every vertex \(u\) with \(\rho(u)<\rho(v)\).  The
+chain-rule bound gives
+\[
+  \log M(H)
+  \le
+  \sum_{X\in\PM(H)}U_{\PM(H)}(X)
+    \sum_{\rho}q(\rho)
+      \sum_{v\in V}\log |A_v^{\rho,X}|,
+\]
+and no ordering law in this inequality depends on \(X\).
+
+We next compare the summand for the sampled ordering \(\rho_\omega\) with the
+available count determined by the same base matching \(X\) and the same
+priority sample \(\omega\).  Fix \(X\in\PM(H)\), fix
+\(\omega\in\Omega_X\) with no priority ties, and fix a vertex \(v\).  Suppose
+first that \(v\) is first in \(X_v\) for \(\alpha_\omega\).  Let
+\(f\in A_v^{\rho_\omega,X}\).  Then some perfect matching \(Z\) agrees with
+\(X\) at every \(\rho_\omega\)-earlier vertex and has \(Z_v=f\).  Hence
+\(f\in H.edges\) and \(v\in f\), by
+\(\noderef{HypergraphPerfectMatching}\).  If \(f=X_v\), then \(f\) is
+available by the first alternative in the definition of
+\(\noderef{LuriaAvailableEdges}\).  Assume \(f\ne X_v\).  We verify the
+lower-tail alternative in that same definition; this is enough whether or
+not \(f\) is bad, since bad edges through \(v\) are also allowed by a
+separate branch.  Take \(w\in f\setminus\{v\}\) and \(u\in X_w\).  If
+\(\alpha_\omega(u)\ge\alpha_\omega(v)\), the no-tie assumption gives
+\(\alpha_\omega(v)<\alpha_\omega(u)\).  The strict-priority compatibility
+field in \(\noderef{LuriaPriorityExperiment}\) then gives
+\(\rho_\omega(u)<\rho_\omega(v)\).  Since \(Z\) and \(X\) agree at all
+earlier vertices, \(Z_u=X_u=X_w\), while \(Z_v=f\).  The two \(Z\)-edges
+\(Z_u\) and \(Z_v\) both contain \(w\).  The disjointness clause of
+\(\noderef{HypergraphPerfectMatching}\) forces them to be equal.  Thus
+\(f=X_w\).  But \(f\) also contains \(v\), so the uniqueness clause of
+\(\noderef{LuriaAvailableEdges}\) for the fixed matching \(X\) gives
+\(f=X_v\), contrary to the present case.  Therefore
+\(\alpha_\omega(u)<\alpha_\omega(v)\) for every such \(w\) and \(u\), exactly
+as required for
+\[
+  f\in\mathcal A_X.\mathrm{availableEdges}(\alpha_\omega,v).
+\]
+So, on the first event, \(A_v^{\rho_\omega,X}\) is contained in the available
+edge set, and the cardinality clause of \(\noderef{LuriaAvailableEdges}\)
+gives
+\[
+  |A_v^{\rho_\omega,X}|\le N_v(\omega,X).
+\]
+
+If \(v\) is not first in \(X_v\) and there are no ties in \(X_v\), then the
+definition of firstness in \(\noderef{LuriaAvailableEdges}\) gives a vertex
+\(u\in X_v\), \(u\ne v\), with
+\(\alpha_\omega(v)<\alpha_\omega(u)\).  By the same strict-priority
+compatibility field of \(\noderef{LuriaPriorityExperiment}\),
+\(u\) is \(\rho_\omega\)-earlier than \(v\).  Every matching \(Z\) in the
+coordinate-support fiber agrees with \(X\) at \(u\), so
+\(Z_u=X_u=X_v\).  Since \(u\) and \(v\) lie in the same edge \(X_v\), the
+perfect-matching disjointness clause forces \(Z_v=X_v\).  Hence
+\(|A_v^{\rho_\omega,X}|\le1\).  The nonfirst convention in
+\(\noderef{LuriaAvailableEdges}\) says \(N_v(\omega,X)=1\), so again
+\[
+  |A_v^{\rho_\omega,X}|\le N_v(\omega,X).
+\]
+Because the support set is nonempty whenever it is formed from the base
+matching \(X\), and \(N_v(\omega,X)\ge1\) in both cases, monotonicity of
+\(\log\) gives
+\[
+  \log |A_v^{\rho_\omega,X}|
+  \le
+  \log N_v(\omega,X)
+\]
+for every tie-free \(\omega\).
+
+It remains to pass this pointwise, tie-free comparison through expectation.
+For each distinct pair \(a,b\in V\),
+\(\noderef{LuriaPriorityExperiment}\) states both that the tie event
+\(\alpha_\omega(a)=\alpha_\omega(b)\) is finite-comparison and that the
+unconditional expectation of its indicator is \(0\).  The same node states
+closure of finite-comparison events under finite union, unconditional finite
+linearity for finite sums of finite-comparison indicators, nonnegativity of
+indicator expectations, and monotonicity of indicator expectations under
+event inclusion.  Inducting over the finite list of unordered pairs, these
+facts show that the union \(T\) of all pairwise tie events is a
+finite-comparison event and that
+\[
+  \mathbb E{\bf 1}_T=0.
+\]
+Indeed each partial union is contained in the corresponding finite sum of
+pair indicators; finite linearity evaluates the expectation of that sum as
+the sum of the pairwise zero expectations, monotonicity gives the upper
+bound, and nonnegativity gives the lower bound.
+
+The last unconditional-algebra clause in
+\(\noderef{LuriaPriorityExperiment}\) says that unconditional expectation is
+unchanged when an integrand is altered only on a finite-comparison event
+whose indicator has expectation \(0\).  Apply this clause to replace both
+\[
+  \omega\mapsto\sum_{v\in V}\log |A_v^{\rho_\omega,X}|
+  \qquad\text{and}\qquad
+  \omega\mapsto\sum_{v\in V}\log N_v(\omega,X)
+\]
+by versions that agree with them off \(T\), and on \(T\) are chosen to make
+the displayed tie-free pointwise inequality hold.  We now spell out why the
+comparison is an allowed finite-indicator calculation, rather than an appeal
+to an unrecorded monotonicity theorem for arbitrary functions.  The
+available-count side is finite-valued: for each vertex \(v\) and each
+finite set \(S\) of candidate edges, the event
+\[
+  \{\omega:
+      \mathcal A_X.\mathrm{availableEdges}(\alpha_\omega,v)=S\}
+\]
+is obtained by finite intersections and complements of the
+edge-availability events
+\(\{\omega:f\in\mathcal A_X.\mathrm{availableEdges}(\alpha_\omega,v)\}\),
+which are finite-comparison by \(\noderef{LuriaPriorityExperiment}\).
+Hence
+\[
+  \omega\mapsto \log N_v(\omega,X)
+\]
+is a finite linear combination of indicators of finite-comparison events,
+with coefficients \(\log |S|\) for the corresponding finite sets \(S\).
+On the ordering side, for every ordering
+\(\rho:V\simeq\operatorname{Fin}(|V|)\),
+\(\noderef{LuriaPriorityExperiment}\) supplies a finite-comparison event
+\(B_\rho\) equivalent to \(\{\omega:\rho_\omega=\rho\}\).  Therefore
+\[
+  \omega\mapsto \sum_v\log |A_v^{\rho_\omega,X}|
+\]
+is the finite sum over \(\rho\) of the constant
+\(\sum_v\log |A_v^{\rho,X}|\) times the indicator of \(B_\rho\).  After the
+null-event replacement on \(T\), the nonnegative difference between the
+right-hand finite indicator combination and the left-hand finite indicator
+combination is itself a finite sum over cells cut out by the union of these
+finite-comparison partitions.  On each cell its coefficient is
+nonnegative, by the tie-free pointwise inequality just proved.  Finite
+linearity, nonnegativity of finite-comparison indicator expectations, and
+finite union/intersection closure from \(\noderef{LuriaPriorityExperiment}\)
+therefore give
+\[
+  \mathbb E_{\omega\sim\mathcal E_X}
+    \sum_{v\in V}\log |A_v^{\rho_\omega,X}|
+  \le
+  \sum_{v\in V}
+    \mathbb E_{\omega\sim\mathcal E_X}\log N_v(\omega,X).
+\]
+
+Finally use the ordering-pushforward identity in
+\(\noderef{LuriaPriorityExperiment}\), together with the shared-law
+hypothesis.  For the real-valued function
+\[
+  F_X(\rho)=\sum_{v\in V}\log |A_v^{\rho,X}|
+\]
+on the finite type of orderings, that identity gives
+\[
+  \mathbb E_{\omega\sim\mathcal E_X}F_X(\rho_\omega)
+  =
+  \sum_{\rho}\mathcal E_X.\mathrm{priorityOrderingLaw}(\rho)F_X(\rho).
+\]
+Since \(\mathcal E_X.\mathrm{priorityOrderingLaw}=q\), this rewrites to
+\[
+  \sum_{\rho}q(\rho)F_X(\rho)
+  =
+  \mathbb E_{\omega\sim\mathcal E_X}F_X(\rho_\omega).
+\]
+Substituting this equality into the randomized chain-rule bound, and then
+using the expectation comparison just proved for each matching \(X\), yields
+\[
+  \log M(H)
+  \le
+  \sum_{X\in\PM(H)}U_{\PM(H)}(X)
+    \sum_{v\in V}
+      \mathbb E_{\omega\sim\mathcal E_X}\log N_v(\omega,X).
+\]
+This is exactly the displayed inequality, with
+\(N_v(\omega,X)=
+\mathcal A_X.\mathrm{availableCount}(\alpha_\omega,v)\).
+\end{proof}

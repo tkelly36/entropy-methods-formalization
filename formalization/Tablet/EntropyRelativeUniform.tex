@@ -1,0 +1,57 @@
+\begin{lemma}
+Let \(U_S\) be the uniform law on a nonempty finite set \(S\).  For every
+\(S\)-valued law \(q\),
+\[
+  \Ent(q)=\log |S|-\DKL{q}{U_S}.
+\]
+\end{lemma}
+\begin{proof}
+First verify the absolute-continuity hypothesis needed to use cross-entropy
+with the second law \(U_S\).  By \(\noderef{AbsolutelyContinuous}\), this
+means proving that for every \(s\in S\), the implication
+\[
+  U_S(s)=0\Longrightarrow q(s)=0
+\]
+holds.  Since \(S\) is nonempty and finite, \(|S|>0\).  Hence
+\(|S|^{-1}>0\).  By \(\noderef{UniformProbabilityLaw}\),
+\[
+  U_S(s)=|S|^{-1}
+\]
+for every \(s\), so \(U_S(s)>0\) for every \(s\).  Therefore \(U_S(s)=0\) is
+impossible, and the required implication \(U_S(s)=0\Longrightarrow q(s)=0\)
+holds vacuously for every \(s\).  Thus \(q\ll U_S\).
+
+By \(\noderef{FiniteCrossEntropy}\), the cross-entropy \(\Ent(q;U_S)\) is
+\[
+  -\sum_{s:q(s)>0} q(s)\log U_S(s).
+\]
+The same uniform-law formula gives
+\[
+  \log U_S(s)=\log(|S|^{-1})=-\log |S|.
+\]
+Therefore each support summand is
+\[
+  -q(s)\log U_S(s)=q(s)\log |S|,
+\]
+and hence
+\[
+  \Ent(q;U_S)=\sum_{s:q(s)>0}q(s)\log |S|.
+\]
+Now compare this support-restricted sum with the full sum over \(S\).  If
+\(s\) is omitted, then it is not true that \(q(s)>0\).  The nonnegativity
+part of \(\noderef{FiniteProbabilityLaw}\) gives \(0\le q(s)\), so
+\(q(s)=0\).  Therefore the omitted full-sum term \(q(s)\log |S|\) is
+\(0\cdot \log |S|=0\).  Hence adding the omitted terms changes nothing, and
+the last sum is
+\[
+  \Bigl(\sum_{s\in S}q(s)\Bigr)\log |S|=\log |S|,
+\]
+because \(\noderef{FiniteProbabilityLaw}\) states that the total mass of the
+law \(q\) is \(1\).  Finally, applying \(\noderef{RelativeCrossEntropy}\) to
+the already verified relation \(q\ll U_S\) gives
+\[
+  \DKL{q}{U_S}=\Ent(q;U_S)-\Ent(q)=\log |S|-\Ent(q).
+\]
+Rearranging this equality gives
+\(\Ent(q)=\log |S|-\DKL{q}{U_S}\), as required.
+\end{proof}

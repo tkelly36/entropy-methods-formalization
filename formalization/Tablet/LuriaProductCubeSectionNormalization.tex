@@ -1,0 +1,27 @@
+\begin{helper}[Coordinate-section normalization]
+For the coordinate-section operators
+\(\noderef{LuriaProductCubeConditionalExpectation}\) and
+\(\noderef{LuriaProductCubeConditionalProbability}\), the conditional
+probability of any finite-comparison event is the conditional expectation of
+that event's indicator.  Moreover, whenever \(0\le t\le1\), the section
+expectation of the constant-one function and the section probability of the
+whole event are both \(1\).
+\end{helper}
+\begin{proof}
+The conditional probability operator is defined in
+\(\noderef{LuriaProductCubeConditionalProbability}\) by applying the
+conditional expectation operator to the indicator of the event.  Therefore,
+for every finite-comparison event \(B\), the displayed indicator identity is
+immediate from the definition.  The finite-comparison hypothesis is part of
+the recorded statement because these are the events used by the later
+product-cube analytic package.  For \(0\le t\le1\),
+\(\noderef{LuriaProductCubeConditionalExpectation}\) fixes the selected
+coordinate \(\alpha_v\) to \(t\) and integrates the resulting section over the
+remaining product cube.  The section of the constant-one function is again
+identically one on that remaining cube, whose total mass is \(1\) by the same
+finite-product normalization used in
+\(\noderef{LuriaProductCubeMeasureNormalization}\).  Hence the conditional
+expectation of \(1\) is \(1\).  Taking the event to be the whole space, its
+indicator is the constant-one function, so the conditional probability of the
+whole event is also \(1\).
+\end{proof}

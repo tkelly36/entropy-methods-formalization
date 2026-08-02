@@ -1,0 +1,40 @@
+\begin{helper}[Perfect matchings are encoded by their matching-edge coordinates]
+Let \(H=(V,E)\) be a finite \(k\)-uniform hypergraph with \(k>0\).  For each
+perfect matching \(X\in\PM(H)\), let \(X_v\) denote the matching edge of \(X\)
+containing \(v\), as supplied by the available-edge data.  Then the coordinate
+map
+\[
+  X\longmapsto (v\mapsto X_v)
+\]
+from \(\PM(H)\) to \((\mathcal P(V))^V\) is injective.  Consequently the image
+of \(\PM(H)\) under this coordinate map has cardinality \(M(H)\).
+\end{helper}
+\begin{proof}
+The definition of perfect matching is \(\noderef{HypergraphPerfectMatching}\):
+the matching \(X\) is a finite set of edges of \(H\), its distinct edges are
+pairwise disjoint, and their union is all of \(V\).  The available-edge
+structure \(\noderef{LuriaAvailableEdges}\) supplies, for each perfect matching
+\(X\), a matching edge \(X_v\in X\) containing \(v\), and states that if
+\(e\in X\) contains \(v\), then \(X_v=e\).  The count \(M(H)\) is the cardinal
+of the finite set of perfect matchings by
+\(\noderef{HypergraphPerfectMatchingCount}\).
+
+Let \(X,Y\in\PM(H)\) have the same coordinate vector, so \(X_v=Y_v\) for every
+vertex \(v\).  We prove \(X=Y\) as finite sets of edges.  Fix an edge
+\(e\in X\).  Since \(X\subseteq E\), the edge \(e\) is an edge of \(H\).  By
+\(\noderef{HypergraphKUniform}\), \(e\) has cardinality \(k\).  Because
+\(k>0\), the finite set \(e\) is nonempty; choose \(v\in e\).  The defining
+property of the matching-edge coordinate for \(X\) gives \(X_v=e\).  The
+coordinate vectors of \(X\) and \(Y\) are equal, hence \(Y_v=e\).  Since
+\(Y_v\in Y\), it follows that \(e\in Y\).  Thus \(X\subseteq Y\).  The same
+argument with \(X\) and \(Y\) interchanged gives \(Y\subseteq X\), and hence
+\(X=Y\).  This proves injectivity of the coordinate map.
+
+For the cardinality statement, the image of a finite set under an injective map
+has the same cardinality as its domain.  The domain here is the subtype of all
+finite sets \(X\) satisfying the perfect-matching predicate.  By
+\(\noderef{HypergraphPerfectMatching}\), such an \(X\) is automatically a
+subset of \(H.edges\), so this subtype is exactly the filtered powerset used in
+\(\noderef{HypergraphPerfectMatchingCount}\).  Therefore the image cardinal is
+precisely \(M(H)\).
+\end{proof}

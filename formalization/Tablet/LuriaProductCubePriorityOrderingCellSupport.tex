@@ -1,0 +1,28 @@
+\begin{helper}[Finite-comparison support for ordering cells]
+Fix an ordering \(\rho\) of the finite vertex set.  There is a
+finite-comparison event \(B_\rho\) such that, for every product-cube priority
+vector \(\omega\), \(B_\rho(\omega)\) holds exactly when the sorted priority
+ordering \(\noderef{LuriaProductCubePriorityOrdering}\) is equal to \(\rho\).
+\end{helper}
+\begin{proof}
+Let \(B_\rho\) be the event that, whenever \(i\le j\), the vertex
+\(\rho^{-1}(i)\) has lexicographic priority key at most the key of
+\(\rho^{-1}(j)\).  The key is the pair consisting of the negative priority
+coordinate and the fixed tie-break index.  Each single key comparison is
+therefore either the strict coordinate comparison
+\(\omega_{\rho^{-1}(j)}<\omega_{\rho^{-1}(i)}\), or that comparison union the
+coordinate equality case, according to the fixed tie-break order.  Hence each
+single comparison is a finite-comparison event, and \(B_\rho\), being a finite
+intersection of these comparisons, is also a finite-comparison event.
+
+If \(B_\rho\) holds, then the list
+\((\rho^{-1}(0),\ldots,\rho^{-1}(|V|-1))\) is sorted by the same lexicographic
+key used in \(\noderef{LuriaProductCubePriorityOrdering}\).  It contains every
+vertex exactly once, so uniqueness of the sorted list gives the actual sorted
+list used by \(\noderef{LuriaProductCubePriorityOrdering}\).  The induced
+index equivalence is therefore \(\rho\).  Conversely, if the concrete sorted
+ordering is \(\rho\), the index of each vertex in the sorted list is its
+\(\rho\)-index.  The sorted list is pairwise ordered by the key, so every
+comparison required in the definition of \(B_\rho\) holds.  Thus \(B_\rho\) is
+equivalent to the ordering cell.
+\end{proof}

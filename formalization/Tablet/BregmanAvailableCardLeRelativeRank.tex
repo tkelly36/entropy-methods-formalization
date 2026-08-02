@@ -1,0 +1,41 @@
+\begin{helper}[Available values inject into the relative-rank tail]
+Let \(A\) be a square matrix, let \(\sigma\in\mathcal S(A)\), fix a row
+\(i\), and fix an ordering of the rows.  Put
+\[
+  T_i(\sigma)=\{j:\sigma(j)\in R_i\}.
+\]
+Then \(i\in T_i(\sigma)\).  Moreover, the set of possible values at row \(i\)
+among supported permutations agreeing with \(\sigma\) on all earlier rows has
+cardinality at most
+\[
+  |\{j\in T_i(\sigma): i\preceq j\}|.
+\]
+\end{helper}
+\begin{proof}
+Since \(\sigma\in\mathcal S(A)\), \(\noderef{BregmanSupportedPermutations}\)
+gives \(\sigma(r)\in R_r\) for every row \(r\).  Taking \(r=i\) gives
+\(\sigma(i)\in R_i\), hence \(i\in T_i(\sigma)\).
+
+Let \(a\) be a possible value at row \(i\).  By definition, there is a
+supported permutation \(\tau\in\mathcal S(A)\) such that
+\(\tau(j)=\sigma(j)\) for every row \(j\) earlier than \(i\), and
+\(\tau(i)=a\).  Since \(\tau\in\mathcal S(A)\),
+\(\noderef{BregmanSupportedPermutations}\) gives
+\(\tau(i)\in R_i\), so \(a\in R_i\).  Therefore the row
+\(j=\sigma^{-1}(a)\) belongs to \(T_i(\sigma)\), because
+\(\sigma(j)=a\in R_i\).
+
+We claim that \(j=\sigma^{-1}(a)\) is not earlier than \(i\).  If it were
+earlier, then the agreement condition would give
+\[
+  \tau(j)=\sigma(j)=a.
+\]
+But also \(\tau(i)=a\).  Since \(\tau\) is a permutation, it is injective, so
+\(j=i\), contradicting that \(j\) is earlier than \(i\).  Thus
+\(i\preceq j\), and \(j\in\{u\in T_i(\sigma):i\preceq u\}\).
+
+The assignment \(a\mapsto\sigma^{-1}(a)\) is injective because \(\sigma\) is
+a permutation.  The preceding paragraphs show that it maps the possible
+values at row \(i\) into \(\{j\in T_i(\sigma):i\preceq j\}\).  Hence the
+number of possible values is at most the cardinality of that latter set.
+\end{proof}

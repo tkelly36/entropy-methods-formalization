@@ -1,0 +1,74 @@
+\begin{definition}
+Let \(V\) be a finite set.  A finite product cube support package for \(V\)
+is a record of the reusable continuous-priority product-cube interface used
+in the Luria argument.  It consists of a sample type \(\Omega\), a
+measurable space and measure on \(\Omega\), coordinate priority maps
+\(\alpha_v:\Omega\to\mathbb R\), total unconditional expectation operators,
+total coordinate-fiber conditional expectation and probability operators
+given \(\alpha_v=t\), predicates selecting bounded finite-comparison
+functions and finite-comparison events, an ordering-valued map
+\(\rho_\omega:V\simeq\operatorname{Fin}(|V|)\), its finite probability law
+on orderings, and the semantic fields listed below.  The record does not
+assert here that \(\rho_\omega\) is the decreasing-priority order, nor does
+it specify a tie-breaking rule; those compatibility facts belong to the
+separate ordering theorem.
+
+The record also contains the following semantic fields.  The event predicate
+contains every atomic comparison
+\(\alpha_u<\alpha_w\), \(\alpha_u=\alpha_w\), \(\alpha_u<c\), and
+\(c<\alpha_u\), and is closed under complement, finite intersection, and
+finite union.  For every ordering
+\(\rho:V\simeq\operatorname{Fin}(|V|)\), the support package also supplies a
+finite-comparison event \(B_\rho\) whose truth set is exactly the ordering
+cell \(\{\omega:\rho_\omega=\rho\}\).  Constants are bounded
+finite-comparison functions, indicators of finite-comparison events are
+bounded finite-comparison functions, and finite linear combinations of such
+indicators are bounded finite-comparison functions.  Priorities lie in
+\([0,1]\), the measure of
+the whole sample space is \(1\), every bounded finite-comparison function
+is integrable, and every finite-comparison event is measurable.
+
+For finite-comparison events \(B\), conditional probability given
+\(\alpha_v=t\) is the coordinate-fiber conditional expectation of
+\({\bf 1}_B\).  The constant-one finite-comparison function has
+unconditional expectation \(1\), and for \(0\le t\le1\) its
+coordinate-fiber conditional expectation is also \(1\); equivalently, the
+whole fiber has conditional probability \(1\).  The stored coordinate-fiber
+conditional probabilities are nonnegative on finite-comparison events:
+\[
+  0\le P_{v,t}(B).
+\]
+For every finite \(A\subseteq V\) with \(v\notin A\), the same stored coordinate-fiber
+conditional probability satisfies the ordinary product lower-tail formula
+\[
+  P(\alpha_u<t\hbox{ for all }u\in A\mid \alpha_v=t)=t^{|A|}
+  \qquad(0\le t\le1),
+\]
+and the corresponding total conditional-probability operator is \(0\) for
+this lower-tail event when \(t<0\) or \(1<t\).  Unconditional expectation
+and each coordinate-fiber
+conditional expectation are linear on finite linear combinations of
+indicators of finite-comparison events.  It also includes the ordinary
+unconditional expectation algebra for finite-comparison indicators:
+indicator expectations are nonnegative, they are monotone under implication
+of events, and changing an arbitrary integrand on a finite-comparison event
+whose indicator expectation is \(0\) does not change its unconditional
+expectation.  The support package also includes
+the product-fiber laws for those same stored operators: for every bounded
+finite-comparison \(G\),
+\[
+  E(G)=\int_0^1 E(G\mid \alpha_v=t)\,dt;
+\]
+if \(G\) and \(H\) agree on the fiber \(\alpha_v=t\), then their stored
+conditional expectations given that fiber are equal; and if two events
+\(B,D\) agree on the same fiber, then their stored conditional probabilities
+given that fiber are equal.
+
+This is the core finite-comparison and product-fiber interface, together
+with the ordinary lower-tail product formula needed before firstness is
+introduced.  It does not include firstness normalization, nullity of priority
+ties, decreasing-priority or tie-breaking compatibility for the stored
+ordering-valued map, or ordering pushforward identity as fields of the
+definition; those analytic product-cube facts are stated as separate theorem
+nodes.
+\end{definition}

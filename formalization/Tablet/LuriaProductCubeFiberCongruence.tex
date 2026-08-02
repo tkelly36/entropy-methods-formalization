@@ -1,0 +1,21 @@
+\begin{helper}[Coordinate-fiber congruence]
+If two real-valued functions agree on the fiber \(\alpha_v=t\), then their
+coordinate-section expectations at \((v,t)\) are equal.  If two events agree
+on the same fiber, then their coordinate-section probabilities at \((v,t)\)
+are equal.
+\end{helper}
+\begin{proof}
+For functions, the conditional expectation from
+\(\noderef{LuriaProductCubeConditionalExpectation}\) evaluates the integrand
+only after replacing the \(v\)-coordinate by \(t\).  Thus every point sampled
+by the section lies on the fiber \(\alpha_v=t\).  If \(G\) and \(H\) agree on
+that fiber, the two section integrands are pointwise equal, so their
+integrals are equal; outside \([0,1]\) both conditional expectations are
+defined to be \(0\).
+
+For events, \(\noderef{LuriaProductCubeConditionalProbability}\) defines
+section probability as section expectation of the indicator.  If \(B\) and
+\(D\) agree on the fiber, their indicators agree on the fiber.  Applying the
+function congruence just proved to these two indicators gives equality of
+the corresponding section probabilities.
+\end{proof}

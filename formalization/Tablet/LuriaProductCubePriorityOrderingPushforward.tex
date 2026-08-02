@@ -1,0 +1,63 @@
+\begin{helper}[Ordering law is the pushforward law]
+For every real-valued function \(F\) on the finite type of priority
+orderings,
+\[
+  \operatorname E\bigl[F(\mathrm{priorityOrdering}(\omega))\bigr]
+  =
+  \sum_\rho
+    \mathrm{mass}_{\noderef{LuriaProductCubePriorityOrderingLaw}}(\rho)
+    F(\rho).
+\]
+\end{helper}
+\begin{proof}
+For each ordering \(\rho\), let
+\[
+  A_\rho=\{\omega:\mathrm{priorityOrdering}(\omega)=\rho\}.
+\]
+The ordering map is single-valued, so the cells \(A_\rho\) are pairwise
+disjoint and cover the whole cube.  Since \(V\) is finite, the type of
+orderings is finite.  Therefore, for every sample \(\omega\), exactly one
+term in the finite sum below is nonzero:
+\[
+  F(\mathrm{priorityOrdering}(\omega))
+  =
+  \sum_\rho F(\rho)\,{\bf 1}_{A_\rho}(\omega).
+\]
+Indeed, the unique nonzero term is the one with
+\(\rho=\mathrm{priorityOrdering}(\omega)\), where the indicator is \(1\);
+all other cells have indicator \(0\).
+
+Each cell \(A_\rho\) is described by the finite sorted-order rule from
+\(\noderef{LuriaProductCubePriorityOrdering}\): for each pair of vertices it
+imposes either a strict coordinate comparison, or an equality together with
+the fixed tie-breaking order.  Hence every \(A_\rho\) is a finite-comparison
+event, and its indicator is a bounded finite-comparison function.  Finite
+linear combinations of such indicators are bounded finite-comparison
+functions by \(\noderef{LuriaProductCubeFiniteLinearity}\).
+
+Apply unconditional finite linearity from
+\(\noderef{LuriaProductCubeFiniteLinearity}\) to the finite linear
+combination above.  This gives
+\[
+  \operatorname E\bigl[F(\mathrm{priorityOrdering}(\omega))\bigr]
+  =
+  \sum_\rho
+    F(\rho)\,
+    \operatorname E[{\bf 1}_{A_\rho}].
+\]
+The canonical ordering law \(\noderef{LuriaProductCubePriorityOrderingLaw}\)
+is chosen from the existence-and-cell-mass statement
+\(\noderef{LuriaProductCubePriorityOrderingLawExists}\).  That statement
+specifies exactly that, for every \(\rho\), the mass of \(\rho\) under the
+chosen law is \(\operatorname E[{\bf 1}_{A_\rho}]\).  Substituting this
+chosen-law specification into the previous display and commuting the scalar
+product in each real summand gives
+\[
+  \operatorname E\bigl[F(\mathrm{priorityOrdering}(\omega))\bigr]
+  =
+  \sum_\rho
+    \mathrm{mass}_{\noderef{LuriaProductCubePriorityOrderingLaw}}(\rho)
+    F(\rho),
+\]
+which is the claimed pushforward identity.
+\end{proof}

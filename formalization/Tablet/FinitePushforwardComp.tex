@@ -1,0 +1,21 @@
+\begin{lemma}
+Let \(S,T,U\) be finite types, let \(p\) be a probability law on \(S\), and let
+\(f:S\to T\) and \(g:T\to U\).  The pushforward of \(p\) first along \(f\) and
+then along \(g\) is equal to the pushforward of \(p\) along \(g\circ f\).
+\end{lemma}
+\begin{proof}
+For each \(u\in U\), the mass of the iterated pushforward at \(u\) is
+\[
+  \sum_{\substack{t\in T\\ g(t)=u}}
+    \sum_{\substack{s\in S\\ f(s)=t}} p(s).
+\]
+Since every \(s\in S\) contributes to exactly one inner fiber, namely the fiber
+over \(t=f(s)\), this double sum is exactly
+\[
+  \sum_{\substack{s\in S\\ g(f(s))=u}} p(s),
+\]
+which is the mass at \(u\) of the pushforward along \(g\circ f\).  Thus the two
+finite probability laws have identical mass functions.  Their nonnegativity
+and total-mass fields are proposition-valued witnesses determined by those mass
+functions, so the laws are equal.
+\end{proof}

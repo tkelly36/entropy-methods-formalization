@@ -1,0 +1,70 @@
+\begin{lemma}
+For a finite joint law \(p\) on \(S\times(T\times U)\), let
+\[
+  q=\noderef{FinitePushforward}(p,(x,(y,z))\mapsto (x,y))
+\]
+be the joint law of \((X,Y)\).  Then
+\[
+  \Ent_q(X\mid Y)\leq \Ent_p(X).
+\]
+Moreover equality holds if and only if \(X\) and \(Y\) are independent under
+the joint law \(q\), in the sense of \(\noderef{FinitePairIndependence}\).
+\end{lemma}
+\begin{proof}
+Write \(q\) for the displayed pushforward law on \(S\times T\).  Its left
+marginal is the \(X\)-marginal of \(p\): for each \(x\in S\),
+\[
+  q_X(x)
+    =\sum_{y:\,q\text{ has second coordinate }y} q(x,y)
+    =\sum_y\sum_z p(x,(y,z))
+    =p_X(x).
+\]
+The first equality is the left-marginal convention from
+\(\noderef{FiniteMarginalLeft}\), the middle equality is the pushforward
+fiber formula from \(\noderef{FinitePushforward}\), and the last equality is
+the same left-marginal convention applied directly to \(p\), with the finite
+sum over \(T\times U\) regrouped by \(y\) and \(z\).  Hence
+\(\Ent(q_X)=\Ent(p_X)\) by \(\noderef{FiniteEntropy}\).
+
+Apply the entropy-defect identity
+\(\noderef{EntropyDefectRelativeEntropy}\) to the two-coordinate law \(q\).
+For a two-coordinate law, the product law appearing there is
+\(q_X\otimes q_Y\), and the identity reads
+\[
+  \Ent(q_X)+\Ent(q_Y)-\Ent(q)
+  =
+  \DKL{q}{q_X\otimes q_Y}.
+\]
+By the pair chain rule \(\noderef{EntropyPairChainRule}\),
+\[
+  \Ent(q)=\Ent(q_Y)+\Ent_q(X\mid Y).
+\]
+Substituting this expression for \(\Ent(q)\) into the preceding display and
+cancelling the common \(\Ent(q_Y)\) term gives
+\[
+  \Ent(q_X)-\Ent_q(X\mid Y)
+  =
+  \DKL{q}{q_X\otimes q_Y}.
+\]
+
+The law \(q\) is absolutely continuous with respect to \(q_X\otimes q_Y\) by
+\(\noderef{FiniteJointAbsolutelyContinuousProduct}\), since a finite joint
+law is absolutely continuous with respect to the product of its own marginals.
+Thus \(\noderef{RelativeEntropyNonnegative}\) applies to the relative entropy
+on the right.  Its nonnegativity gives
+\[
+  0\leq \Ent(q_X)-\Ent_q(X\mid Y),
+\]
+and therefore \(\Ent_q(X\mid Y)\leq \Ent(q_X)=\Ent(p_X)\), which is the
+claimed inequality.
+
+For equality, the same displayed identity shows that
+\(\Ent_q(X\mid Y)=\Ent(q_X)\) if and only if
+\(\DKL{q}{q_X\otimes q_Y}=0\).  By the equality case in
+\(\noderef{RelativeEntropyNonnegative}\), this happens if and only if the two
+finite laws \(q\) and \(q_X\otimes q_Y\) have equal mass at every point
+\((x,y)\).  By \(\noderef{FinitePairIndependence}\), that pointwise equality
+is exactly independence of the two coordinates of \(q\).  Replacing
+\(\Ent(q_X)\) with the already identified \(\Ent(p_X)\) gives precisely the
+stated equality criterion.
+\end{proof}

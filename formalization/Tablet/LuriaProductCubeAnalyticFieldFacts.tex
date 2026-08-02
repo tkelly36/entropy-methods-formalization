@@ -1,0 +1,27 @@
+\begin{helper}[Finite-comparison measurability and integrability]
+For the Luria product cube \(\Omega_V\), every finite-comparison event from
+\(\noderef{LuriaProductCubeFiniteComparisonEvent}\) is measurable for the
+product-cube measurable structure, and every bounded finite-comparison
+function from \(\noderef{LuriaProductCubeBoundedFiniteComparison}\) is
+integrable with respect to the product-cube measure
+\(\noderef{LuriaProductCubeMeasure}\).
+\end{helper}
+\begin{proof}
+Every atomic comparison in
+\(\noderef{LuriaProductCubeFiniteComparisonEvent}\) is the inverse image of a
+Borel half-plane, diagonal, or half-line under coordinate projections from
+\(\Omega_V\).  The coordinate projections are measurable, so the atomic
+events are measurable.  Complements, finite intersections, and finite unions
+preserve measurability, proving measurability for every finite-comparison
+event by induction on its construction.
+
+By \(\noderef{LuriaProductCubeBoundedFiniteComparison}\), every bounded
+finite-comparison function is a finite real linear combination of indicators
+of such measurable events.  Each indicator is bounded by \(1\), constants are
+bounded, and finite sums of bounded measurable functions are bounded and
+measurable.  The product-cube measure is finite by the mass-normalization
+component \(\noderef{LuriaProductCubeMeasureNormalization}\), so bounded
+measurable real functions are integrable.  This proves exactly the two
+claims: finite-comparison measurability for events and integrability for
+bounded finite-comparison functions.
+\end{proof}

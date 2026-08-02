@@ -1,0 +1,19 @@
+\begin{lemma}
+The binary entropy function \(h(p)=-p\log p-(1-p)\log(1-p)\) is increasing on
+the interval \([0,1/2]\).  Thus, if \(0\leq p\leq q\leq1/2\), then
+\[
+  h(p)\leq h(q).
+\]
+\end{lemma}
+\begin{proof}
+On the open interval \((0,1)\), direct differentiation of
+\(\noderef{BinaryEntropy}\) gives
+\[
+  h'(p)=\log((1-p)/p).
+\]
+When \(0<p<1/2\), the ratio \((1-p)/p\) is at least \(1\), so the derivative
+is nonnegative.  Hence \(h\) is increasing on \((0,1/2)\).  The formula for
+\(h\) has finite one-sided endpoint limits at \(0\) and \(1/2\), so the
+monotonicity extends to the closed interval \([0,1/2]\).  Therefore
+\(0\leq p\leq q\leq1/2\) implies \(h(p)\leq h(q)\).
+\end{proof}

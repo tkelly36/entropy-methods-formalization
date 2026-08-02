@@ -1,0 +1,319 @@
+\begin{lemma}[Construction of the priority experiment]
+Fix a \(k\)-uniform, \(d\)-regular finite hypergraph \(H=(V,E)\), a perfect
+matching \(X\), and the available-edge data of
+\(\noderef{LuriaAvailableEdges}\).  Then the independent uniform priorities
+\(\alpha_v\in[0,1]\), with a fixed deterministic rule for resolving ties,
+supply a Luria priority experiment in the sense of
+\(\noderef{LuriaPriorityExperiment}\), and the experiment's ordering law is
+the canonical product-cube law
+\(\noderef{LuriaProductCubePriorityOrderingLaw}\).
+\end{lemma}
+\begin{proof}
+Apply
+\(\noderef{LuriaFiniteProductPriorityProductCubeLowerTailFirstnessPackage}\)
+to the finite vertex set \(V\) and to the matching-edge map
+\[
+  m(v)=X_v
+\]
+supplied by \(\noderef{LuriaAvailableEdges}\).  This gives one product-cube
+witness with sample space \(\Omega=[0,1]^V\), independent uniform priority
+coordinates \(\alpha_\omega(v)\), total conditional probability and
+expectation operators given \(\alpha_v=t\), total conditional probability
+and expectation operators given both \(\alpha_v=t\) and firstness in
+\(X_v\), an unconditional expectation operator, a deterministic tie-broken
+decreasing priority ordering, and a finite ordering law.  Crucially, this
+same statement exports the identity
+\[
+  C.\mathrm{priorityOrderingLaw}
+    =\noderef{LuriaProductCubePriorityOrderingLaw}.
+\]
+Using the tie-nullness, strict-priority ordering, and ordering-pushforward
+nodes
+\(\noderef{LuriaProductCubePriorityTieExpectationZero}\),
+\(\noderef{LuriaProductCubePriorityOrderingStrictPriority}\), and
+\(\noderef{LuriaProductCubePriorityOrderingPushforward}\), attach the
+ordering-stage fields to this same witness.  The disintegration fields are
+then the already stored coordinate disintegration and fiber-congruence laws
+of its product-cube support, with firstness written either as the stored
+firstness event or, on the \(\alpha_v=t\) fiber, as the displayed event
+\(\alpha_\omega(u)<t\) for all \(u\in X_v\setminus\{v\}\).  Thus no new
+sample space or ordering law is introduced.
+From this same disintegration-stage witness, form the finite product
+priority calculus by taking exactly its sample space, priorities, ordinary
+and firstness-conditioned conditional operators, unconditional expectation,
+finite-comparison algebra, priority ordering, and priority-ordering law.
+
+The priority-range, lower-tail, and lower-tail-after-firstness fields of the
+calculus are exactly the independent-uniform-priority predicate required by
+\(\noderef{LuriaIndependentUniformPriorities}\).  Indeed,
+\(\noderef{LuriaAvailableEdges}\) identifies firstness in \(X_v\) with the
+condition
+\[
+  \alpha_\omega(u)<\alpha_\omega(v)
+  \qquad
+  (u\in X_v,\ u\ne v),
+\]
+which is the firstness event used by the product calculus with
+\(m(v)=X_v\).  Therefore the calculus operators satisfy all three clauses of
+\(\noderef{LuriaIndependentUniformPriorities}\): priorities lie in
+\([0,1]\), lower-tail probabilities after fixing \(\alpha_v=t\) are
+\(t^{|A|}\) for \(A\subseteq V\setminus\{v\}\), and the same product formula
+holds after additionally conditioning on firstness whenever
+\(A\cap X_v=\varnothing\).
+
+The pairwise tie-null field of \(\noderef{LuriaPriorityExperiment}\) is also
+one of the calculus fields: for \(u\ne v\),
+\[
+  \Expect_\omega{\bf 1}_{\{\alpha_\omega(u)=\alpha_\omega(v)\}}=0 .
+\]
+The pairwise equality event is finite-comparison by the corresponding
+event field of \(\noderef{LuriaFiniteProductPriorityCalculus}\).  Likewise,
+for each ordering \(\rho:V\simeq\operatorname{Fin}(|V|)\), the calculus gives
+a finite-comparison event \(B_\rho\) such that
+\[
+  B_\rho(\omega)\quad\Longleftrightarrow\quad \rho_\omega=\rho .
+\]
+This is exactly the ordering-cell finite-comparison field required by
+\(\noderef{LuriaPriorityExperiment}\).  The ordering fields themselves are
+supplied verbatim by the calculus.  Its deterministic ordering
+\(\rho_\omega:V\simeq\operatorname{Fin}(|V|)\) is decreasing in priority, so
+a strict inequality
+\(\alpha_\omega(v)<\alpha_\omega(u)\) places \(u\) before \(v\).  Its
+pushforward law on the finite ordering set satisfies
+\[
+  \Expect_\omega F(\rho_\omega)=
+  \sum_{\rho:V\simeq\operatorname{Fin}(|V|)}
+    \Pr_{\mathrm{ord}}(\rho)F(\rho)
+\]
+for every real-valued \(F\) on that finite set, exactly as required in
+\(\noderef{LuriaPriorityExperiment}\).
+
+The finite-comparison algebra of the experiment is also just the calculus
+finite-comparison algebra.  The complement, intersection, and union closure
+fields in \(\noderef{LuriaPriorityExperiment}\) are therefore the three
+closure fields of \(\noderef{LuriaFiniteProductPriorityCalculus}\).  Its
+unconditional finite-linearity field says that for every finite index set
+\(\iota\), real coefficients \(c_i\), and finite-comparison events \(B_i\),
+\[
+  \Expect_\omega
+    \sum_i c_i {\bf 1}_{B_i}(\omega)
+  =
+  \sum_i c_i\Expect_\omega{\bf 1}_{B_i}(\omega).
+\]
+The unconditional indicator algebra fields required later in
+\(\noderef{LuriaPriorityExperiment}\) are transported from the same calculus:
+finite-comparison indicators have nonnegative expectation, implication of
+finite-comparison events gives monotonicity of their indicator expectations,
+and if a finite-comparison event \(T\) has indicator expectation \(0\), then
+two functions that agree off \(T\) have the same unconditional expectation.
+These are exactly the nonnegativity, monotonicity, and null-event congruence
+clauses of \(\noderef{LuriaFiniteProductPriorityCalculus}\).
+
+It remains to verify the fields involving the available count.  For a fixed
+vertex \(v\), the function
+\[
+  \omega\longmapsto
+  \log\bigl(\mathrm{availableCount}(\alpha_\omega,v)\bigr)
+\]
+is measurable and bounded.  Indeed, by \(\noderef{LuriaAvailableEdges}\),
+firstness and membership in the available-edge set are described by finitely
+many strict comparisons between priority coordinates, and \(V\) and \(E\)
+are finite.  Consequently the available count takes only finitely many
+integer values; on the nonfirst event it is \(1\), and on the first event
+\(\noderef{LuriaAvailableEdges}\) states that it is positive.  The logarithm
+is therefore applied only to positive integers and the resulting function is
+a finite linear combination of indicators of finite-comparison events.  This
+is precisely the finite-comparison closure theorem
+\(\noderef{LuriaAvailableFiniteComparisonSupport}\), so the logarithmic
+available-count function is one of the bounded finite-comparison functions
+to which \(\noderef{LuriaFiniteProductPriorityCalculus}\) applies.  This
+proves the bounded finite-comparison field of
+\(\noderef{LuriaPriorityExperiment}\) for \(\log N_v\).
+
+Apply the coordinate-disintegration clause of
+\(\noderef{LuriaFiniteProductPriorityCalculus}\) to this particular
+function.  It gives
+\[
+  E\!\left(\log\mathrm{availableCount}(\alpha_\omega,v)\right)
+  =
+  \int_0^1
+    E_{v,t}\!\left(
+      \log\mathrm{availableCount}(\alpha_\omega,v)
+    \right)\,dt.
+\]
+This is the unit-density integral identity in
+\(\noderef{LuriaPriorityExperiment}\).  Notice that no value of
+\(E_{v,t}\) outside \([0,1]\) enters this integral.
+
+For each real \(t\), apply
+\(\noderef{LuriaAvailableLogFirstSplit}\).  That node transports the
+calculus firstness event \(\alpha_u<t\) on the \(\alpha_v=t\) fiber to the
+available-edge firstness event \(\alpha_u<\alpha_v\), uses the fact that
+\(N_v=1\) off firstness, and applies the calculus firstness-normalization
+identity to \(G=\log N_v\).  It gives
+\[
+\begin{aligned}
+  E_{v,t}(\log N_v)
+  &=
+    p^{\mathrm{first}}_v(t)\,
+      E^F_{v,t}(\log N_v)
+    +(1-p^{\mathrm{first}}_v(t))\cdot0 ,
+\end{aligned}
+\]
+for all real \(t\).  The cases \(t=0\), \(t=1\), and \(t\notin[0,1]\) are
+included in the calculus conventions: at \(t=0\) the firstness conditional
+operator uses the declared null-fiber law, and outside \([0,1]\) the
+conditional operators and lower-tail probabilities are \(0\).  This proves
+the conditional-expectation split field in
+\(\noderef{LuriaPriorityExperiment}\).
+
+The remaining conditional fields are transported with the same identification
+of firstness.  The calculus conditional fiber-congruence field says that, on
+the fiber \(\alpha_v=t\), replacing an event or integrand by an equal one does
+not change the corresponding conditional probability or expectation.  This is
+the fiber-congruence field of \(\noderef{LuriaPriorityExperiment}\).  The
+firstness-conditioned monotonicity field is obtained as follows.  If \(B\)
+implies \(D\) on the \(\alpha_v=t\) fiber and on the available-edge firstness
+event, then, by the displayed firstness identification, \(B\) implies \(D\)
+on the calculus firstness event.  The positive firstness-probability premise
+is the same premise after conditional fiber congruence, so the
+firstness-conditioned monotonicity clause of
+\(\noderef{LuriaFiniteProductPriorityCalculus}\) gives
+\[
+  P^F_{v,t}(B)\le P^F_{v,t}(D).
+\]
+Similarly, the firstness-conditioned finite-linearity field of the priority
+experiment is exactly the calculus identity
+\[
+  E^F_{v,t}\!\left(\sum_i c_i{\bf 1}_{B_i}\right)
+  =
+  \sum_i c_i E^F_{v,t}({\bf 1}_{B_i})
+\]
+for finite-comparison events \(B_i\).  The ordinary conditional probability
+and firstness-conditioned conditional probability are related to conditional
+expectations of indicators by the two indicator-expectation clauses of the
+calculus, again after only reindexing the sample space.  The new
+probability-law fields of \(\noderef{LuriaPriorityExperiment}\) are
+transported at the same time.  The identity
+\[
+  P^F_{v,t}(B)=E^F_{v,t}{\bf 1}_B
+\]
+is the firstness-conditioned indicator-expectation field of
+\(\noderef{LuriaFiniteProductPriorityCalculus}\).  The three
+probability-law fields newly required by
+\(\noderef{LuriaPriorityExperiment}\) are supplied at statement level by
+\(\noderef{LuriaDirectProductFirstnessProbabilityLaws}\) for the same direct
+product-cube disintegration stage chosen at the start of the construction.
+That helper states that every firstness-conditioned finite-comparison
+probability is nonnegative, that the whole sample space has
+firstness-conditioned probability \(1\) on the positive firstness-mass
+branch, and that any finite-comparison event agreeing with the displayed
+firstness event on the fiber \(\alpha_v=t\) also has
+firstness-conditioned probability \(1\) on that branch.
+
+These three laws apply to the experiment after only two identifications.
+First, the firstness event used in the direct product-cube stage is
+\[
+  F_{v,t}=\{\omega:\alpha_\omega(u)<t
+      \text{ for all }u\in X_v,\ u\ne v\}.
+\]
+Second, by \(\noderef{LuriaAvailableEdges}\), on the fiber
+\(\alpha_v=t\) this event agrees pointwise with the available-edge event
+that \(v\) is first in its matching edge \(X_v\), namely with
+\[
+  \{\omega:\mathrm{firstInMatchingEdge}(\alpha_\omega,v)\}.
+\]
+Indeed, substituting \(\alpha_\omega(v)=t\) changes the inequalities
+\(\alpha_\omega(u)<\alpha_\omega(v)\) in
+\(\noderef{LuriaAvailableEdges}\) exactly into the displayed inequalities
+\(\alpha_\omega(u)<t\).  The available-edge firstness event is
+finite-comparison by \(\noderef{LuriaAvailableFiniteComparisonSupport}\).
+Therefore the concentration clause of
+\(\noderef{LuriaDirectProductFirstnessProbabilityLaws}\) gives
+\[
+  P^F_{v,t}\{\omega:\mathrm{firstInMatchingEdge}(\alpha_\omega,v)\}=1
+\]
+whenever the firstness mass is positive.  The whole-space normalization and
+nonnegativity clauses are transported in the same way.  Finally, the
+equivalence of sample spaces used below is a bijective reindexing, so it
+preserves all of these equalities and inequalities verbatim.
+
+The canonical ordering-law identity is transported even more directly.  The
+experiment field \(\mathrm{priorityOrderingLaw}\) is defined to be the same
+stored law \(C.\mathrm{priorityOrderingLaw}\) of the chosen product-cube
+witness, and the final equivalence
+\(\Omega\simeq[0,1]^V\simeq[0,1]^{\operatorname{Fin}(|V|)}\) only reindexes
+samples and priorities.  Therefore the exported experiment satisfies
+\[
+  \mathcal E.\mathrm{priorityOrderingLaw}
+    =\noderef{LuriaProductCubePriorityOrderingLaw}.
+\]
+
+Finally define the named quantities in the priority experiment by the
+operators already constructed:
+\[
+  \mathrm{conditionalExpectedAvailableCount}(v,t)
+    =E^F_{v,t}\bigl(
+       \mathrm{availableCount}(\alpha_\omega,v)
+     \bigr),
+\]
+\[
+  \mathrm{firstEventProbability}(v,t)
+    =P_{v,t}(F_{v,t}),
+\]
+and, for each candidate edge \(f\),
+\[
+  \mathrm{edgeAvailabilityProbability}(v,t,f)
+    =
+    P^F_{v,t}\bigl(
+      f\in\mathrm{availableEdges}(\alpha_\omega,v)
+    \bigr).
+\]
+These are exactly the three definitional fields demanded at the end of
+\(\noderef{LuriaPriorityExperiment}\).  The event predicate in the priority
+experiment is the pullback of the calculus finite-comparison predicate
+through the displayed equivalence of sample spaces.  Therefore the calculus
+lower-tail finite-comparison field gives, for every \(v,t,A\), the
+finite-comparison premise for the experiment event
+\(\alpha_u<t\) for all \(u\in A\).  The
+finite-comparison support theorem
+\(\noderef{LuriaAvailableFiniteComparisonSupport}\) gives that every
+edge-availability event is finite-comparison.  The positive-mass
+firstness-conditioned indicator-sum principle is also transported from
+\(\noderef{LuriaFiniteProductPriorityCalculus}\).  If, on firstness, a
+function \(G\) is the finite sum of edge indicators
+\[
+  G(\omega)=\sum_{f\in S}{\bf 1}_{B_f}(\omega),
+\]
+then on the \(\alpha_v=t\) fiber the calculus firstness event is the same as
+firstness in the matching edge from \(\noderef{LuriaAvailableEdges}\), the
+positive firstness-probability premise is the same premise after this
+identification, and the calculus indicator-sum law gives
+\[
+  E^F_{v,t}G=\sum_{f\in S}P^F_{v,t}(B_f).
+\]
+The equivalence of sample spaces merely reindexes the finite sum and does not
+change any of these equalities.
+
+It remains only to explain the final reindexing used to put the product cube
+into the sample-space form required by \(\noderef{LuriaPriorityExperiment}\).
+The construction chooses an equivalence between the product cube over \(V\)
+and the standard cube over \(\operatorname{Fin}(|V|)\), and then takes the
+sample space to be its one-level lift.  Pulling every event and function back
+along this equivalence preserves all the displayed equalities: each event
+finite-comparison premise is exactly the pulled-back calculus premise, every
+indicator expectation is the same calculus expectation of the pulled-back
+indicator, and every conditional expectation or probability is defined by the
+same pullback.  Thus the pairwise equality finite-comparison field,
+ordering-cell finite-comparison field, complement/intersection/union closure,
+unconditional finite linearity, unconditional indicator nonnegativity,
+monotonicity and null-event congruence, conditional fiber congruence,
+firstness-conditioned monotonicity, firstness-conditioned finite linearity,
+and the positive-mass indicator-sum law all survive unchanged.
+
+The sample space, priority map, event predicate, conditional probability
+and expectation operators, unconditional expectation, ordering, ordering
+law, integral identity, split identity, named quantities, and indicator-sum
+law have all been specified and verified.  Hence the resulting data form a
+Luria priority experiment.
+\end{proof}

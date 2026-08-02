@@ -1,0 +1,126 @@
+\begin{lemma}
+If \(Y=f(X)\) for a function \(f\), then
+\[
+  \Ent(Y)\leq \Ent(X).
+\]
+If there is also a function \(g\) with \(X=g(Y)\) almost surely, then
+\(\Ent(X)=\Ent(Y)\).
+\end{lemma}
+\begin{proof}
+Let \(p\) be the law of \(X\).  By \(\noderef{FinitePushforward}\), the law
+of \(Y=f(X)\) is \(f_*p\).  Put
+\[
+  J_{XY}:=(x\mapsto (x,f(x)))_*p,\qquad
+  J_{YX}:=(x\mapsto (f(x),x))_*p .
+\]
+Thus \(J_{XY}\) is a law on \(X\times Y\), while \(J_{YX}\) is the same
+joint experiment with the coordinates reversed.  Again by
+\(\noderef{FinitePushforward}\),
+\[
+  J_{XY}(x,y)=\sum_{s:(s,f(s))=(x,y)}p(s),\qquad
+  J_{YX}(y,x)=\sum_{s:(f(s),s)=(y,x)}p(s).
+\]
+The first sum is \(p(x)\) when \(y=f(x)\) and is \(0\) otherwise; the second
+sum is \(p(x)\) when \(y=f(x)\) and is \(0\) otherwise.  Therefore
+\(\noderef{FiniteEntropy}\) gives
+\[
+  \Ent(J_{XY})=\Ent(p)=\Ent(J_{YX}),
+\]
+because the positive joint atoms of either joint law are exactly the positive
+atoms \(x\) of \(p\), with the same masses.
+
+We next prove \(\Ent(Y\mid X)=0\) for the reversed-coordinate law
+\(J_{YX}\).  The right marginal of \(J_{YX}\) is \(p\): indeed
+\(\noderef{FiniteMarginalRight}\) and the displayed formula for \(J_{YX}\)
+give
+\[
+  (J_{YX})_X(x)=\sum_y J_{YX}(y,x)=p(x),
+\]
+since only \(y=f(x)\) can contribute.  If \(p(x)=0\), then this right fiber
+is null and \(\noderef{FiniteConditionalMass}\) sets every conditional mass
+on that fiber to \(0\); its contribution to
+\(\noderef{FiniteConditionalEntropy}\) is also multiplied by
+\((J_{YX})_X(x)=0\).  If \(p(x)>0\), then
+\(\noderef{FiniteConditionalMass}\) gives
+\[
+  (J_{YX})_{Y\mid x}(y)=\frac{J_{YX}(y,x)}{p(x)}
+  =
+  \begin{cases}
+  1,& y=f(x),\\
+  0,& y\ne f(x).
+  \end{cases}
+\]
+The finite entropy of this fiber law is
+\(-1\log 1=0\), with all other summands zero under the
+\(0\log0=0\) convention in \(\noderef{FiniteEntropy}\).  Summing these fiber
+contributions as prescribed by \(\noderef{FiniteConditionalEntropy}\) proves
+\[
+  \Ent_{J_{YX}}(Y\mid X)=0.
+\]
+
+Apply \(\noderef{EntropyPairChainRule}\) to \(J_{YX}\).  Since the right
+coordinate is \(X\), it gives
+\[
+  \Ent(J_{YX})=\Ent(p)+\Ent_{J_{YX}}(Y\mid X)=\Ent(p).
+\]
+Apply the same node to \(J_{XY}\).  Since the right coordinate is \(Y\), and
+the right marginal is \(f_*p\) by \(\noderef{FinitePushforward}\) and
+\(\noderef{FiniteMarginalRight}\), it gives
+\[
+  \Ent(J_{XY})=\Ent(f_*p)+\Ent_{J_{XY}}(X\mid Y).
+\]
+Together with \(\Ent(J_{XY})=\Ent(p)\), this is the identity
+\[
+  \Ent(p)=\Ent(f_*p)+\Ent_{J_{XY}}(X\mid Y).
+\]
+
+It remains only to check that the conditional entropy term is nonnegative.
+For each \(y\), let \(q(y)=(f_*p)(y)\), the right marginal of \(J_{XY}\).  If
+\(q(y)=0\), then the \(y\)-fiber contributes zero by
+\(\noderef{FiniteConditionalMass}\) and \(\noderef{FiniteConditionalEntropy}\).
+If \(q(y)>0\), then \(\noderef{FiniteConditionalMass}\) gives
+\[
+  c_y(x):=(J_{XY})_{X\mid y}(x)=J_{XY}(x,y)/q(y).
+\]
+The masses \(J_{XY}(x,y)\) and \(q(y)\) are nonnegative by
+\(\noderef{FiniteProbabilityLaw}\), so \(c_y(x)\ge0\).  Moreover
+\[
+  \sum_x c_y(x)
+  ={1\over q(y)}\sum_xJ_{XY}(x,y)
+  ={q(y)\over q(y)}
+  =1
+\]
+by \(\noderef{FiniteMarginalRight}\).  Hence each \(c_y(x)\le1\): it is one
+nonnegative summand in a finite sum equal to \(1\).  For every real
+\(a\in[0,1]\), the entropy summand \(-a\log a\) is nonnegative, again using
+the \(0\log0=0\) convention from \(\noderef{FiniteEntropy}\).  Thus every
+positive fiber entropy in \(\noderef{FiniteConditionalEntropy}\) is
+nonnegative, and the averaging weights \(q(y)\) are nonnegative by
+\(\noderef{FiniteProbabilityLaw}\).  Therefore
+\(\Ent_{J_{XY}}(X\mid Y)\ge0\).  The displayed identity gives
+\[
+  \Ent(f_*p)\le \Ent(p),
+\]
+which is the desired inequality \(\Ent(Y)\le\Ent(X)\).
+
+Now assume there is a function \(g\) such that \(g(f(x))=x\) whenever
+\(p(x)\ne0\).  We prove that every nonnull \(Y\)-fiber of \(J_{XY}\) has
+conditional \(X\)-law a point mass at \(g(y)\).  Fix \(y\) with
+\(q(y)>0\).  If \(x\ne g(y)\), then \(J_{XY}(x,y)=0\): when \(y\ne f(x)\)
+this is immediate from the displayed formula for \(J_{XY}\), while when
+\(y=f(x)\), any positive value \(p(x)\ne0\) would force
+\(g(y)=g(f(x))=x\), contrary to \(x\ne g(y)\).  Thus all conditional mass on
+the nonnull fiber is concentrated at \(g(y)\).  Since the conditional masses
+on this positive fiber sum to \(1\), as shown above, the mass at \(g(y)\) is
+\(1\).  Hence the fiber entropy is \(0\).
+
+If \(q(y)=0\), the null-fiber convention in
+\(\noderef{FiniteConditionalMass}\) and the zero weight in
+\(\noderef{FiniteConditionalEntropy}\) make the \(y\)-contribution zero.
+Therefore \(\Ent_{J_{XY}}(X\mid Y)=0\).  The chain-rule identity already
+proved becomes
+\[
+  \Ent(p)=\Ent(f_*p)+0,
+\]
+so \(\Ent(X)=\Ent(Y)\).
+\end{proof}

@@ -1,0 +1,29 @@
+\begin{helper}[Fiber monotonicity of concrete conditional probabilities]
+For the product-cube priority law, conditional probability given
+\(\alpha_v=t\) is monotone on finite-comparison events: if \(B\) and \(D\)
+are finite-comparison events and \(B(\omega)\) implies \(D(\omega)\) for
+every priority sample \(\omega\) satisfying \(\alpha_\omega(v)=t\), then
+\[
+  \Pr(B\mid \alpha_v=t)\le \Pr(D\mid \alpha_v=t).
+\]
+\end{helper}
+\begin{proof}
+If \(t\notin[0,1]\), both conditional probabilities are \(0\) by the
+definition of conditional expectation in
+\(\noderef{LuriaProductCubeConditionalExpectation}\) and the definition of
+conditional probability in \(\noderef{LuriaProductCubeConditionalProbability}\).
+
+Assume \(t\in[0,1]\).  By
+\(\noderef{LuriaProductCubeSectionFiniteComparisonEvent}\), pulling \(B\)
+and \(D\) back along the section map \(\omega\mapsto \omega[v:=t]\) gives
+finite-comparison events on the product cube.  Their indicators are bounded
+finite-comparison functions by
+\(\noderef{LuriaProductCubeBoundedFiniteComparison}\), hence integrable by
+\(\noderef{LuriaProductCubeAnalyticFieldFacts}\).  The section pullback
+always has \(v\)-coordinate equal to \(t\).  Therefore the assumed
+fiber implication gives the pointwise implication between the two pulled-back
+events, so the pulled-back indicator of \(B\) is pointwise at most the
+pulled-back indicator of \(D\).  Monotonicity of the real integral for
+integrable functions gives the desired inequality between the two conditional
+probabilities.
+\end{proof}

@@ -1,0 +1,47 @@
+\begin{helper}[Ordering support logs have a finite ordering-cell partition]
+Fix a perfect matching \(X\) and a Luria priority experiment
+\(\mathcal E\) for \(X\).  For an ordering
+\(\rho:V\simeq \operatorname{Fin}(|V|)\) and a vertex \(v\), let
+\[
+  C_{\rho,v}
+  =
+  \{\,Y_v:
+      Y\in\PM(H),\ 
+      Y_u=X_u\text{ for every }u\text{ with }\rho(u)<\rho(v)\,\}
+\]
+be the coordinate-support set that appears in the randomized chain-rule
+bound, where \(Y_u\) and \(X_u\) denote the matching edges supplied by
+\(\noderef{LuriaAvailableEdges}\).  Then there are finite-comparison events
+\(B_\rho\), one for each ordering \(\rho\), such that
+\[
+  B_\rho(\omega)\quad\Longleftrightarrow\quad
+  \mathcal E.\mathrm{priorityOrdering}(\omega)=\rho
+\]
+and, for every priority sample \(\omega\),
+\[
+  \sum_{v\in V}
+    \log |C_{\mathcal E.\mathrm{priorityOrdering}(\omega),v}|
+  =
+  \sum_{\rho}
+    \left(\sum_{v\in V}\log |C_{\rho,v}|\right)\mathbf 1_{B_\rho}(\omega).
+\]
+\end{helper}
+\begin{proof}
+For each ordering \(\rho\), the ordering-cell clause in
+\(\noderef{LuriaPriorityExperiment}\) supplies a finite-comparison event
+\(B_\rho\) whose samples are exactly those with priority ordering \(\rho\).
+These are the cells used in the displayed formula.
+
+Fix \(\omega\), and put
+\(\rho_0=\mathcal E.\mathrm{priorityOrdering}(\omega)\).  The cell
+equivalence gives \(B_{\rho_0}(\omega)\), and if \(\rho\ne\rho_0\) it gives
+\(\neg B_\rho(\omega)\).  Thus every summand on the right-hand side is zero
+except the summand indexed by \(\rho_0\).  The surviving term is
+\[
+  \left(\sum_{v\in V}\log |C_{\rho_0,v}|\right)\cdot 1,
+\]
+which is exactly the left-hand side because \(\rho_0\) is
+\(\mathcal E.\mathrm{priorityOrdering}(\omega)\).  This proves the finite
+linear-combination representation, and the finiteness of all cells was part
+of the cited ordering-cell clause.
+\end{proof}

@@ -1,0 +1,38 @@
+\begin{lemma}
+Every finite joint law is absolutely continuous with respect to the product of
+its one-coordinate marginals:
+\[
+  \Law(X_1,\ldots,X_m)\ll
+  \Law(X_1)\otimes\cdots\otimes\Law(X_m).
+\]
+\end{lemma}
+\begin{proof}
+Let \(p=\Law(X_1,\ldots,X_m)\) be the joint law, and let
+\(x=(x_1,\ldots,x_m)\) be a point in the product sample space.  By
+\(\noderef{FinitePiProductLaw}\), the product of the one-coordinate marginals
+has mass at \(x\) equal to
+\[
+  \prod_i p_i(x_i),
+\]
+where \(p_i\) is the \(i\)-th marginal law.  Suppose this product-law mass is
+zero.  Each factor \(p_i(x_i)\) is nonnegative by \(\noderef{FiniteProbabilityLaw}\),
+so a finite product of these nonnegative real numbers can be zero only if at
+least one factor is zero.  Choose an index \(i\) with \(p_i(x_i)=0\).
+
+By \(\noderef{FiniteMarginalAt}\), the marginal \(p_i\) is the pushforward of
+the joint law \(p\) under the coordinate map \(y\mapsto y_i\).  Therefore
+\(\noderef{FinitePushforward}\) identifies
+\[
+  p_i(x_i)=\sum_{y:y_i=x_i} p(y).
+\]
+Every summand in this finite sum is nonnegative by
+\(\noderef{FiniteProbabilityLaw}\).  Since the sum is zero and all summands
+are nonnegative, every summand in the fiber is zero.  The point \(x\) belongs
+to that fiber because its \(i\)-th coordinate is \(x_i\), so the particular
+summand \(p(x)\) is zero.
+
+We have shown that whenever the product of the one-coordinate marginals has
+zero mass at \(x\), the joint law has zero mass at \(x\).  This is exactly
+absolute continuity of the joint law with respect to that product law, by
+\(\noderef{AbsolutelyContinuous}\).
+\end{proof}

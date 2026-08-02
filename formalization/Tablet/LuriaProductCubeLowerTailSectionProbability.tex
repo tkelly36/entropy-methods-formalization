@@ -1,0 +1,50 @@
+\begin{helper}[Lower-tail section probabilities]
+Fix \(v\in V\), \(t\in\mathbb R\), and a finite set \(A\subseteq V\).  If
+\(v\notin A\) and \(0\le t\le1\), then under the coordinate section
+\(\alpha_v=t\) the probability of the event
+\(\alpha_u<t\) for every \(u\in A\) is \(t^{|A|}\).  If \(t<0\) or
+\(1<t\), the totalized section probability of the same lower-tail event is
+\(0\).
+\end{helper}
+\begin{proof}
+Assume first that \(v\notin A\) and \(0\le t\le1\).  In the section
+\(\alpha_v=t\), none of the coordinates indexed by \(A\) has been fixed,
+because \(v\notin A\).  By
+\(\noderef{LuriaProductCubeConditionalProbability}\), the desired probability
+is the coordinate-section expectation of the indicator of
+\[
+  B_A=\{\omega:\alpha_u(\omega)<t\text{ for all }u\in A\}.
+\]
+By \(\noderef{LuriaProductCubeConditionalExpectation}\), since
+\(0\le t\le1\), this section expectation is the product-cube integral of
+\[
+  \eta\longmapsto
+  {\bf 1}_{B_A}\bigl(\operatorname{update}(\eta,v,t)\bigr).
+\]
+Because no element of \(A\) is \(v\), the update leaves every coordinate
+\(\alpha_u\) with \(u\in A\) equal to \(\eta_u\).  Thus the pulled-back event
+is exactly the product box
+\[
+  \{\eta:\eta_u<t\text{ for every }u\in A\}
+\]
+in the free coordinates.
+
+By \(\noderef{LuriaProductCubeMeasure}\), the section measure is the finite
+product of normalized one-dimensional Lebesgue measures on \([0,1]\).  For a
+single coordinate \(u\), the one-dimensional measure of
+\(\{s\in[0,1]:s<t\}\) is \(t\), because \(0\le t\le1\).  The box above
+restricts exactly the coordinates in \(A\) and imposes no restriction on the
+other coordinates.  If \(A=\varnothing\), the event is the whole remaining
+cube and has measure \(1=t^0\).  If \(A\) is nonempty, finite-product
+multiplicativity gives
+\[
+  \prod_{u\in A} t=t^{|A|}.
+\]
+This proves the in-range formula for every finite \(A\).
+
+If \(t<0\) or \(1<t\), the section operators are totalized outside the unit
+interval in \(\noderef{LuriaProductCubeConditionalExpectation}\), and
+\(\noderef{LuriaProductCubeConditionalProbability}\) is defined through that
+operator.  Hence the conditional probability of every event, in particular
+the displayed lower-tail event, is \(0\) outside \([0,1]\).
+\end{proof}

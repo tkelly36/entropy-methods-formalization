@@ -1,0 +1,57 @@
+\begin{helper}
+Fix \(k\ge2\).  Fix a \(k\)-uniform, \(d\)-regular finite hypergraph \(H\), a perfect
+matching \(X\), the corresponding available-edge data, and a Luria priority
+experiment for these data.  For every vertex \(v\),
+\[
+\begin{aligned}
+&\int_0^1
+  \Expect(\log N_v\mid \alpha_v=t)\,dt \\
+&\qquad\le
+  \int_0^1
+    t^{k-1}
+      \log\!\left(
+        1+|E_{X,v}^B|+d\,t^{k(k-1)}
+      \right)\,dt .
+\end{aligned}
+\]
+Here \(N_v\) is the available count from \(\noderef{LuriaAvailableEdges}\),
+\(E_{X,v}^B\) is the bad-edge-through-\(v\) set from
+\(\noderef{LuriaBadEdgesThrough}\), and all natural-number quantities are
+coerced to real numbers.
+\end{helper}
+\begin{proof}
+Let
+\[
+  f(t)=\Expect(\log N_v\mid \alpha_v=t)
+\]
+and
+\[
+  g(t)=t^{k-1}
+    \log\!\left(1+|E_{X,v}^B|+d\,t^{k(k-1)}\right).
+\]
+For every \(t\in[0,1]\), \(\noderef{LuriaExpectedLogAvailableCountBound}\)
+gives exactly the pointwise inequality \(f(t)\le g(t)\).
+
+The function \(g\) is interval-integrable on \([0,1]\).  Indeed,
+\(t\mapsto t^{k-1}\) is continuous, and the argument of the logarithm is
+\[
+  1+|E_{X,v}^B|+d\,t^{k(k-1)} .
+\]
+On \([0,1]\), both \(|E_{X,v}^B|\) and \(d\,t^{k(k-1)}\) are nonnegative,
+so this argument is at least \(1\).  Hence it is never \(0\), the logarithm
+of it is continuous on \([0,1]\), and the product defining \(g\) is
+continuous on \([0,1]\).  Continuous functions on a compact interval are
+interval-integrable.
+
+If \(f\) is interval-integrable on \([0,1]\), the interval-integral
+monotonicity theorem applied to the pointwise inequality \(f\le g\) gives
+\[
+  \int_0^1 f(t)\,dt\le\int_0^1 g(t)\,dt .
+\]
+If \(f\) is not interval-integrable, Lean's interval-integral convention
+sets \(\int_0^1 f(t)\,dt=0\).  In this case the desired inequality follows
+from nonnegativity of \(\int_0^1 g(t)\,dt\).  That nonnegativity holds
+because \(t^{k-1}\ge0\) on \([0,1]\), the logarithm factor is nonnegative
+since its argument is at least \(1\), and interval integrals of
+nonnegative functions over ordered intervals are nonnegative.
+\end{proof}

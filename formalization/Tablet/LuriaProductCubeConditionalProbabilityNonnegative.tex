@@ -1,0 +1,24 @@
+\begin{helper}[Nonnegativity of concrete conditional probabilities]
+For the product-cube priority law, every conditional probability given
+\(\alpha_v=t\) is nonnegative:
+\[
+  0\le
+  \Pr(B\mid \alpha_v=t)
+\]
+for every vertex \(v\), real \(t\), and decidable event \(B\).
+\end{helper}
+\begin{proof}
+By \(\noderef{LuriaProductCubeConditionalProbability}\), the conditional
+probability is the conditional expectation of the indicator of \(B\).
+By \(\noderef{LuriaProductCubeConditionalExpectation}\), if \(t\notin[0,1]\)
+this conditional expectation is defined to be \(0\), so the claim is
+immediate.  If \(t\in[0,1]\), the conditional expectation is the integral,
+with respect to the product-cube probability measure, of the pulled-back
+indicator
+\[
+  \omega\mapsto {\bf 1}_B(\omega[v:=t]).
+\]
+This function is pointwise either \(0\) or \(1\), hence is pointwise
+nonnegative.  The integral of a pointwise nonnegative real-valued function is
+nonnegative, so the displayed conditional probability is nonnegative.
+\end{proof}

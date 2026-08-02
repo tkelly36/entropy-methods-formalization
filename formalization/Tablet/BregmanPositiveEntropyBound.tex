@@ -1,0 +1,52 @@
+\begin{lemma}[Positive-row entropy bound]
+Let \(A\) be a finite zero--one square matrix with every row sum
+\(r_i=|R_i|\) positive.  If \(\mathcal S(A)\) is nonempty, then
+\[
+  \log|\mathcal S(A)|
+    \leq \sum_i {1\over r_i}\log(r_i!).
+\]
+\end{lemma}
+\begin{proof}
+Choose \(\sigma\) uniformly from \(\mathcal S(A)\), and independently choose
+a uniformly random ordering of the rows.  We reveal \(\sigma(j)\) in that
+random row order.  Apply
+\(\noderef{RandomisedChainRuleCoordinateSupports}\) to the family
+\(\mathcal X=\mathcal S(A)\), viewed as a subset of the coordinate product
+\([n]^{[n]}\).  When row \(i\) is reached, the available set
+\(A_i^{\prec,\sigma}\) is contained in the set of columns in \(R_i\) not used
+by previously revealed rows; denote its cardinality by \(N_i\).  Hence the
+randomised chain-rule bound gives
+\[
+  \log|\mathcal S(A)|\leq\sum_i\Expect{\log N_i}.
+\]
+
+Fix \(\sigma\in\mathcal S(A)\) and \(i\).  By
+\(\noderef{BregmanSupportedPermutations}\), \(\sigma\) is a permutation and
+\(\sigma(k)\in R_k\) for every row \(k\).  In particular,
+\(\sigma(i)\in R_i\).  Therefore the inverse-permutation map
+\(j\mapsto\sigma^{-1}(j)\) sends the row support \(R_i\) bijectively to a set
+\[
+  T_i(\sigma)=\{\sigma^{-1}(j):j\in R_i\}
+\]
+of \(r_i\) rows.  The same cited definition also gives the support condition
+needed to identify availability: for each \(j\in R_i\), the unique row using
+column \(j\) under the permutation \(\sigma\) is \(\sigma^{-1}(j)\), and
+\(\sigma(i)\in R_i\) says \(i\in T_i(\sigma)\).  Thus a column
+\(j\in R_i\) is still unused when row \(i\) is revealed exactly when the row
+\(\sigma^{-1}(j)\) occurs at or after \(i\) in the random ordering.  Therefore
+\(N_i\), conditional on \(\sigma\), is precisely the number of elements of
+\(T_i(\sigma)\) at or after \(i\).  By
+\(\noderef{UniformRelativeRank}\), this conditional random variable is
+uniform on \(\{1,\ldots,r_i\}\).
+
+Consequently
+\[
+  \Expect{\log N_i\mid\sigma}
+    ={1\over r_i}\sum_{s=1}^{r_i}\log s
+    ={1\over r_i}\log(r_i!).
+\]
+The expression on the right depends only on \(i\), so averaging over
+\(\sigma\) leaves it unchanged.  Substituting this value into the previous
+randomised chain-rule inequality and summing over \(i\) proves the displayed
+bound.
+\end{proof}

@@ -1,0 +1,100 @@
+\begin{theorem}
+For finite-valued \(X_1,\ldots,X_m,Y\),
+\[
+  \Ent(X_1,\ldots,X_m\mid Y)
+    \leq \sum_{i=1}^m \Ent(X_i\mid Y).
+\]
+Equality holds if and only if the \(X_i\) are conditionally independent given
+\(Y\), in the fiberwise product sense of
+\(\noderef{FiniteConditionalMutualIndependence}\).
+\end{theorem}
+\begin{proof}
+Let \(p\) be the joint law on
+\[
+  \Bigl(\prod_{i\in I}\Omega_i\Bigr)\times Y,
+\]
+where a point is written \((x,y)\) and \(x=(x_i)_{i\in I}\).  Put
+\[
+  a_y=p_Y(y)=\sum_x p(x,y).
+\]
+The equality is the right-marginal formula of
+\(\noderef{FiniteMarginalRight}\), equivalently the pushforward fiber formula
+of \(\noderef{FinitePushforward}\).  If \(a_y=0\), then every summand
+\(p(x,y)\) is zero, since the masses are nonnegative by
+\(\noderef{FiniteProbabilityLaw}\).  Hence the whole \(Y=y\) conditional law,
+and also every one-coordinate conditional law over that same fiber, is the
+all-zero null-fiber law by \(\noderef{FiniteConditionalMass}\).  Such a fiber
+therefore contributes zero to every conditional-entropy sum below.
+
+Now fix \(y\) with \(a_y>0\).  Let \(r_y\) be the conditional law of the full
+configuration on the fiber \(Y=y\):
+\[
+  r_y(x)=\frac{p(x,y)}{a_y}.
+\]
+For each coordinate \(i\), the \(i\)-th marginal of \(r_y\) is the conditional
+law of \(X_i\) given \(Y=y\).  Indeed, if
+\[
+  q_i=\noderef{FinitePushforward}(p,(x,y)\mapsto (x_i,y))
+\]
+is the joint law of \((X_i,Y)\), then by
+\(\noderef{FiniteConditionalMass}\) and the fiber formula for
+\(\noderef{FinitePushforward}\),
+\[
+  (r_y)_i(u)
+    =\sum_{x:x_i=u}\frac{p(x,y)}{a_y}
+    =\frac{q_i(u,y)}{(q_i)_Y(y)}
+    =(q_i)_{X_i\mid y}(u).
+\]
+Here \((q_i)_Y(y)=a_y\), because pushing forward only forgets the other
+coordinates and leaves the \(Y\)-marginal unchanged.  Thus the entropy of
+\((r_y)_i\) is exactly the \(Y=y\) summand appearing in
+\(\noderef{FiniteConditionalEntropy}(q_i)\).
+
+Apply ordinary entropy subadditivity \(\noderef{EntropySubadditivity}\) to
+the finite law \(r_y\) on the product \(\prod_i\Omega_i\).  It gives
+\[
+  \Ent(r_y)\leq \sum_i \Ent((r_y)_i),
+\]
+with equality exactly when \(r_y\) is the product of its one-coordinate
+marginals.  Multiply this inequality by the positive weight \(a_y\) and sum
+over all positive \(Y\)-fibers.  Using the null-fiber convention above and the
+definition of \(\noderef{FiniteConditionalEntropy}\), the left side of the
+averaged inequality is
+\[
+  \sum_y a_y\,\Ent(r_y)=\noderef{FiniteConditionalEntropy}(p),
+\]
+because \(p\)'s left coordinate is the full configuration
+\((X_i)_{i\in I}\).  For the right side, finite summation permits the
+coordinate and fiber sums to be interchanged:
+\[
+  \sum_{y:a_y>0} a_y\sum_i\Ent((r_y)_i)
+    = \sum_i\sum_y a_y\,\Ent((r_y)_i)
+    = \sum_i \noderef{FiniteConditionalEntropy}(q_i).
+\]
+Substituting \(q_i=\noderef{FinitePushforward}(p,(x,y)\mapsto (x_i,y))\)
+gives exactly the displayed conditional subadditivity inequality.
+
+Finally consider equality.  The preceding calculation identifies the global
+defect as
+\[
+  \sum_i \noderef{FiniteConditionalEntropy}(q_i)
+    -\noderef{FiniteConditionalEntropy}(p)
+  =
+  \sum_{y:a_y>0}
+    a_y\left(\sum_i\Ent((r_y)_i)-\Ent(r_y)\right).
+\]
+Each fiber defect is nonnegative by \(\noderef{EntropySubadditivity}\), and
+each retained weight \(a_y\) is positive.  Therefore the finite weighted sum
+is zero if and only if every positive-mass fiber has zero subadditivity
+defect.  By the equality case in \(\noderef{EntropySubadditivity}\), this is
+equivalent to saying that, for every \(y\) with \(a_y>0\) and every
+configuration \(x\),
+\[
+  r_y(x)=\prod_i (r_y)_i(x_i).
+\]
+Using the conditional-mass identifications above, this is precisely the
+fiberwise product condition in
+\(\noderef{FiniteConditionalMutualIndependence}\).  Hence equality in
+conditional subadditivity holds exactly when the \(X_i\) are conditionally
+mutually independent given \(Y\).
+\end{proof}

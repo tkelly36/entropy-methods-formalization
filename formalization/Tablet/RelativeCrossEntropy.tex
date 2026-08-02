@@ -1,0 +1,30 @@
+\begin{lemma}
+If \(q\ll p\) are laws on the same finite type, then
+\[
+  \DKL{q}{p}=\Ent(q;p)-\Ent(q).
+\]
+Equivalently, for finite-valued \(X,Y\) with \(\Law(X)\ll\Law(Y)\),
+\[
+  \DKL{\Law(X)}{\Law(Y)}=\Ent(X;Y)-\Ent(X).
+\]
+\end{lemma}
+\begin{proof}
+By \(\noderef{FiniteRelativeEntropy}\), the relative-entropy sum is restricted
+to points with \(q(s)>0\).  Fix such a point \(s\).  By
+\(\noderef{AbsolutelyContinuous}\), \(p(s)=0\) would imply \(q(s)=0\), contrary
+to \(q(s)>0\); hence \(p(s)\ne 0\).  By \(\noderef{FiniteProbabilityLaw}\),
+the mass function \(p\) is nonnegative at every point, so \(0\le p(s)\).
+The two facts \(0\le p(s)\) and \(p(s)\ne 0\) imply \(0<p(s)\).  Thus both
+\(q(s)\) and \(p(s)\) are positive on the support under consideration, and
+expanding \(\log(q(s)/p(s))\) as \(\log q(s)-\log p(s)\) gives
+\[
+  \sum_{q(s)>0}q(s)\log(q(s)/p(s))
+  =
+  \sum_{q(s)>0}q(s)\log q(s)
+  -
+  \sum_{q(s)>0}q(s)\log p(s).
+\]
+The first term is \(-\Ent(q)\) by \(\noderef{FiniteEntropy}\), and the second
+term is \(-\Ent(q;p)\) by \(\noderef{FiniteCrossEntropy}\).  Rearranging gives
+the identity.
+\end{proof}

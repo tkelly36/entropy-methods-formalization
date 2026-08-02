@@ -1,0 +1,24 @@
+\begin{definition}
+Fix a perfect matching \(X\) in a finite hypergraph \(H=(V,E)\).  The
+Luria available-edge data consist of the following objects and defining
+properties.  For each vertex \(v\), \(X_v\) is the unique edge of \(X\)
+containing \(v\).  For a priority function \(\alpha:V\to\mathbb R\), the
+event that \(v\) is first in \(X_v\) is the event that
+\[
+  \alpha_u<\alpha_v \qquad
+  \text{for every }u\in X_v\setminus\{v\}.
+\]
+On this first-in-\(X_v\) event, the available edges for \(v\) are those
+edges \(f\in E\) through \(v\) which satisfy the following alternative:
+either \(f=X_v\), or \(f\) is a bad edge through \(v\), or, for every
+\(w\in f\setminus\{v\}\), every vertex of the matching edge \(X_w\) has
+priority below \(\alpha_v\).  Thus on the first-in-\(X_v\) event the true
+matching edge \(X_v\) is automatically available, all bad edges through
+\(v\) are included in the available set as the pessimistically charged
+branch of Luria's bound, and the remaining nonbad available edges are
+exactly the old lower-tail edges.  Consequently the available set is
+nonempty.  The available count \(N_v\) is the cardinality of this
+available-edge set on the first-in-\(X_v\) event, so \(N_v\ge 1\) there,
+and is defined to be \(1\) when another vertex of \(X_v\) has already been
+exposed.
+\end{definition}

@@ -1,0 +1,49 @@
+\begin{helper}[Vertex aggregation for Luria's bad-edge integral]
+Let \(V\) be finite, let \(b_v\) be nonnegative integer bad-edge-through
+counts, and suppose
+\[
+  \sum_{v\in V} b_v \le |V|C .
+\]
+Then, for all natural numbers \(k,d,C\),
+\[
+\sum_{v\in V}\int_0^1
+  t^{k-1}\log\!\left(1+b_v+d\,t^{k(k-1)}\right)\,dt
+\le
+|V|\int_0^1
+  t^{k-1}\log\!\left(1+d\,t^{k(k-1)}+C\right)\,dt .
+\]
+\end{helper}
+\begin{proof}
+If \(V\) is empty, both vertex sums vanish and the right hand side has the
+factor \(|V|=0\), so the assertion is immediate.  Assume henceforth that
+\(|V|>0\).  For fixed \(t\in[0,1]\), put equal weights \(w_v=1/|V|\) and
+\[
+  x_v=1+b_v+d\,t^{k(k-1)} .
+\]
+Each \(x_v\) is positive.  Applying the finite Jensen inequality for the
+concave logarithm, \(\noderef{FiniteLogJensen}\), gives
+\[
+  {1\over |V|}\sum_v\log x_v
+  \le
+  \log\!\left({1\over |V|}\sum_v x_v\right).
+\]
+The assumed bound on \(\sum_v b_v\) implies
+\[
+  {1\over |V|}\sum_v x_v
+  =
+  1+d\,t^{k(k-1)}+{1\over |V|}\sum_v b_v
+  \le
+  1+d\,t^{k(k-1)}+C .
+\]
+The logarithm is monotone on positive reals, so
+\[
+  \sum_v\log\!\left(1+b_v+d\,t^{k(k-1)}\right)
+  \le
+  |V|\log\!\left(1+d\,t^{k(k-1)}+C\right).
+\]
+Multiplying by \(t^{k-1}\ge0\) preserves the inequality.  The two sides are
+continuous functions of \(t\) on \([0,1]\), because the logarithm arguments
+are at least \(1\).  Integrating the pointwise inequality over \(0\le t\le1\)
+and using finite additivity of the interval integral over the finite vertex
+sum yields exactly the displayed integral inequality.
+\end{proof}

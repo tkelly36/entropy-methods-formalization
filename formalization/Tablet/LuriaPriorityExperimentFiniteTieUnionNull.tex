@@ -1,0 +1,56 @@
+\begin{helper}[Finite unions of priority ties are null]
+Fix a Luria priority experiment \(\mathcal E\) in the sense of
+\(\noderef{LuriaPriorityExperiment}\).  Let \(I\) be a finite set of indices,
+let \(u_i,v_i\in V\) be vertices with \(u_i\ne v_i\) for every \(i\in I\),
+and fix one reference vertex \(a\in V\).  Then the finite union
+\[
+  T=\{\omega:\text{ for some }i\in I,\ 
+      \alpha_\omega(u_i)=\alpha_\omega(v_i)\}
+\]
+is a finite-comparison event, and its unconditional indicator expectation is
+zero:
+\[
+  \mathcal E.\Expect{\bf 1}_T=0 .
+\]
+\end{helper}
+\begin{proof}
+We argue by induction over the finite index set \(I\).  If \(I\) is empty,
+then \(T=\emptyset\).  The event
+\(\{\omega:\alpha_\omega(a)=\alpha_\omega(a)\}\) is finite-comparison by
+\(\noderef{LuriaPriorityExperiment}\), and the same node gives closure under
+complement, so its complement, the empty event, is finite-comparison.  Also,
+unconditional finite linearity from \(\noderef{LuriaPriorityExperiment}\)
+applied to the empty linear combination gives
+\(\mathcal E.\Expect 0=0\), hence
+\(\mathcal E.\Expect{\bf 1}_{\emptyset}=0\).
+
+For the induction step, write \(T_S\) for the union over an already-treated
+finite set \(S\), and suppose \(T_S\) is finite-comparison with
+\(\mathcal E.\Expect{\bf 1}_{T_S}=0\).  Add one new index \(j\notin S\), and
+let
+\[
+  B_j=\{\omega:\alpha_\omega(u_j)=\alpha_\omega(v_j)\}.
+\]
+Since \(u_j\ne v_j\), \(\noderef{LuriaPriorityExperiment}\) states that
+\(B_j\) is finite-comparison and that
+\(\mathcal E.\Expect{\bf 1}_{B_j}=0\).  Its finite-union closure also gives
+that \(T_S\cup B_j\) is finite-comparison.
+
+It remains to compute the expectation of this new union.  By
+\(\noderef{LuriaPriorityExperiment}\), unconditional expectation is unchanged
+when an integrand is altered only on a finite-comparison event whose
+indicator expectation is zero.  Apply this with the null event \(T_S\), the
+integrand \({\bf 1}_{T_S\cup B_j}\), and the integrand
+\({\bf 1}_{B_j}\).  Outside \(T_S\), membership in \(T_S\cup B_j\) is
+equivalent to membership in \(B_j\), so the two indicators agree there.
+Therefore
+\[
+  \mathcal E.\Expect{\bf 1}_{T_S\cup B_j}
+  =
+  \mathcal E.\Expect{\bf 1}_{B_j}
+  =
+  0 .
+\]
+This completes the induction and proves both asserted properties for every
+finite family of distinct-vertex tie events.
+\end{proof}

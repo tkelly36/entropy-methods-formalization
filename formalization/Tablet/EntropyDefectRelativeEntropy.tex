@@ -1,0 +1,79 @@
+\begin{lemma}
+For finite-valued \(X_1,\ldots,X_m\), let
+\(X_1\otimes\cdots\otimes X_m\) denote the product law with the same
+marginals.  Then
+\[
+  \sum_{i=1}^m\Ent(X_i)-\Ent(X_1,\ldots,X_m)
+  =
+  \DKL{\Law(X_1,\ldots,X_m)}
+      {\Law(X_1)\otimes\cdots\otimes\Law(X_m)}.
+\]
+\end{lemma}
+\begin{proof}
+Let \(p=\Law(X_1,\ldots,X_m)\), and for each coordinate \(i\) let \(p_i\) be
+the \(i\)-th marginal law.  By
+\(\noderef{FiniteJointAbsolutelyContinuousProduct}\), \(p\) is absolutely
+continuous with respect to the product law \(\bigotimes_i p_i\), so the
+relative entropy on the right is well formed.  Expanding it with
+\(\noderef{FiniteRelativeEntropy}\), and using the equivalent zero-summand
+convention from that node, gives
+\[
+  \DKL{p}{\bigotimes_i p_i}
+  =
+  \sum_{x:p(x)>0} p(x)
+    \log\frac{p(x)}{(\bigotimes_i p_i)(x)}.
+\]
+
+Fix a point \(x=(x_i)_i\) in this support, so \(p(x)>0\).  The same absolute
+continuity statement from \(\noderef{FiniteJointAbsolutelyContinuousProduct}\)
+implies that \((\bigotimes_i p_i)(x)\ne 0\), since otherwise absolute
+continuity would force \(p(x)=0\).  By \(\noderef{FinitePiProductLaw}\),
+\[
+  (\bigotimes_i p_i)(x)=\prod_i p_i(x_i).
+\]
+Each factor \(p_i(x_i)\) is nonnegative because each marginal \(p_i\) is a
+finite probability law and \(\noderef{FiniteProbabilityLaw}\) includes
+nonnegativity of every mass.  Since their finite product is nonzero and all
+factors are nonnegative, no factor is zero; hence every \(p_i(x_i)\) is
+positive.  Therefore the logarithms in the next line are all logarithms of
+positive real numbers, and the usual logarithm laws give
+\[
+  \log \frac{p(x)}{\prod_i p_i(x_i)}
+    =\log p(x)-\sum_i\log p_i(x_i).
+\]
+
+Multiplying by \(p(x)\) and summing over all \(x\) with \(p(x)>0\), the
+\(\log p(x)\) part contributes
+\[
+  \sum_{x:p(x)>0}p(x)\log p(x)=-\Ent(X_1,\ldots,X_m)
+\]
+by \(\noderef{FiniteEntropy}\).  The zero-mass convention in
+\(\noderef{FiniteEntropy}\) permits the same sum to be read over the whole
+finite product space with zero contribution from points where \(p(x)=0\).
+
+Now fix a coordinate \(i\).  The contribution of the \(i\)-th logarithmic
+factor is
+\[
+  -\sum_x p(x)\log p_i(x_i).
+\]
+Regroup this finite sum by the value \(a=x_i\).  By
+\(\noderef{FiniteMarginalAt}\), the marginal \(p_i\) is the pushforward of
+\(p\) along the coordinate map \(x\mapsto x_i\), and
+\(\noderef{FinitePushforward}\) gives the fiber formula
+\[
+  p_i(a)=\sum_{x:x_i=a}p(x).
+\]
+Thus the regrouped \(i\)-th contribution is
+\[
+  -\sum_a p_i(a)\log p_i(a)=\Ent(X_i),
+\]
+again using \(\noderef{FiniteEntropy}\) and its zero-mass convention.  Summing
+these contributions over all coordinates \(i\) and adding the joint-entropy
+contribution gives
+\[
+  \DKL{p}{\bigotimes_i p_i}
+  =
+  \sum_i\Ent(X_i)-\Ent(X_1,\ldots,X_m),
+\]
+which is the stated identity.
+\end{proof}

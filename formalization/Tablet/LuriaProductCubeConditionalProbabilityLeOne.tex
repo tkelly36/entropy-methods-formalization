@@ -1,0 +1,18 @@
+\begin{helper}[Concrete conditional probabilities are at most one]
+For the product-cube priority law, every finite-comparison conditional
+probability given \(\alpha_v=t\) is at most \(1\):
+\[
+  \Pr(B\mid \alpha_v=t)\le 1 .
+\]
+\end{helper}
+\begin{proof}
+If \(t\notin[0,1]\), the conditional probability is \(0\) by the definitions
+of \(\noderef{LuriaProductCubeConditionalProbability}\) and
+\(\noderef{LuriaProductCubeConditionalExpectation}\), hence it is at most
+\(1\).  If \(t\in[0,1]\), apply the monotonicity theorem
+\(\noderef{LuriaProductCubeConditionalProbabilityMonotone}\) to the
+inclusion \(B\subseteq\Omega\).  The whole sample space is a
+finite-comparison event, and \(\noderef{LuriaProductCubeSectionNormalization}\)
+states that its conditional probability given \(\alpha_v=t\) is \(1\).
+Thus \(\Pr(B\mid\alpha_v=t)\le 1\).
+\end{proof}

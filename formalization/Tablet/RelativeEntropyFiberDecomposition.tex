@@ -1,0 +1,85 @@
+\begin{helper}
+Let \(q\ll p\) be finite probability laws on \(S\), and let \(T:S\to R\) be a
+map.  Put \(Q=T_*q\) and \(P=T_*p\).  For every \(r\) with \(Q(r)>0\), there
+are finite probability laws \(q_r\) and \(p_r\) on \(S\), supported on the
+fiber \(T^{-1}(r)\), such that
+\[
+  q_r(s)=q(s)/Q(r),\qquad p_r(s)=p(s)/P(r)
+  \quad\text{when }T(s)=r,
+\]
+and both masses are \(0\) off that fiber.  Moreover \(q_r\ll p_r\), and
+\[
+  \DKL{q}{p}-\DKL{T_*q}{T_*p}
+  =
+  \sum_{r:Q(r)>0} Q(r)\,\DKL{q_r}{p_r}.
+\]
+\end{helper}
+\begin{proof}
+By \(\noderef{FinitePushforward}\), \(Q(r)=\sum_{T(s)=r}q(s)\) and
+\(P(r)=\sum_{T(s)=r}p(s)\).  If \(Q(r)>0\), then
+\(\noderef{PushforwardAbsolutelyContinuous}\) gives \(P(r)\ne0\), since
+\(P(r)=0\) would imply \(Q(r)=0\).  The nonnegativity clause of
+\(\noderef{FiniteProbabilityLaw}\) gives \(P(r)\ge0\), so \(P(r)>0\).
+
+For such an \(r\), define \(q_r(s)=q(s)/Q(r)\) and \(p_r(s)=p(s)/P(r)\) on the
+fiber \(T(s)=r\), and define both masses to be \(0\) off the fiber.  These are
+finite probability laws on \(S\).  Nonnegativity follows from
+\(\noderef{FiniteProbabilityLaw}\) and the positivity of \(Q(r)\) and \(P(r)\).
+The total \(q_r\)-mass is \(Q(r)^{-1}\sum_{T(s)=r}q(s)=1\), and the total
+\(p_r\)-mass is \(P(r)^{-1}\sum_{T(s)=r}p(s)=1\), using the displayed
+pushforward identities.
+
+The law \(q_r\) is absolutely continuous with respect to \(p_r\).  If
+\(p_r(s)=0\) and \(T(s)\ne r\), then \(q_r(s)=0\) by the off-fiber definition.
+If \(T(s)=r\), then \(p(s)/P(r)=0\), hence \(p(s)=0\) because \(P(r)>0\).
+Since \(q\ll p\), \(\noderef{AbsolutelyContinuous}\) gives \(q(s)=0\), and
+therefore \(q_r(s)=0\).
+
+It remains to prove the identity.  Expand both relative entropies using
+\(\noderef{FiniteRelativeEntropy}\).  Regroup the finite sum for
+\(\DKL{q}{p}\) by the fibers of \(T\):
+\[
+  \DKL{q}{p}
+  =
+  \sum_{r\in R}\sum_{\substack{s:T(s)=r\\q(s)>0}}
+      q(s)\log\frac{q(s)}{p(s)}.
+\]
+The pushforward term is
+\[
+  \DKL{T_*q}{T_*p}
+  =
+  \sum_{r:Q(r)>0} Q(r)\log\frac{Q(r)}{P(r)},
+\]
+because the summands with \(Q(r)=0\) are \(0\) by
+\(\noderef{FiniteRelativeEntropy}\).  Fix \(r\) with \(Q(r)>0\).  For
+\(T(s)=r\) and \(q(s)>0\),
+\[
+  {q_r(s)\over p_r(s)}
+  ={q(s)/Q(r)\over p(s)/P(r)}
+  ={q(s)P(r)\over p(s)Q(r)}.
+\]
+Thus
+\[
+  \log {q_r(s)\over p_r(s)}
+  =
+  \log {q(s)\over p(s)}-\log {Q(r)\over P(r)}.
+\]
+Multiplying by \(Q(r)q_r(s)=q(s)\) and summing over the fiber gives
+\[
+  Q(r)\DKL{q_r}{p_r}
+  =
+  \sum_{\substack{s:T(s)=r\\q(s)>0}}q(s)\log\frac{q(s)}{p(s)}
+  - Q(r)\log\frac{Q(r)}{P(r)}\sum_{T(s)=r}q_r(s).
+\]
+The last sum is \(1\), since \(q_r\) is a probability law supported on the
+fiber.  Hence
+\[
+  Q(r)\DKL{q_r}{p_r}
+  =
+  \sum_{\substack{s:T(s)=r\\q(s)>0}}q(s)\log\frac{q(s)}{p(s)}
+  -Q(r)\log\frac{Q(r)}{P(r)}.
+\]
+Summing this equality over all \(r\) with \(Q(r)>0\) gives the claimed
+decomposition.  Fibers with \(Q(r)=0\) contribute \(0\) on both sides by the
+zero-mass convention in \(\noderef{FiniteRelativeEntropy}\).
+\end{proof}

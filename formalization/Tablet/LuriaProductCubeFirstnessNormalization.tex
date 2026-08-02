@@ -1,0 +1,77 @@
+\begin{helper}[Product-cube firstness normalization]
+Let \(V\) be finite and let \(m:V\to2^V\).  For \(v\in V\) and
+\(t\in\mathbb R\), put
+\[
+  F_{v,t}=\{\omega:\omega_u<t
+      \text{ for every }u\in m(v)\text{ with }u\ne v\}.
+\]
+For every bounded finite-comparison function \(G:\Omega_V\to\mathbb R\),
+\[
+  E_{v,t}({\bf 1}_{F_{v,t}}G)
+  =
+  P_{v,t}(F_{v,t})\,E^{\rm first}_{v,t}(G),
+\]
+where \(P_{v,t}\) and \(E_{v,t}\) are the concrete product-cube conditional
+operators from \(\noderef{LuriaProductCubeConditionalProbability}\) and
+\(\noderef{LuriaProductCubeConditionalExpectation}\), and where
+\[
+  E^{\rm first}_{v,t}(G)=
+  \begin{cases}
+  E_{v,t}({\bf 1}_{F_{v,t}}G)/P_{v,t}(F_{v,t}),
+    &0\le t\le1,\ P_{v,t}(F_{v,t})\ne0,\\
+  E_{v,t}(G),&0\le t\le1,\ P_{v,t}(F_{v,t})=0,\\
+  0,&t<0\text{ or }1<t .
+  \end{cases}
+\]
+\end{helper}
+\begin{proof}
+The event \(F_{v,t}\) is a finite intersection of atomic inequalities
+\(\omega_u<t\), omitting the vacuous coordinate \(u=v\), so it is a
+finite-comparison event by
+\(\noderef{LuriaProductCubeFiniteComparisonEvent}\).  Consider the three
+branches in the displayed definition.
+
+If \(t\notin[0,1]\), then
+\(\noderef{LuriaProductCubeConditionalExpectation}\) defines the section
+expectation to be \(0\).  Thus
+\[
+  E_{v,t}({\bf 1}_{F_{v,t}}G)=0
+  =P_{v,t}(F_{v,t})\cdot0 .
+\]
+
+Suppose \(0\le t\le1\) and \(P_{v,t}(F_{v,t})\ne0\).  The right-hand side is
+\[
+  P_{v,t}(F_{v,t})\,
+  \frac{E_{v,t}({\bf 1}_{F_{v,t}}G)}{P_{v,t}(F_{v,t})},
+\]
+which equals \(E_{v,t}({\bf 1}_{F_{v,t}}G)\) by ordinary division
+cancellation.
+
+It remains to handle \(0\le t\le1\) and \(P_{v,t}(F_{v,t})=0\).  Since \(G\)
+is bounded finite-comparison,
+\(\noderef{LuriaProductCubeBoundedFiniteComparison}\) writes \(G\) as a
+finite real linear combination
+\[
+  G=\sum_{i\in I} c_i{\bf 1}_{B_i}
+\]
+with each \(B_i\) finite-comparison.  Multiplying by
+\({\bf 1}_{F_{v,t}}\) gives
+\[
+  {\bf 1}_{F_{v,t}}G
+    =\sum_{i\in I} c_i{\bf 1}_{F_{v,t}\cap B_i}.
+\]
+By
+\(\noderef{LuriaProductCubeConditionalProbabilityInterZero}\), each
+intersection \(F_{v,t}\cap B_i\) has section probability \(0\).  The
+finite-linearity part of the product-cube construction, stated in
+\(\noderef{LuriaProductCubeFiniteLinearity}\), therefore makes
+\[
+  E_{v,t}({\bf 1}_{F_{v,t}}G)
+   =\sum_{i\in I}c_i\,P_{v,t}(F_{v,t}\cap B_i)=0 .
+\]
+The right-hand side in the zero-mass branch is
+\[
+  P_{v,t}(F_{v,t})\,E_{v,t}(G)=0\cdot E_{v,t}(G)=0,
+\]
+so the normalization identity follows in this final case as well.
+\end{proof}

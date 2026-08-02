@@ -1,0 +1,41 @@
+\begin{helper}[Coordinate-update transport for the product cube]
+Let \(V\) be finite and let \(v\in V\).  Put normalized interval measure on
+the first factor \([0,1]\), put the product-cube measure on an independent
+copy of \(\Omega_V\), and send \((t,\eta)\) to the point of \(\Omega_V\)
+obtained from \(\eta\) by overwriting the \(v\)-coordinate with \(t\).  The
+pushforward of this product measure is exactly the product-cube measure on
+\(\Omega_V\).
+\end{helper}
+\begin{proof}
+By \(\noderef{LuriaProductCubeMeasure}\), the measure on \(\Omega_V\) is
+Lebesgue product measure on the box \([0,1]^V\), transported to the subtype
+\(\Omega_V\).  Thus it is enough to prove the corresponding statement on the
+ambient finite-dimensional box and then transport through the subtype
+identification.
+
+Let \(A=\prod_{a\in V} A_a\) be a measurable rectangle in \([0,1]^V\).  The
+preimage of \(A\) under the coordinate-update map consists exactly of those
+pairs \((t,\eta)\) such that \(t\in A_v\) and \(\eta_a\in A_a\) for every
+\(a\ne v\); the coordinate \(\eta_v\) is unrestricted because it is overwritten.
+Therefore the product measure of this preimage is
+\[
+  \lambda_{[0,1]}(A_v)
+  \cdot
+  \lambda_{[0,1]}([0,1])
+  \cdot
+  \prod_{a\ne v}\lambda_{[0,1]}(A_a).
+\]
+The middle factor is \(1\).  Hence the value is
+\(\prod_{a\in V}\lambda_{[0,1]}(A_a)\), which is precisely the product-cube
+measure of \(A\).  This is the overwritten-coordinate mass-one normalization:
+the extra independent \(\eta_v\)-coordinate contributes only the total mass of
+one interval factor.
+
+Measurable rectangles generate the Borel sigma-algebra of the finite box, and
+both measures are finite.  Equality on this generating pi-system therefore
+implies equality of the two measures on \([0,1]^V\).  Finally, the subtype map
+\(\Omega_V\to\mathbb R^V\) identifies \(\Omega_V\) with this measurable box,
+so the ambient equality transports back to the stated equality of measures on
+\(\Omega_V\).  Thus the coordinate-update pushforward of interval measure
+times the product-cube measure is the product-cube measure.
+\end{proof}

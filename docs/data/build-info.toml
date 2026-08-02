@@ -1,0 +1,186 @@
+# Trellis public tablet viewer build information
+generated_at = "2026-08-02T18:46:18.531297+00:00"
+
+[source]
+repo_path = "/home/tkelly36.guest/math/entropy-methods"
+github_base = "https://github.com/tkelly36/entropy-methods-formalization/blob/main/formalization"
+git_remote = ""
+git_branch = "master"
+git_commit = "9e1f7f5dc6a2cddfbc051dc42f8c0c3549e15c68"
+git_dirty = true
+
+[trellis]
+repo_path = "/home/tkelly36.guest/src/trellis"
+git_commit = "0572b18b87ffdbc8c06031a4bd33070a2f3f4fa5"
+git_dirty = true
+exporter_sha256 = "c820397122418381a13a6c940abea2f8576151373766ab830fa4f4845c813f1a"
+semantic_fingerprint_script_sha256 = "dce03eaf2a603963d2312bbdff444a53385b848ed2579788f82aa4a597f7821a"
+
+[lean]
+toolchain = "leanprover/lean4:v4.30.0-rc1"
+lean_version = "Lean (version 4.30.0-rc1, aarch64-unknown-linux-gnu, commit 714601baf118066cbf3f282361339c6d06665b2a, Release)"
+lake_version = "Lake version 5.0.0-src+714601b (Lean version 4.30.0-rc1)"
+lake_manifest_sha256 = "36791283008c89efd8fdbea754aeb2ee79eded453fd2ed38e5f4937edd6a1fbf"
+lakefile_sha256 = "df9e964d88db475caeb34e8ccf0c11a3b1fcd9c75476c77224df0eedc1a913f5"
+
+[axioms]
+probe_description = "The public tablet root module `Tablet` was imported, then `#print axioms` was run for each paper target declaration exported by that root tablet."
+default_allowed_axioms = ["propext", "funext", "Classical.choice", "Quot.sound"]
+approved_axioms_path = "APPROVED_AXIOMS.json"
+approved_axioms_file_present = true
+approved_axioms_empty = true
+project_global_approved_axioms = []
+allowed_axioms = ["Classical.choice", "Quot.sound", "funext", "propext"]
+
+[[lean.packages]]
+name = "mathlib"
+scope = ""
+url = "https://github.com/leanprover-community/mathlib4"
+rev = "a090f46da78e9af11fee348cd7ee47bf8dd219d2"
+input_rev = "a090f46da78e9af11fee348cd7ee47bf8dd219d2"
+manifest_file = "lake-manifest.json"
+config_file = "lakefile.lean"
+inherited = false
+
+[[lean.packages]]
+name = "plausible"
+scope = "leanprover-community"
+url = "https://github.com/leanprover-community/plausible"
+rev = "264309b5c0c10e569025a53ab6440a45c03133e4"
+input_rev = "main"
+manifest_file = "lake-manifest.json"
+config_file = "lakefile.toml"
+inherited = true
+
+[[lean.packages]]
+name = "LeanSearchClient"
+scope = "leanprover-community"
+url = "https://github.com/leanprover-community/LeanSearchClient"
+rev = "c5d5b8fe6e5158def25cd28eb94e4141ad97c843"
+input_rev = "main"
+manifest_file = "lake-manifest.json"
+config_file = "lakefile.toml"
+inherited = true
+
+[[lean.packages]]
+name = "importGraph"
+scope = "leanprover-community"
+url = "https://github.com/leanprover-community/import-graph"
+rev = "4411c5f89c797401c609b3a946c8874569e69731"
+input_rev = "main"
+manifest_file = "lake-manifest.json"
+config_file = "lakefile.toml"
+inherited = true
+
+[[lean.packages]]
+name = "proofwidgets"
+scope = "leanprover-community"
+url = "https://github.com/leanprover-community/ProofWidgets4"
+rev = "82d457fb3bdd9efadbae06608ff337d689efdddf"
+input_rev = "v0.0.97"
+manifest_file = "lake-manifest.json"
+config_file = "lakefile.lean"
+inherited = true
+
+[[lean.packages]]
+name = "aesop"
+scope = "leanprover-community"
+url = "https://github.com/leanprover-community/aesop"
+rev = "f74c7555aaa94eadd7b7bff9170f7983f92aac21"
+input_rev = "v4.30.0-rc1"
+manifest_file = "lake-manifest.json"
+config_file = "lakefile.toml"
+inherited = true
+
+[[lean.packages]]
+name = "Qq"
+scope = "leanprover-community"
+url = "https://github.com/leanprover-community/quote4"
+rev = "7aa86cb20b8458748dc24d55dab2d7ea01161057"
+input_rev = "v4.30.0-rc1"
+manifest_file = "lake-manifest.json"
+config_file = "lakefile.toml"
+inherited = true
+
+[[lean.packages]]
+name = "batteries"
+scope = "leanprover-community"
+url = "https://github.com/leanprover-community/batteries"
+rev = "bf597c77bf9b8e66720d724928207f5911533113"
+input_rev = "v4.30.0-rc1"
+manifest_file = "lake-manifest.json"
+config_file = "lakefile.toml"
+inherited = true
+
+[[lean.packages]]
+name = "Cli"
+scope = "leanprover"
+url = "https://github.com/leanprover/lean4-cli"
+rev = "f7d0ca7c926cdde0562af20394dd25d028b839a5"
+input_rev = "v4.30.0-rc1"
+manifest_file = "lake-manifest.json"
+config_file = "lakefile.toml"
+inherited = true
+
+[[axioms.print_axioms]]
+declaration = "BinaryEntropyBinomialTail"
+returncode = 0
+timed_out = false
+stdout = "'BinaryEntropyBinomialTail' depends on axioms: [propext, Classical.choice, Quot.sound]"
+stderr = ""
+
+[[axioms.print_axioms]]
+declaration = "BregmanMinc"
+returncode = 0
+timed_out = false
+stdout = "'BregmanMinc' depends on axioms: [propext, Classical.choice, Quot.sound]"
+stderr = ""
+
+[[axioms.print_axioms]]
+declaration = "ConditionalEntropySubadditivity"
+returncode = 0
+timed_out = false
+stdout = "'ConditionalEntropySubadditivity' depends on axioms: [propext, Classical.choice, Quot.sound]"
+stderr = ""
+
+[[axioms.print_axioms]]
+declaration = "ConditioningReducesEntropy"
+returncode = 0
+timed_out = false
+stdout = "'ConditioningReducesEntropy' depends on axioms: [propext, Classical.choice, Quot.sound]"
+stderr = ""
+
+[[axioms.print_axioms]]
+declaration = "DataProcessing"
+returncode = 0
+timed_out = false
+stdout = "'DataProcessing' depends on axioms: [propext, Classical.choice, Quot.sound]"
+stderr = ""
+
+[[axioms.print_axioms]]
+declaration = "EntropyChainRule"
+returncode = 0
+timed_out = false
+stdout = "'EntropyChainRule' depends on axioms: [propext, Classical.choice, Quot.sound]"
+stderr = ""
+
+[[axioms.print_axioms]]
+declaration = "EntropySubadditivity"
+returncode = 0
+timed_out = false
+stdout = "'EntropySubadditivity' depends on axioms: [propext, Classical.choice, Quot.sound]"
+stderr = ""
+
+[[axioms.print_axioms]]
+declaration = "LuriaPerfectMatchings"
+returncode = 0
+timed_out = false
+stdout = "'LuriaPerfectMatchings' depends on axioms: [propext, Classical.choice, Quot.sound]"
+stderr = ""
+
+[[axioms.print_axioms]]
+declaration = "RelativeEntropyNonnegative"
+returncode = 0
+timed_out = false
+stdout = "'RelativeEntropyNonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]"
+stderr = ""

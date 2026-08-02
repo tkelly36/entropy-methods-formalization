@@ -1,0 +1,65 @@
+\begin{lemma}[Bad-edge count]
+Let \(H=(V,E)\) be a \(k\)-uniform finite hypergraph with \(n=|V|\) and
+maximum codegree \(\Delta=\Delta_2(H)\).  If \(X\) is a perfect matching in
+\(H\), then
+\[
+  |E_X^B|\leq \frac nk\binom{k}{2}\Delta
+  \qquad\text{and}\qquad
+  \sum_{v\in V}|E_{X,v}^B|\leq n\binom{k}{2}\Delta .
+\]
+\end{lemma}
+\begin{proof}
+First suppose \(k=0\).  Since \(X\subseteq E\) by
+\(\noderef{HypergraphPerfectMatching}\) and every edge of \(H\) has
+cardinality \(0\) by \(\noderef{HypergraphKUniform}\), every \(e\in X\) is
+empty.  The union of the edges of \(X\) is therefore empty.  The same
+perfect-matching definition says that this union is \(V\), so \(V\) is
+empty and \(n=0\).
+
+In this case there are no bad edges.  Indeed, if \(f\in E_X^B\), then by
+\(\noderef{LuriaBadEdges}\) there is some \(e\in X\) with
+\(|f\cap e|>1\).  But \(e\) is empty, so \(f\cap e\) is empty, a
+contradiction.  Thus \(|E_X^B|=0\).  Also \(V\) is empty, so the sum
+\(\sum_{v\in V}|E_{X,v}^B|\) is an empty sum and equals \(0\).  The right
+side of the first displayed inequality is
+\((0/0)\binom{0}{2}\Delta=0\) in the formal real arithmetic convention, and
+the right side of the second is \(0\binom{0}{2}\Delta=0\).  Hence both
+inequalities hold when \(k=0\).
+
+It remains to consider \(k>0\).  Because \(X\) is a perfect matching and
+\(H\) is \(k\)-uniform \(\noderef{HypergraphKUniform}\), the edges of \(X\)
+are pairwise disjoint \(\noderef{HypergraphPerfectMatching}\), each has
+\(k\) vertices, and their union is \(V\).  Counting the disjoint union of
+the matching edges gives
+\[
+  n=\sum_{e\in X}|e|=\sum_{e\in X}k=k|X|.
+\]
+Since \(k>0\), this is equivalent to \(|X|=n/k\).
+
+For a fixed edge \(e\in X\) and a fixed two-element subset
+\(\{u,v\}\subseteq e\), at most \(\Delta\) edges of \(H\) contain both
+\(u\) and \(v\), by the definitions of codegree and maximum codegree
+\(\noderef{HypergraphCodegree}\), \(\noderef{HypergraphMaxCodegree}\).
+There are \(\binom{k}{2}\) choices of the pair inside \(e\).  Summing over
+the \(n/k\) matching edges gives at most
+\((n/k)\binom{k}{2}\Delta\) triples \((e,\{u,v\},f)\) with
+\(e\in X\), \(\{u,v\}\subseteq e\), and \(f\in E\) containing \(u\) and
+\(v\).
+
+Every bad edge \(f\in E_X^B\), as defined in \(\noderef{LuriaBadEdges}\),
+has \(|f\cap e|>1\) for some \(e\in X\).  Choosing any two vertices in
+that intersection exhibits \(f\) in the preceding count, so every bad edge
+is counted at least once.  This proves
+\(|E_X^B|\leq(n/k)\binom{k}{2}\Delta\).
+
+For the second inequality, double-count incidences \((v,f)\) with
+\(v\in V\), \(f\in E_{X,v}^B\).  By \(\noderef{LuriaBadEdgesThrough}\),
+their number is \(\sum_{v\in V}|E_{X,v}^B|\).  Each bad edge is an edge of
+the \(k\)-uniform hypergraph, hence contributes exactly \(k\) incidences.
+Therefore
+\[
+  \sum_{v\in V}|E_{X,v}^B|=k|E_X^B|
+    \leq k\frac nk\binom{k}{2}\Delta
+    =n\binom{k}{2}\Delta .
+\]
+\end{proof}

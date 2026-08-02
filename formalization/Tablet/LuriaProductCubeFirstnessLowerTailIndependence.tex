@@ -1,0 +1,53 @@
+\begin{helper}[Product-cube firstness lower-tail independence]
+Let \(V\) be finite and let \(m:V\to2^V\).  Fix \(v\in V\), \(t\in[0,1]\),
+and \(A\subseteq V\) with \(v\notin A\) and \(A\cap m(v)=\varnothing\).
+For
+\[
+  F_{v,t}=\{\omega:\omega_u<t
+      \text{ for every }u\in m(v)\text{ with }u\ne v\}
+\]
+and
+\[
+  L_{A,t}=\{\omega:\omega_u<t\text{ for every }u\in A\},
+\]
+the firstness-normalized product-cube conditional probability of \(L_{A,t}\)
+is \(t^{|A|}\), with the zero-mass branch interpreted as the ordinary
+conditional probability \(P_{v,t}(L_{A,t})\).
+\end{helper}
+\begin{proof}
+Put \(E=m(v)\setminus\{v\}\).  The event \(F_{v,t}\) is exactly the
+lower-tail event on \(E\).  Since \(v\notin A\) and \(A\cap m(v)=\varnothing\),
+the sets \(A\) and \(E\) are disjoint and neither contains \(v\).  Hence
+\(F_{v,t}\cap L_{A,t}\) is the lower-tail event on the disjoint union
+\(E\cup A\).
+
+Apply \(\noderef{LuriaProductCubeLowerTailSectionProbability}\) three times:
+\[
+  P_{v,t}(L_{A,t})=t^{|A|},\qquad
+  P_{v,t}(F_{v,t})=t^{|E|},
+\]
+and
+\[
+  P_{v,t}(F_{v,t}\cap L_{A,t})
+    =P_{v,t}(L_{E\cup A,t})
+    =t^{|E\cup A|}.
+\]
+Because \(E\) and \(A\) are disjoint,
+\(|E\cup A|=|E|+|A|\), so the last value is
+\[
+  t^{|E|+|A|}=t^{|E|}t^{|A|}.
+\]
+
+If \(P_{v,t}(F_{v,t})=0\), the total firstness-conditioned operator is, by
+definition, the ordinary conditional probability on this branch; the first
+display above gives \(t^{|A|}\).  If
+\(P_{v,t}(F_{v,t})\ne0\), the normalized value is
+\[
+  \frac{P_{v,t}(F_{v,t}\cap L_{A,t})}{P_{v,t}(F_{v,t})}
+  =
+  \frac{t^{|E|}t^{|A|}}{t^{|E|}}
+  =t^{|A|},
+\]
+using the nonzero denominator hypothesis.  These are exactly the two
+branches in the stated totalized formula.
+\end{proof}

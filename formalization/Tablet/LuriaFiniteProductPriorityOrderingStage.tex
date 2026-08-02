@@ -1,0 +1,31 @@
+\begin{definition}
+Let \(V\) be a finite set and let \(m:V\to 2^V\) be the finite firstness-set
+assignment.  An ordering stage for \(m\) is a lower-tail and firstness stage
+in the sense of \(\noderef{LuriaFiniteProductPriorityLowerTailFirstnessStage}\),
+with the same support package \(C\), together with the following three
+ordering facts for the stored priority-ordering map and its stored
+pushforward law.
+
+First, for distinct \(u,v\in V\), the unconditional expectation of the tie
+indicator
+\[
+  {\bf 1}_{\{\alpha_u=\alpha_v\}}
+\]
+is \(0\).  Second, for every sample \(\omega\), if
+\(\alpha_u(\omega)>\alpha_v(\omega)\), then \(u\) occurs earlier than \(v\)
+in \(C\)'s ordering \(\rho_\omega:V\simeq\operatorname{Fin}(|V|)\); in the
+\(\operatorname{Fin}(|V|)\) coordinates this means
+\[
+  \rho_\omega(u)<\rho_\omega(v).
+\]
+Third, for every real-valued function \(F\) on the finite set of orderings,
+unconditional expectation of \(F(\rho_\omega)\) is computed by the
+pushforward law:
+\[
+  E(F(\rho_\omega))
+  =
+  \sum_{\rho:V\simeq\operatorname{Fin}(|V|)}
+    q(\rho)F(\rho),
+\]
+where \(q=C.\mathrm{priorityOrderingLaw}\).
+\end{definition}

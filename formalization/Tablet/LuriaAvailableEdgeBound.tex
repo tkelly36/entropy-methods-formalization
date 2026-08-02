@@ -1,0 +1,85 @@
+\begin{lemma}[Available-edge bound]
+Fix a \(k\)-uniform, \(d\)-regular finite hypergraph \(H=(V,E)\), a perfect
+matching \(X\), the available-edge data of
+\(\noderef{LuriaAvailableEdges}\), and the priority experiment of
+\(\noderef{LuriaPriorityExperiment}\).  For every vertex \(v\in V\),
+condition on \(\alpha_v=t\in[0,1]\).  On the event that \(v\) is first
+among the vertices of \(X_v\), and provided this firstness event has
+positive conditional probability,
+\[
+  \Expect{N_v\mid X,\alpha_v=t,\ v\text{ first in }X_v}
+    \leq 1+|E_{X,v}^B|+d\,t^{k(k-1)}.
+\]
+Moreover, conditional on \(\alpha_v=t\), the event that \(v\) is first in
+\(X_v\) has probability \(t^{k-1}\).
+\end{lemma}
+\begin{proof}
+By \(\noderef{LuriaAvailableEdges}\), the event that \(v\) is first in
+\(X_v\) is exactly the event that each of the other vertices in the
+\(k\)-element edge \(X_v\) has priority below \(t\).  Here
+\(\noderef{HypergraphPerfectMatching}\) says that \(X_v\) is an edge of
+\(H\), because \(X_v\in X\subseteq E\), and
+\(\noderef{HypergraphKUniform}\) says that every edge of \(H\), in
+particular \(X_v\), has cardinality \(k\).  Therefore
+\(X_v\setminus\{v\}\) has cardinality \(k-1\).  The node
+\(\noderef{LuriaPriorityExperiment}\) identifies the named first-event
+probability as the conditional probability, given \(\alpha_v=t\), of this
+first-in-\(X_v\) event in the independent uniform priority experiment.
+Applying the lower-tail product formula in
+\(\noderef{LuriaIndependentUniformPriorities}\) to the finite set
+\(X_v\setminus\{v\}\), which does not contain \(v\), gives exactly
+\[
+  \Pr(v\text{ first in }X_v\mid \alpha_v=t)=t^{k-1}.
+\]
+
+Now work on that event.  The true matching edge \(X_v\) is always an
+available value for \(X_v\), accounting for the term \(1\).  Every bad edge
+through \(v\), namely every member of \(E_{X,v}^B\) from
+\(\noderef{LuriaBadEdgesThrough}\), can be charged pessimistically with
+probability at most \(1\), accounting for the term \(|E_{X,v}^B|\).
+
+Let \(f\) be an edge through \(v\) which is neither \(X_v\) nor bad.  Since
+\(f\) is not bad, it meets each edge of the matching \(X\) in at most one
+vertex.  Thus, for the \(k-1\) vertices \(w\in f\setminus\{v\}\), the
+matching edges \(X_w\) are distinct from \(X_v\), distinct from one another,
+and disjoint from one another.  The distinctness and disjointness are exactly
+the perfect-matching consequences of \(\noderef{HypergraphPerfectMatching}\):
+two different matching edges are disjoint, and each vertex lies in its unique
+matching edge.  The fact that \(f\) is not bad rules out two vertices of
+\(f\setminus\{v\}\) lying in the same matching edge and also rules out any
+such vertex lying in \(X_v\).  Since each \(X_w\) is a matching edge and
+\(\noderef{HypergraphKUniform}\) says that every hyperedge has \(k\)
+vertices, the union of the \(k-1\) disjoint edges \(X_w\) has
+\(k(k-1)\) vertices and is disjoint from \(X_v\).
+
+If \(f\) remains available after conditioning on \(v\) first in \(X_v\),
+then \(\noderef{LuriaAvailableEdges}\) says that, for every
+\(w\in f\setminus\{v\}\), every vertex of \(X_w\) has priority below
+\(\alpha_v=t\).  Thus all vertices in the displayed disjoint union must have
+priority below \(t\).  This union is disjoint from \(X_v\) and does not
+contain \(v\), so the after-firstness lower-tail product formula in
+\(\noderef{LuriaIndependentUniformPriorities}\) applies to it and gives
+probability \(t^{k(k-1)}\).  Therefore every nonbad edge through \(v\) other
+than \(X_v\) has conditional availability probability at most
+\(t^{k(k-1)}\).
+
+Finally suppose the first-in-\(X_v\) event has positive conditional
+probability, and sum the availability indicators over all edges of \(H\)
+containing \(v\).  The theorem
+\(\noderef{LuriaAvailableCountExpectationSum}\) states precisely that
+\(\Expect{N_v\mid X,\alpha_v=t,\ v\text{ first in }X_v}\) is this finite
+sum of conditional edge-availability probabilities.  The true matching edge
+contributes \(1\), since \(\noderef{LuriaAvailableEdges}\) says that
+\(X_v\) is automatically available on the first-in-\(X_v\) event.  The
+bad-edge terms, indexed by \(E_{X,v}^B\) from
+\(\noderef{LuriaBadEdgesThrough}\), are probabilities and hence are each
+bounded by \(1\).  The remaining nonbad terms are each bounded by
+\(t^{k(k-1)}\) by the previous paragraph.  Finally
+\(\noderef{HypergraphDRegular}\) says that there are exactly \(d\) edges of
+\(H\) through \(v\), so the number of nonbad remaining summands is at most
+\(d\).  Combining these three contributions gives
+\[
+  \Expect{N_v\mid X,\alpha_v=t,\ v\text{ first in }X_v}
+    \le 1+|E_{X,v}^B|+d\,t^{k(k-1)} .
+\]
+\end{proof}

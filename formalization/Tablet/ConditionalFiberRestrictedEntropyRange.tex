@@ -1,0 +1,73 @@
+\begin{lemma}
+Let \(p\) be a finite probability law on \(S\times T\), let \(t\in T\) be a
+right-coordinate value with \(p_T(t)\ne0\), and let \(A\subseteq S\) be a
+nonempty finite set containing every \(s\) for which the conditional mass
+\(p_{S\mid t}(s)\) is nonzero.  Then there is a finite probability law
+\(q_t\) on the subtype \(A\) such that
+\[
+  q_t(s)=p_{S\mid t}(s)\qquad(s\in A),
+\]
+its entropy is exactly the full fiber entropy
+\[
+  \Ent(q_t)
+    =
+    -\sum_{s\in S} p_{S\mid t}(s)\log p_{S\mid t}(s),
+\]
+with the \(0\log 0=0\) convention, and
+\[
+  \Ent(q_t)\leq \log |A|.
+\]
+\end{lemma}
+\begin{proof}
+Define \(q_t\) on the subtype \(A\) by
+\[
+  q_t(s)=p_{S\mid t}(s)
+\]
+for each \(s\in A\).  We first check that this is a finite probability law.
+By \(\noderef{FiniteMarginalRight}\), the marginal mass \(p_T(t)\) is the
+sum of the joint masses \(p(s,t)\) over \(s\).  Since
+\(\noderef{FiniteProbabilityLaw}\) gives nonnegative joint masses, the
+assumption \(p_T(t)\ne0\) implies \(p_T(t)>0\).  The definition
+\(\noderef{FiniteConditionalMass}\) therefore uses the nonnull-fiber branch
+\[
+  p_{S\mid t}(s)=p(s,t)/p_T(t).
+\]
+Each such number is nonnegative because \(p(s,t)\ge0\) by
+\(\noderef{FiniteProbabilityLaw}\) and the denominator is positive.
+
+It remains to show that the total \(q_t\)-mass on \(A\) is \(1\).  Summing
+the displayed formula over all \(s\in S\) gives
+\[
+  \sum_{s\in S}p_{S\mid t}(s)
+    ={1\over p_T(t)}\sum_{s\in S}p(s,t).
+\]
+The numerator is \(p_T(t)\) by \(\noderef{FiniteMarginalRight}\), so this
+full sum is \(1\).  If \(s\notin A\), then the support hypothesis says the
+contrapositive: \(p_{S\mid t}(s)=0\); otherwise a nonzero conditional mass
+would force \(s\in A\).  Hence deleting the terms outside \(A\) does not
+change the sum, and \(\sum_{s\in A} q_t(s)=1\).  Together with
+nonnegativity, this proves that \(q_t\) is a finite probability law in the
+sense of \(\noderef{FiniteProbabilityLaw}\).
+
+The formula \(q_t(s)=p_{S\mid t}(s)\) for \(s\in A\) is true by definition.
+We next compare entropies.  The entropy definition
+\(\noderef{FiniteEntropy}\) sums the terms \(-q_t(s)\log q_t(s)\) over the
+subtype \(A\), omitting zero terms by the fixed \(0\log 0=0\) convention.
+Replacing \(q_t(s)\) with \(p_{S\mid t}(s)\) gives the same summands for
+\(s\in A\).  For \(s\notin A\), the preceding support argument gives
+\(p_{S\mid t}(s)=0\), so the corresponding full-\(S\) entropy summand is
+also \(0\).  Therefore the subtype entropy is exactly
+\[
+  -\sum_{s\in S} p_{S\mid t}(s)\log p_{S\mid t}(s),
+\]
+again with the same zero-mass convention as \(\noderef{FiniteEntropy}\) and
+\(\noderef{FiniteConditionalEntropy}\).
+
+Finally, \(A\) is nonempty by hypothesis.  Applying
+\(\noderef{EntropyRangeBound}\) to the finite probability law \(q_t\) on the
+nonempty finite subtype \(A\) yields
+\[
+  \Ent(q_t)\leq \log |A|.
+\]
+This is the desired restricted-fiber entropy bound.
+\end{proof}

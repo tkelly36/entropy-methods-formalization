@@ -1,0 +1,32 @@
+\begin{helper}[Ordering cell-mass law]
+For the sorted priority-ordering map
+\(\noderef{LuriaProductCubePriorityOrdering}\), there exists a finite
+probability law \(q\) on the type of orderings such that, for every ordering
+\(\rho\), \(q(\rho)\) is the unconditional product-cube expectation of the
+indicator of the cell
+\[
+  \{\omega\in\Omega_V:\mathrm{priorityOrdering}(\omega)=\rho\}.
+\]
+\end{helper}
+\begin{proof}
+For each ordering \(\rho\), let \(A_\rho\) be the displayed sorting cell.
+The map in \(\noderef{LuriaProductCubePriorityOrdering}\) sorts vertices by
+decreasing coordinate value and uses a fixed deterministic tie-breaker, so
+every priority vector belongs to exactly one cell \(A_\rho\).  Hence the
+cells are pairwise disjoint and their union is all of \(\Omega_V\).
+
+Each cell is described by finitely many comparisons between coordinates,
+together with equality cases where the tie-breaker is used.  These are
+finite-comparison events, so their indicators are measurable and integrable
+by \(\noderef{LuriaProductCubeAnalyticFieldFacts}\).  Define
+\(q(\rho)\) to be the unconditional expectation of the indicator of
+\(A_\rho\).  Nonnegativity follows because indicators are nonnegative and
+the product-cube measure is positive.  The finite sum of the masses is the
+expectation of \(\sum_\rho{\bf 1}_{A_\rho}\).  Since the cells partition the
+cube, this finite sum of indicators is identically \(1\).  By finite
+linearity from \(\noderef{LuriaProductCubeFiniteLinearity}\) and the
+constant-one normalization from
+\(\noderef{LuriaProductCubeMeasureNormalization}\), the total mass is \(1\).
+Thus these cell masses form a finite probability law, and by construction it
+has exactly the stated mass formula.
+\end{proof}

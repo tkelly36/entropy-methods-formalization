@@ -1,0 +1,82 @@
+\begin{helper}[Finite linearity of product-cube expectations]
+For any finite family of finite-comparison events \(B_i\) and real
+coefficients \(c_i\), unconditional product-cube expectation and every
+coordinate-section expectation send the finite linear combination
+\(\sum_i c_i{\bf 1}_{B_i}\) to the corresponding finite linear combination
+of the expectations.
+\end{helper}
+\begin{proof}
+Fix a finite index set \(I\), coefficients \(c_i\), and finite-comparison
+events \(B_i\).  By \(\noderef{LuriaProductCubeBoundedFiniteComparison}\), the
+function
+\[
+  \omega\longmapsto \sum_{i\in I} c_i{\bf 1}_{B_i}(\omega)
+\]
+is itself a bounded finite-comparison function.  The same definition also
+includes each individual indicator \({\bf 1}_{B_i}\) as a bounded
+finite-comparison function.  Therefore
+\(\noderef{LuriaProductCubeAnalyticFieldFacts}\) supplies integrability for
+the whole finite sum and for every summand indicator, and it supplies
+measurability of the events \(B_i\).
+
+By \(\noderef{LuriaProductCubeUnconditionalExpectation}\), the unconditional
+operator is integration against \(\noderef{LuriaProductCubeMeasure}\).  Finite
+linearity of the Lebesgue integral applies to the integrable functions just
+listed, so the integral of the displayed finite sum is the finite sum of the
+scalar multiples of the integrals of the indicators.  Translating those
+integrals back through
+\(\noderef{LuriaProductCubeUnconditionalExpectation}\) proves the
+unconditional identity.
+
+For a fixed coordinate \(v\) and real \(t\), the conditional expectation from
+\(\noderef{LuriaProductCubeConditionalExpectation}\) is either \(0\), when
+\(t\) is outside the unit interval, or the integral of the section obtained
+by replacing \(\alpha_v\) by \(t\).  In the outside case, the left-hand side
+is \(0\) by definition, and every conditional expectation on the right-hand
+side is also \(0\), so the right-hand side is a finite sum of zeros.
+
+It remains to consider \(0\le t\le1\).  For every finite-comparison event
+\(B_i\), pull it back along the coordinate-update map
+\(\eta\mapsto\operatorname{update}(\eta,v,t)\).  This pullback is again a
+finite-comparison event in the remaining integration variable in the precise
+proxy sense supplied by
+\(\noderef{LuriaProductCubeSectionFiniteComparisonEvent}\): for each \(i\)
+there is a finite-comparison event \(D_i\) such that
+\[
+  {\bf 1}_{D_i}(\eta)
+    =
+  {\bf 1}_{B_i}\bigl(\operatorname{update}(\eta,v,t)\bigr)
+\]
+for every \(\eta\).  This cited helper is the point at which the atomic
+section cases are handled.  In particular, comparisons not involving \(v\)
+are unchanged; \(\alpha_v<\alpha_u\) and \(\alpha_u<\alpha_v\) become
+\(t<\eta_u\) and \(\eta_u<t\); \(\alpha_v=\alpha_u\) becomes the derived
+constant equality condition
+\(\neg(\eta_u<t)\wedge\neg(t<\eta_u)\); and tautological or impossible atoms
+such as \(t=t\) and \(t<t\) are represented by the finite-comparison proxy
+events \(\neg(\eta_v<\eta_v)\) and \(\eta_v<\eta_v\).
+
+By \(\noderef{LuriaProductCubeBoundedFiniteComparison}\), each proxy
+indicator \({\bf 1}_{D_i}\), and the finite linear combination
+\(\sum_i c_i{\bf 1}_{D_i}\), are bounded finite-comparison functions.  The
+integrability part of \(\noderef{LuriaProductCubeAnalyticFieldFacts}\) then
+applies to each proxy indicator and to this finite linear combination.
+Because the proxy indicators agree pointwise with the actual section
+indicators, these are exactly the integrability facts needed for the section
+integrals.
+
+Taking the section commutes pointwise with finite sums and scalar
+multiplication:
+\[
+  \left(\sum_i c_i{\bf 1}_{B_i}\right)
+  \bigl(\operatorname{update}(\eta,v,t)\bigr)
+  =
+  \sum_i c_i
+    {\bf 1}_{B_i}\bigl(\operatorname{update}(\eta,v,t)\bigr).
+\]
+Finite linearity of the integral over the product-cube measure in the
+\(\eta\)-variable therefore gives the finite sum of the section integrals of
+the individual indicators.  Rewriting each section integral by
+\(\noderef{LuriaProductCubeConditionalExpectation}\) gives the stated
+conditional finite-linearity identity.
+\end{proof}

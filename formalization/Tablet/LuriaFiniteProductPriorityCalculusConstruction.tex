@@ -1,0 +1,56 @@
+\begin{lemma}[Finite product priority calculus]
+Let \(V\) be a finite set and let \(m:V\to 2^V\) be any assignment of a
+finite comparison set to each vertex.  There exists a finite product
+priority calculus for \(m\) in the sense of
+\(\noderef{LuriaFiniteProductPriorityCalculus}\).
+\end{lemma}
+\begin{proof}
+Apply
+\(\noderef{LuriaFiniteProductPriorityDisintegrationStageConstruction}\) to
+the assignment \(m\), and choose the resulting disintegration stage \(S\).
+The support package \(S.C\) is the single finite product priority cube
+carried through the lower-tail, firstness, ordering, and disintegration
+steps.  Since \(S.C\) is a support package in the sense of
+\(\noderef{FiniteProductCubeSupport}\), it carries the ordinary
+finite-comparison unconditional-expectation laws stated in that definition.
+We build the desired
+\(\noderef{LuriaFiniteProductPriorityCalculus}\) from exactly this witness.
+
+Use \(S.C\) for the sample space, priority map, ordinary conditional
+probability and expectation operators, unconditional expectation, priority
+ordering, ordering law, finite-comparison predicates, finite-comparison
+closure operations, indicator-expectation identity for ordinary conditional
+probability, lower-tail finite-comparison witnesses, and the unit-interval
+bounds on priorities.  The lower-tail event witness is obtained inside the
+same finite-comparison algebra by intersecting the atomic events
+\(\alpha_u<t\) over \(u\in A\); when \(A=\varnothing\), the trivial event is
+represented by the equality comparison \(\alpha_v=\alpha_v\).  Use the two
+firstness-conditioned operators stored in \(S\) for the firstness-conditioned
+conditional probability and expectation operators of the calculus.
+
+It remains only to assign the analytic law fields required by
+\(\noderef{LuriaFiniteProductPriorityCalculus}\).  These are precisely the
+fields of the same stage \(S\): the ordinary and firstness-conditioned
+lower-tail identities, the outside-\([0,1]\) lower-tail conventions,
+tie-nullness, strict-priority compatibility of the ordering, the ordering
+pushforward expectation formula, the three ordinary unconditional
+finite-comparison expectation laws from \(S.C\) (nonnegativity of indicator
+expectations, monotonicity under inclusion of events, and invariance under
+altering an integrand on a null finite-comparison event), coordinate
+disintegration over the \(\alpha_v=t\) fibers, the conditional-expectation and
+conditional-probability fiber-congruence laws, firstness normalization for
+the displayed matching-edge firstness event, and the
+firstness-probability-as-indicator-expectation identity.  The
+positive-mass firstness-conditioned indicator-sum principle is projected
+from the same lower-tail firstness stage \(S\); its premise
+\(P(F_{v,t}\mid \alpha_v=t)>0\) places the firstness-conditioned operators
+on their normalized branch, so no endpoint or null-fiber fallback is being
+used.  Because every
+field is projected from this one stage \(S\) and its support package \(S.C\),
+the resulting calculus uses the same independent priority vector throughout,
+as in the paper's conditioning and averaging argument.
+
+Thus the displayed data satisfy every field of
+\(\noderef{LuriaFiniteProductPriorityCalculus}\), so a finite product
+priority calculus for \(m\) exists.
+\end{proof}

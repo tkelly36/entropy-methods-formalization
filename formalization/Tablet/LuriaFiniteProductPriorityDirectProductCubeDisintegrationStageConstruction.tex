@@ -1,0 +1,153 @@
+\begin{helper}[Direct product-cube disintegration stage]
+Let \(V\) be a finite set and let \(m:V\to 2^V\) be any finite firstness-set
+assignment.  There exists a disintegration stage \(S\) for \(m\), in the
+sense of \(\noderef{LuriaFiniteProductPriorityDisintegrationStage}\), whose
+priority sample space is explicitly equivalent to the product cube
+\[
+  \{\alpha:V\to[0,1]\}.
+\]
+Under this equivalence the stored priority coordinate of \(S\) is exactly the
+corresponding coordinate of the product-cube point.  In addition, for the
+same stage \(S\), the firstness-conditioned probability operator satisfies
+the following three laws.  For every finite-comparison event \(B\),
+\[
+  0\le P^{\mathrm{first}}_{v,t}(B).
+\]
+If
+\[
+  P_{v,t}(F_{v,t})>0,\qquad
+  F_{v,t}=\{\omega:\alpha_\omega(u)<t
+      \text{ for all }u\in m(v),\ u\ne v\},
+\]
+then
+\[
+  P^{\mathrm{first}}_{v,t}(\Omega)=1.
+\]
+Finally, if a finite-comparison event \(B\) agrees with \(F_{v,t}\) on the
+fiber \(\alpha_v=t\), then, under the same positive-mass hypothesis,
+\[
+  P^{\mathrm{first}}_{v,t}(B)=1.
+\]
+\end{helper}
+\begin{proof}
+Apply
+\(\noderef{LuriaFiniteProductPriorityProductCubeLowerTailFirstnessPackage}\)
+to the finite set \(V\) and the firstness-set assignment \(m\).  It gives a
+single lower-tail firstness stage \(S_0\) for \(m\), together with one
+realization
+\[
+  r:S_0.C.\Omega\simeq
+  \{\alpha:V\to\mathbb R:0\le \alpha(a)\le1\text{ for every }a\},
+\]
+such that \(S_0.C.\alpha_a(\omega)=r(\omega)_a\) for every sample and
+coordinate.  The same statement identifies the unconditional expectation of
+\(S_0.C\) with concrete product-cube expectation, identifies the stored
+ordering map with the decreasing product-cube priority ordering, identifies
+the stored ordering law with the concrete product-cube ordering law, and
+exports the three firstness-conditioned probability laws for this same
+lower-tail firstness witness.
+
+The narrowed ordering package
+\(\noderef{LuriaFiniteProductPriorityProductCubeOrderingLawPackage}\) records
+this same kind of ordering-stage extension as a separate DAG component; here
+we carry out the extension on the selected lower-tail witness \(S_0\) so that
+the firstness probability laws remain attached to the same support component.
+Extend \(S_0\) to an ordering stage without changing its support,
+firstness event, or firstness-conditioned operators.  For tie-nullness, the
+coordinate identity and expectation-transport identity rewrite the stored
+tie indicator to the concrete product-cube tie indicator, whose expectation
+is \(0\) by \(\noderef{LuriaProductCubePriorityTieExpectationZero}\).  For
+strict-priority compatibility, the coordinate identity and the stored
+ordering-map identity reduce the claim to
+\(\noderef{LuriaProductCubePriorityOrderingStrictPriority}\).  For
+pushforward of the ordering law, the expectation-transport identity and
+ordering-map identity reduce the stored expectation of a function of the
+ordering to the concrete product-cube expectation, and
+\(\noderef{LuriaProductCubePriorityOrderingPushforward}\), together with the
+stored ordering-law identity, gives the required finite sum.  These three
+fields are precisely the fields required by
+\(\noderef{LuriaFiniteProductPriorityOrderingStage}\), so the same \(S_0\)
+becomes an ordering stage.
+
+It remains only to upgrade this same \(S_0\) from an ordering stage to a
+disintegration stage without changing its sample space, priorities,
+ordering law, or firstness-conditioned operators.  Since \(S_0\) is an
+ordering stage, it extends a lower-tail firstness stage by
+\(\noderef{LuriaFiniteProductPriorityOrderingStage}\), and hence it carries
+the support package \(C=S_0.C\).  The definition
+\(\noderef{FiniteProductCubeSupport}\) states three product-fiber laws for
+the stored operators of every such \(C\): coordinate disintegration
+\[
+  C.E(G)=\int_0^1 C.E_{v,t}(G)\,dt
+\]
+for bounded finite-comparison \(G\), fiber congruence for the stored
+conditional expectations, and fiber congruence for the stored conditional
+probabilities.  Use precisely these three fields of \(C\) as the first
+three new fields of the disintegration stage.
+
+The remaining two disintegration-stage fields are the matching-edge display
+versions of firstness normalization and probability-as-indicator.  The
+ordering stage inherits from
+\(\noderef{LuriaFiniteProductPriorityConcreteStage}\) a stored firstness
+event \(F_{v,t}^{S_0}\), the pointwise specification
+\[
+  F_{v,t}^{S_0}(\omega)\Longleftrightarrow
+  \forall u\in m(v),\ u\ne v\to C.\alpha_u(\omega)<t,
+\]
+the normalization identity
+\[
+  C.E_{v,t}({\bf 1}_{F_{v,t}^{S_0}}G)
+  =
+  C.P_{v,t}(F_{v,t}^{S_0})\,
+  E^{\mathrm{first}}_{v,t}(G),
+\]
+and the identity
+\[
+  P^{\mathrm{first}}_{v,t}(B)
+  =
+  E^{\mathrm{first}}_{v,t}({\bf 1}_B)
+\]
+for every finite-comparison event \(B\).  The displayed firstness event in
+the present theorem is pointwise the same event as \(F_{v,t}^{S_0}\) by the
+specification just cited.  Therefore the expectation and probability
+fiber-congruence fields of \(C\) allow us to replace the stored
+\(F_{v,t}^{S_0}\) by the displayed matching-edge predicate in both the
+restricted expectation and the fiber probability.  After this substitution,
+the inherited concrete-stage normalization is exactly the
+matching-edge-normalization field required by
+\(\noderef{LuriaFiniteProductPriorityDisintegrationStage}\), and the
+inherited probability-as-indicator identity is exactly the required
+matching-edge indicator field.
+
+Thus the data just described form a
+\(\noderef{LuriaFiniteProductPriorityDisintegrationStage}\) on the same
+underlying ordering stage \(S_0\).  The realization \(r\) and priority
+coordinate identity are unchanged.
+
+It remains to prove the three firstness-conditioned probability laws for this
+same disintegration-stage witness.  Write
+\[
+  F_{v,t}(\omega)\Longleftrightarrow
+  \forall u\in m(v),\,u\ne v\to C.\alpha_u(\omega)<t .
+\]
+The stored firstness event of \(S_0\) is pointwise equivalent to this
+displayed predicate by \(\noderef{LuriaFiniteProductPriorityConcreteStage}\).
+The nonnegativity law is exactly the nonnegativity law exported by
+\(\noderef{LuriaFiniteProductPriorityProductCubeLowerTailFirstnessPackage}\)
+for the same witness.  For the whole-space normalization, use the
+conditional-probability fiber-congruence field from
+\(\noderef{FiniteProductCubeSupport}\) to replace the displayed event
+\(F_{v,t}\) in the positive-mass hypothesis by the stored firstness event.
+The positive-mass whole-space law exported by the lower-tail package then
+gives \(P^{\mathrm{first}}_{v,t}(\Omega)=1\).
+
+Finally suppose \(B\) is finite-comparison and agrees with the displayed
+event \(F_{v,t}\) on the fiber \(\alpha_v=t\).  The stored firstness-event
+specification converts this into agreement with the stored firstness event.
+After the same fiber-congruence replacement of the positive-mass hypothesis,
+the positive-mass concentration law exported by
+\(\noderef{LuriaFiniteProductPriorityProductCubeLowerTailFirstnessPackage}\)
+gives \(P^{\mathrm{first}}_{v,t}(B)=1\).
+Together with the unchanged realization and priority-coordinate identity,
+these facts prove the asserted nonempty subtype.
+\end{proof}

@@ -1,0 +1,20 @@
+\begin{lemma}[Permanent as supported permutations]
+For a finite zero--one square matrix \(A\), the permanent of \(A\) is the
+cardinality of the supported-permutation set \(\mathcal S(A)\):
+\[
+  \operatorname{per}(A)=|\mathcal S(A)|.
+\]
+\end{lemma}
+\begin{proof}
+By \(\noderef{ZeroOneMatrix}\), each matrix entry is either \(0\) or \(1\).
+Expanding the permanent, one sums over all permutations \(\sigma\) the product
+\(\prod_i a_{i,\sigma(i)}\).  For a fixed \(\sigma\), this product is \(1\)
+exactly when \(a_{i,\sigma(i)}=1\) for every row \(i\), equivalently when
+\(\sigma(i)\in R_i\) for every \(i\) by \(\noderef{BregmanRowSupport}\).  By
+\(\noderef{BregmanSupportedPermutations}\), this is exactly the condition
+\(\sigma\in\mathcal S(A)\).  If the condition fails, at least one factor is
+\(0\), so the product is \(0\).  Thus the permanent sum has one unit
+contribution for each element of \(\mathcal S(A)\) and zero contribution from
+every other permutation, proving
+\(\operatorname{per}(A)=|\mathcal S(A)|\).
+\end{proof}

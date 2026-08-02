@@ -1,0 +1,35 @@
+\begin{helper}[Average logarithm of ranks]
+For every positive integer \(r\),
+\[
+  {1\over r}\sum_{s=1}^r \log s
+    =
+  {1\over r}\log(r!).
+\]
+\end{helper}
+\begin{proof}
+It is enough to prove
+\[
+  \sum_{s=1}^r \log s=\log(r!),
+\]
+and then divide both sides by \(r\).  Since \(r>0\), the interval
+\(\{1,\ldots,r\}\) contains only positive integers, so every logarithm below
+is the logarithm of a positive real number.
+
+We prove the displayed identity by induction on \(r\).  For \(r=0\), both
+sides are \(0\), since the sum is empty and \(0!=1\).  Suppose it holds for
+\(r\).  Then
+\[
+  \sum_{s=1}^{r+1}\log s
+    =
+  \left(\sum_{s=1}^{r}\log s\right)+\log(r+1)
+    =
+  \log(r!)+\log(r+1).
+\]
+Both \(r!\) and \(r+1\) are positive, so the logarithm product rule gives
+\[
+  \log(r!)+\log(r+1)=\log((r+1)r!)=\log((r+1)!).
+\]
+This proves the identity for \(r+1\), and induction proves it for all \(r\).
+Dividing by the positive number \(r\) gives the stated average formula.
+\end{proof}
+

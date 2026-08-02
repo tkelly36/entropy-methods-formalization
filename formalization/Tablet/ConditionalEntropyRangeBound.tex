@@ -1,0 +1,58 @@
+\begin{lemma}
+Suppose that for every nonnull value \(t\) of the right coordinate, the
+conditional support of the left coordinate is contained in a nonempty finite
+set \(A_t\).  Then
+\[
+  \Ent(S\mid T)\leq \sum_t p_T(t)\log |A_t|.
+\]
+\end{lemma}
+\begin{proof}
+Fix \(t\in T\).  We distinguish the two cases \(p_T(t)>0\) and
+\(p_T(t)=0\).  If \(p_T(t)>0\), then the hypotheses give two facts about
+the finite set \(A_t\): it is nonempty, and every left-coordinate value with
+nonzero conditional mass \(p_{S\mid t}(s)\) lies in \(A_t\).  Applying
+\(\noderef{ConditionalFiberRestrictedEntropyRange}\) to this positive fiber
+constructs a finite probability law \(q_t\) on the subtype \(A_t\), with
+mass inherited from \(\noderef{FiniteConditionalMass}\), whose entropy is
+exactly the full fiber entropy appearing in
+\(\noderef{FiniteConditionalEntropy}\):
+\[
+  \Ent(q_t)
+    =
+    -\sum_s p_{S\mid t}(s)\log p_{S\mid t}(s).
+\]
+The same node also gives
+\[
+  \Ent(q_t)\leq \log |A_t|.
+\]
+Combining the two displayed facts gives the positive-fiber inequality
+\[
+  -\sum_s p_{S\mid t}(s)\log p_{S\mid t}(s)\leq \log |A_t|.
+\]
+Since \(p_T(t)\ge0\) by \(\noderef{FiniteProbabilityLaw}\) applied to the
+right marginal \(\noderef{FiniteMarginalRight}\), multiplying by \(p_T(t)\)
+preserves the inequality:
+\[
+  p_T(t)\left(-\sum_s p_{S\mid t}(s)\log p_{S\mid t}(s)\right)
+  \leq p_T(t)\log |A_t|.
+\]
+
+If \(p_T(t)=0\), then the \(t\)-summand in
+\(\noderef{FiniteConditionalEntropy}\) is multiplied by \(p_T(t)=0\), so
+the left-hand contribution is \(0\).  The right-hand summand is also
+\[
+  p_T(t)\log |A_t|=0\cdot \log |A_t|=0,
+\]
+including the formal case \(|A_t|=0\), since the real-number product has
+the zero factor \(p_T(t)=0\).  Thus the desired summand inequality is an
+equality on null fibers.
+
+The finite sum defining \(\noderef{FiniteConditionalEntropy}\) is exactly
+the sum over all \(t\in T\) of the left-hand summands just considered.
+Adding the summand inequality over the finite set \(T\) gives
+\[
+  \Ent(S\mid T)
+    \leq \sum_t p_T(t)\log |A_t|.
+\]
+This is the claimed conditional range bound.
+\end{proof}

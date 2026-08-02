@@ -1,0 +1,113 @@
+\begin{theorem}
+If \(n\geq1\) and \(0\leq r\leq n/2\), then
+\[
+  \sum_{j=0}^{r}\binom nj
+    \leq \exp\!\left(nh(r/n)\right).
+\]
+\end{theorem}
+\begin{proof}
+Put
+\[
+  \mathcal A=\{A\subseteq\{1,\ldots,n\}: |A|\le r\},
+  \qquad
+  \Sigma=|\mathcal A|.
+\]
+Since \(r\ge0\), the empty set belongs to \(\mathcal A\), so
+\(\mathcal A\) is nonempty.  The number of members of \(\mathcal A\) with
+cardinality \(j\) is \(\binom nj\); the cardinalities \(0,\ldots,r\) are
+disjoint possibilities.  Hence
+\[
+  \Sigma=\sum_{j=0}^{r}\binom nj .
+\]
+
+Choose \(A\) uniformly from \(\mathcal A\), and let
+\(X_i=\mathbf 1_{\{i\in A\}}\) for \(1\le i\le n\).  The map
+\[
+  A\longmapsto (X_1(A),\ldots,X_n(A))
+\]
+is injective, because the subset \(A\) is recovered exactly as
+\(\{i:X_i(A)=1\}\).  Its image is therefore a finite set of
+\(\{0,1\}^n\)-vectors of size \(\Sigma\), and the law of the vector
+\((X_1,\ldots,X_n)\) is uniform on that image.  By the uniform entropy
+clause in \(\noderef{EntropyRangeBound}\), this gives
+\[
+  \Ent(X_1,\ldots,X_n)=\log\Sigma .
+\]
+Equivalently, this is the direct relative-uniform calculation requested in
+the paper's proof: applying \(\noderef{EntropyRelativeUniform}\) to the
+uniform law \(U\) on this image gives
+\[
+  \Ent(U)=\log\Sigma-\DKL{U}{U}.
+\]
+The definition \(\noderef{FiniteRelativeEntropy}\) gives
+\[
+  \DKL{U}{U}
+  =\sum_{x:U(x)>0} U(x)\log {U(x)\over U(x)}=0,
+\]
+because every displayed summand is \(U(x)\log 1=0\).  Thus again
+\[
+  \Ent(X_1,\ldots,X_n)=\log\Sigma .
+\]
+
+Apply the finite subadditivity theorem \(\noderef{EntropySubadditivity}\) to
+the finite-valued variables \(X_1,\ldots,X_n\).  We obtain
+\[
+  \log\Sigma=\Ent(X_1,\ldots,X_n)
+    \le \sum_{i=1}^n \Ent(X_i).
+\]
+For each \(i\), write \(p_i=\mathbb E X_i\).  Since \(X_i\) is an indicator,
+\(p_i=\mathbb P(i\in A)\), so \(0\le p_i\le1\), and the law of \(X_i\) is
+the Bernoulli law \(\operatorname{Ber}(p_i)\): it has mass \(p_i\) at \(1\)
+and mass \(1-p_i\) at \(0\), exactly as in \(\noderef{BernoulliLaw}\).
+Therefore \(\noderef{BinaryEntropyBernoulli}\) gives
+\[
+  \Ent(X_i)=\Ent(\operatorname{Ber}(p_i))=h(p_i).
+\]
+Consequently
+\[
+  \log\Sigma\le \sum_{i=1}^n h(p_i).
+\]
+
+It remains to bound the parameters \(p_i\).  For every selected set \(A\),
+\[
+  \sum_{i=1}^n X_i(A)=|A|\le r.
+\]
+Taking expectations and using linearity of expectation gives
+\[
+  \sum_{i=1}^n p_i
+    =\mathbb E\!\left[\sum_{i=1}^n X_i\right]
+    =\mathbb E |A|
+    \le r.
+\]
+The uniform law on \(\mathcal A\) is invariant under every permutation of
+\(\{1,\ldots,n\}\).  For any two indices \(i\) and \(k\), a permutation
+sending \(i\) to \(k\) carries the event \(\{i\in A\}\) bijectively onto the
+event \(\{k\in A\}\), preserving uniform probabilities.  Thus all the
+\(p_i\) are equal.  Since there are \(n\) of them and \(n\ge1\), the last
+display implies
+\[
+  p_i\le {r\over n}
+\]
+for every \(i\).  Also \(p_i\ge0\).  The hypothesis \(2r\le n\) is
+equivalent to \(r/n\le1/2\), so
+\[
+  0\le p_i\le {r\over n}\le {1\over2}.
+\]
+
+By \(\noderef{BinaryEntropyMonotoneHalf}\), \(h\) is increasing on
+\([0,1/2]\).  Applying it to the preceding chain of inequalities yields
+\[
+  h(p_i)\le h(r/n)
+\]
+for every \(i\).  Therefore
+\[
+  \log\Sigma\le \sum_{i=1}^n h(p_i)\le n\,h(r/n).
+\]
+Because \(\mathcal A\) is nonempty, \(\Sigma>0\), and hence
+\(\exp(\log\Sigma)=\Sigma\).  The exponential function is increasing, so
+\[
+  \Sigma\le \exp(nh(r/n)).
+\]
+Substituting \(\Sigma=\sum_{j=0}^{r}\binom nj\) proves the asserted
+binomial lower-tail estimate.
+\end{proof}

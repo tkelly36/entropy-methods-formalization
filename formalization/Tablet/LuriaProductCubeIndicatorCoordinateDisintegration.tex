@@ -1,0 +1,74 @@
+\begin{helper}[Indicator coordinate disintegration for finite-comparison events]
+For every coordinate \(v\) and every finite-comparison event
+\(B\subseteq \Omega_V\), the product-cube probability of \(B\) is the
+integral over \(t\in[0,1]\) of the probability of the coordinate section
+obtained by fixing \(\alpha_v=t\):
+\[
+  \operatorname{E}({\bf 1}_B)
+  =
+  \int_0^1
+    \operatorname{E}({\bf 1}_B\mid \alpha_v=t)\,dt .
+\]
+\end{helper}
+\begin{proof}
+Let \(\mu\) denote the product-cube measure.  By
+\(\noderef{LuriaProductCubeUnconditionalExpectation}\), the left-hand side is
+\[
+  \int_{\Omega_V} {\bf 1}_B(\omega)\,d\mu(\omega).
+\]
+By the finite-comparison measurability part of
+\(\noderef{LuriaProductCubeAnalyticFieldFacts}\), the event \(B\) is
+measurable; since the indicator is bounded by \(1\) and \(\mu\) is finite, the
+indicator is integrable.
+
+Apply the measure-transport identity
+\(\noderef{LuriaProductCubeCoordinateUpdateMeasurePreserving}\) to the fixed
+coordinate \(v\).  It says that if \(t\) is sampled from normalized interval
+measure on \([0,1]\), \(\eta\) is sampled independently from \(\mu\), and
+\(\omega=\operatorname{update}(\eta,v,t)\), then \(\omega\) has law \(\mu\).
+The change-of-variables formula for this pushforward measure therefore gives
+\[
+  \int_{\Omega_V} {\bf 1}_B(\omega)\,d\mu(\omega)
+  =
+  \int_{[0,1]\times\Omega_V}
+    {\bf 1}_B(\operatorname{update}(\eta,v,t))\,d(t,\eta).
+\]
+The cited transport theorem is exactly the point at which the redundant
+coordinate \(\eta_v\) is accounted for: it is overwritten by \(t\), and its
+unrestricted interval factor has total mass one.
+
+We next justify the iterated-integral form.  For each fixed \(t\in[0,1]\),
+\(\noderef{LuriaProductCubeSectionFiniteComparisonEvent}\) gives a
+finite-comparison event \(D_t\) on \(\Omega_V\) whose indicator is pointwise
+equal to
+\(\eta\mapsto{\bf 1}_B(\operatorname{update}(\eta,v,t))\).  The measurability
+and integrability clauses of \(\noderef{LuriaProductCubeAnalyticFieldFacts}\)
+therefore apply to each section.  The same coordinate-comparison description
+also makes the pulled-back indicator measurable on the product
+\([0,1]\times\Omega_V\): each atomic comparison becomes a Borel comparison in
+the variable \(t\) and the coordinate projections of \(\eta\), and the
+finite-comparison grammar is closed under complement, intersection, and
+union.  Since the pulled-back indicator is bounded by \(1\) and the product
+measure is finite, it is integrable.  Finite-product Fubini then rewrites the
+last displayed integral as
+\[
+  \int_0^1
+    \left(\int_{\Omega_V}
+      {\bf 1}_B(\operatorname{update}(\eta,v,t))\,d\mu(\eta)\right)\,dt .
+\]
+
+For \(t\in[0,1]\), the inner integral is exactly
+\(\operatorname{E}({\bf 1}_B\mid\alpha_v=t)\) by
+\(\noderef{LuriaProductCubeConditionalExpectation}\).  The totalized
+conditional expectation in that definition is \(0\) outside \([0,1]\), while
+the interval integral only ranges over \(0\le t\le1\), so the endpoint and
+outside-interval clauses do not change the value.  Combining the preceding
+equalities gives
+\[
+  \operatorname{E}({\bf 1}_B)
+  =
+  \int_0^1
+    \operatorname{E}({\bf 1}_B\mid\alpha_v=t)\,dt,
+\]
+which is the claimed indicator coordinate disintegration identity.
+\end{proof}

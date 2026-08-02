@@ -1,0 +1,62 @@
+\begin{helper}[First-conditioned expectation of a finite normal form]
+Fix a concrete finite product priority stage from
+\(\noderef{LuriaFiniteProductPriorityConcreteStage}\).  Let \(F_{v,t}\) be
+its firstness event for the vertex \(v\) and level \(t\).  Suppose
+\(G\) is a bounded finite-comparison function and has the finite indicator
+normal form
+\[
+  G(\omega)=\sum_{i\in I} c_i\,{\bf 1}_{B_i}(\omega),
+\]
+where \(I\) is finite and every \(B_i\) is a finite-comparison event.  If
+\(\Pr(\alpha_v=t,\ F_{v,t})\), in the stage's conditional notation, has
+positive firstness mass, then
+\[
+  E^F_{v,t}G
+    =
+    \sum_{i\in I} c_i\,E^F_{v,t}{\bf 1}_{B_i}.
+\]
+\end{helper}
+\begin{proof}
+The stage of \(\noderef{LuriaFiniteProductPriorityConcreteStage}\) contains
+two relevant facts.  First, it contains ordinary finite linearity for the
+conditional expectation given \(\alpha_v=t\), inherited from the underlying
+product-cube support.  Second, its firstness-normalization field says that
+for any bounded finite-comparison function \(H\),
+\[
+  E_{v,t}({\bf 1}_{F_{v,t}}H)
+    =
+    \Pr_{v,t}(F_{v,t})\,E^F_{v,t}H .
+\]
+
+Apply this normalization identity to \(G\).  Since \(G\) has the displayed
+normal form pointwise, the truncated function
+\({\bf 1}_{F_{v,t}}G\) is pointwise equal to
+\[
+  \sum_{i\in I} c_i\,{\bf 1}_{F_{v,t}\cap B_i}.
+\]
+The firstness event is finite-comparison by the concrete stage, and each
+\(B_i\) is finite-comparison by hypothesis; closure under intersections in
+the underlying support makes every \(F_{v,t}\cap B_i\) finite-comparison.
+Therefore ordinary finite linearity gives
+\[
+  E_{v,t}({\bf 1}_{F_{v,t}}G)
+    =
+    \sum_{i\in I} c_i\,
+      E_{v,t}({\bf 1}_{F_{v,t}\cap B_i}).
+\]
+
+For each \(i\), apply firstness normalization again, now to the indicator
+\({\bf 1}_{B_i}\), which is bounded finite-comparison by the stage's
+indicator-boundedness field.  This gives
+\[
+  E_{v,t}({\bf 1}_{F_{v,t}\cap B_i})
+    =
+    \Pr_{v,t}(F_{v,t})\,E^F_{v,t}{\bf 1}_{B_i}.
+\]
+Substituting these identities into the preceding finite sum factors out the
+same positive scalar \(\Pr_{v,t}(F_{v,t})\).  The same scalar multiplies
+\(E^F_{v,t}G\) by the first normalization identity for \(G\), and the
+positive-mass hypothesis permits cancellation.  The result is exactly the
+claimed first-conditioned finite-linearity formula for the given normal
+form.
+\end{proof}

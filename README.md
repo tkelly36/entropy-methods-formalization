@@ -25,9 +25,10 @@ is its public mirror.
 ## Organization
 
 - `paper/` contains the self-contained three-section source manuscript.
-- `formalization/` will contain the buildable Lean/Trellis artifact; its
-  `legacy-bregman-entropy/` subdirectory preserves the stopped, superseded
-  tablet as an explicitly non-buildable migration reference.
+- `formalization/` contains the completed, buildable Lean/Trellis artifact;
+  its `legacy-bregman-entropy/` subdirectory preserves the stopped,
+  superseded tablet as an explicitly non-buildable migration reference.
+- `docs/` contains the static completed-run formalization viewer.
 - `PROJECT_BRIEF.md` fixes the target registry and exact asymptotic interface.
 - `TRELLIS_HUMAN_INPUT.md` records the formalization hierarchy and soundness
   policy.
@@ -42,6 +43,8 @@ positive `ε`, the required upper bound holds eventually along every sequence
 whose degrees tend to infinity and whose maximum-codegree/degree ratio tends
 to zero.
 
-The live [Trellis proof tablet viewer](http://127.0.0.1:3301/trellis/entropy-methods/)
-shows the active supervisor state. The completed side-by-side formalization
-viewer will be added under `docs/` once the paper targets close.
+The [completed formalization viewer](https://tkelly36.github.io/entropy-methods-formalization/)
+shows the nine paper targets, their dependency trees, paired Lean and natural-
+language proofs, source links, build metadata, and axiom reports. The archived
+live Trellis state remains available locally at
+`http://127.0.0.1:3301/trellis/entropy-methods/` when the Trellis VM is running.

@@ -1,0 +1,91 @@
+\begin{theorem}
+If \(q\ll p\) are finite probability laws on the same finite type \(S\), then
+\[
+  \DKL{q}{p}\geq 0.
+\]
+Moreover, equality holds if and only if \(q=p\), meaning \(q(s)=p(s)\) for
+every \(s\in S\).
+\end{theorem}
+\begin{proof}
+Let
+\[
+  A=\{s\in S:q(s)>0\}.
+\]
+By \(\noderef{FiniteRelativeEntropy}\),
+\[
+  \DKL{q}{p}
+    =\sum_{s\in A}q(s)\log {q(s)\over p(s)}.
+\]
+Fix \(s\in A\).  Since \(q(s)>0\), the implication defining absolute
+continuity in \(\noderef{AbsolutelyContinuous}\) shows that \(p(s)\neq0\):
+if \(p(s)=0\), then \(q(s)=0\), contradicting \(s\in A\).  The nonnegativity
+condition in \(\noderef{FiniteProbabilityLaw}\) gives \(p(s)\geq0\), hence
+\(p(s)>0\).  Therefore \(u_s=q(s)/p(s)\) is a positive real number.
+
+Applying \(\noderef{RealLogOneSubInvLe}\) to \(u_s\) gives
+\[
+  \log {q(s)\over p(s)}\geq 1-{p(s)\over q(s)}.
+\]
+Multiplication by the positive number \(q(s)\) preserves the inequality, so
+\[
+  q(s)\log {q(s)\over p(s)}
+    \geq q(s)\left(1-{p(s)\over q(s)}\right)
+    =q(s)-p(s).
+\]
+Summing this pointwise inequality over \(A\) yields
+\[
+  \DKL{q}{p}
+    \geq \sum_{s\in A}(q(s)-p(s)).
+\]
+For \(s\notin A\), we have \(q(s)=0\), while
+\(\noderef{FiniteProbabilityLaw}\) gives \(p(s)\geq0\), so
+\(q(s)-p(s)=-p(s)\leq0\).  Hence
+\[
+  \sum_{s\in A}(q(s)-p(s))
+    = \sum_{s\in S}(q(s)-p(s))+\sum_{s\notin A}p(s)
+    \geq \sum_{s\in S}(q(s)-p(s)).
+\]
+The total-mass condition in \(\noderef{FiniteProbabilityLaw}\) gives
+\[
+  \sum_{s\in S}(q(s)-p(s))
+    =\sum_{s\in S}q(s)-\sum_{s\in S}p(s)=1-1=0.
+\]
+Combining the preceding three displays proves \(\DKL{q}{p}\geq0\).
+
+It remains to identify the equality case.  First suppose
+\(\DKL{q}{p}=0\).  The proof of nonnegativity was the chain
+\[
+  \DKL{q}{p}
+  \geq \sum_{s\in A}(q(s)-p(s))
+  = \sum_{s\in S}(q(s)-p(s))+\sum_{s\notin A}p(s)
+  \geq 0.
+\]
+Both endpoints are \(0\), so both inequalities in the chain are equalities.
+The first equality says that every nonnegative difference
+\[
+  q(s)\log {q(s)\over p(s)}-(q(s)-p(s))
+\]
+with \(s\in A\) has zero sum.  Since each difference is nonnegative by the
+pointwise inequality above, each one is zero.  For each \(s\in A\), equality
+in \(\noderef{RealLogOneSubInvLe}\) therefore gives
+\[
+  {q(s)\over p(s)}=1,
+\]
+and hence \(q(s)=p(s)\).  The second equality in the chain gives
+\[
+  \sum_{s\notin A}p(s)=0.
+\]
+Every summand in this last sum is nonnegative by
+\(\noderef{FiniteProbabilityLaw}\), so \(p(s)=0\) for every \(s\notin A\).
+But \(q(s)=0\) for \(s\notin A\) by definition of \(A\).  Thus \(q(s)=p(s)\)
+for all \(s\in S\).
+
+Conversely, suppose \(q(s)=p(s)\) for every \(s\in S\).  If \(q(s)=0\), the
+corresponding summand in \(\noderef{FiniteRelativeEntropy}\) is \(0\).  If
+\(q(s)>0\), then \(p(s)=q(s)>0\), so \(q(s)/p(s)=1\) and
+\[
+  q(s)\log {q(s)\over p(s)}=q(s)\log 1=0.
+\]
+Every summand in the relative-entropy sum is therefore zero, so
+\(\DKL{q}{p}=0\).  This proves equality if and only if \(q=p\).
+\end{proof}

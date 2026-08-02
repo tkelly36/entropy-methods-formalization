@@ -1,0 +1,227 @@
+\begin{helper}[Product-cube lower-tail and firstness package]
+Let \(V\) be finite and let \(m:V\to 2^V\) be a finite firstness-set
+assignment.  There exists a lower-tail firstness stage \(S\), in the sense
+of \(\noderef{LuriaFiniteProductPriorityLowerTailFirstnessStage}\), together
+with a realization of its support component with the product cube
+\[
+  \{\alpha:V\to\mathbb R:0\le\alpha(a)\le1
+      \text{ for every }a\in V\},
+\]
+such that the following product-cube identities and probability laws hold
+for this same witness.  The
+priority coordinate is the corresponding product-cube coordinate.  The
+unconditional expectation is the transported product-cube expectation
+\(\noderef{LuriaProductCubeUnconditionalExpectation}\).  The stored priority
+ordering is the concrete sorted ordering
+\(\noderef{LuriaProductCubePriorityOrdering}\).  The stored ordering law is
+the finite ordering law \(\noderef{LuriaProductCubePriorityOrderingLaw}\).
+For the same witness, the firstness-conditioned probability operator also
+satisfies three public probability laws.  It is nonnegative on every
+finite-comparison event.  If the ordinary fiber probability of the stored
+firstness event \(F_{v,t}\) is positive, then
+\[
+  P^{\rm first}_{v,t}(\Omega)=1.
+\]
+Under the same positive-mass hypothesis, if a finite-comparison event \(B\)
+agrees with \(F_{v,t}\) on the fiber \(\alpha_v=t\), then
+\[
+  P^{\rm first}_{v,t}(B)=1.
+\]
+\end{helper}
+\begin{proof}
+Let \(C\) be the concrete product-cube support on
+\[
+  \Omega_V=\{\alpha:V\to\mathbb R:0\le\alpha(a)\le1
+      \text{ for every }a\in V\}.
+\]
+Its measure, unconditional expectation, conditional expectation, conditional
+probability, finite-comparison algebra, finite-linearity laws, lower-tail
+section probabilities, fiber-congruence laws, and ordering data are supplied
+by \(\noderef{LuriaProductCubeMeasure}\),
+\(\noderef{LuriaProductCubeUnconditionalExpectation}\),
+\(\noderef{LuriaProductCubeConditionalExpectation}\),
+\(\noderef{LuriaProductCubeConditionalProbability}\),
+\(\noderef{LuriaProductCubeFiniteComparisonEvent}\),
+\(\noderef{LuriaProductCubeFiniteLinearity}\),
+\(\noderef{LuriaProductCubeLowerTailSectionProbability}\),
+\(\noderef{LuriaProductCubeFiberCongruence}\),
+\(\noderef{LuriaProductCubePriorityOrdering}\), and
+\(\noderef{LuriaProductCubePriorityOrderingLaw}\).  The normalization of
+the product measure and of unit section probabilities comes from
+\(\noderef{LuriaProductCubeMeasureNormalization}\) and
+\(\noderef{LuriaProductCubeSectionNormalization}\), and the measurability
+and integrability fields come from
+\(\noderef{LuriaProductCubeAnalyticFieldFacts}\).  The realization is the
+identity equivalence from \(C.\Omega\) to the displayed cube, so
+\(C.\mathrm{priority}(\omega,a)=\omega_a\), the unconditional expectation is
+exactly \(\noderef{LuriaProductCubeUnconditionalExpectation}\), and the
+stored ordering data are exactly
+\(\noderef{LuriaProductCubePriorityOrdering}\) and
+\(\noderef{LuriaProductCubePriorityOrderingLaw}\).  This is the same
+canonical concrete support package assembled in
+\(\noderef{LuriaFiniteProductPriorityProductCubeSupportPackage}\), but here
+we keep the construction explicit so the firstness-specific component
+helpers apply directly to the concrete section operators.
+
+For each \(v\) and \(t\), define
+\[
+  F_{v,t}(\omega)\quad\Longleftrightarrow\quad
+  \forall u\in m(v),\ u\ne v\to C.\mathrm{priority}(\omega,u)<t .
+\]
+Because \(m(v)\) is finite, this is a finite intersection of atomic events
+of the form \(C.\mathrm{priority}(\omega,u)<t\), omitting the vacuous
+coordinate \(u=v\).  The atomic comparison and finite-intersection fields of
+\(\noderef{FiniteProductCubeSupport}\) therefore make \(F_{v,t}\) a
+finite-comparison event.  Decidability follows from finiteness of \(m(v)\)
+and decidability of real order.
+
+Define
+\[
+  p_{v,t}=C.P_{v,t}(F_{v,t}).
+\]
+For a bounded finite-comparison function \(G\), set
+\[
+  E^{\rm first}_{v,t}(G)=
+  \begin{cases}
+    C.E_{v,t}({\bf 1}_{F_{v,t}}G)/p_{v,t},
+      &0\le t\le1\text{ and }p_{v,t}\ne0,\\
+    C.E_{v,t}(G),
+      &0\le t\le1\text{ and }p_{v,t}=0,\\
+    0,&t<0\text{ or }1<t,
+  \end{cases}
+\]
+and define \(P^{\rm first}_{v,t}(B)\) by the identical branch rule with
+\(C.P_{v,t}(F_{v,t}\cap B)\) in place of
+\(C.E_{v,t}({\bf 1}_{F_{v,t}}G)\).  The probability-as-indicator field is
+then checked branch by branch.  On the positive branch both sides divide the
+same fiber integral of the indicator of \(F_{v,t}\cap B\) by \(p_{v,t}\);
+on the zero branch both sides are the ordinary fiber probability/expectation
+identity from \(\noderef{FiniteProductCubeSupport}\); outside \([0,1]\) both
+total operators are \(0\).
+
+The firstness-normalization identity is exactly
+\(\noderef{LuriaProductCubeFirstnessNormalization}\) applied to this
+concrete cube and the assignment \(m\).  That helper handles the positive,
+zero-mass, and outside-\([0,1]\) branches.  In the zero-mass branch it uses
+the finite normal form for
+\(\noderef{LuriaProductCubeBoundedFiniteComparison}\), finite linearity from
+\(\noderef{LuriaProductCubeFiniteLinearity}\), and the section-null
+intersection lemma
+\(\noderef{LuriaProductCubeConditionalProbabilityInterZero}\).
+
+The ordinary lower-tail formula is inherited directly from
+\(\noderef{FiniteProductCubeSupport}\): if \(v\notin A\) and \(0\le t\le1\),
+then conditioning on \(\alpha_v=t\) leaves the coordinates in \(A\)
+independent uniform coordinates, so the fiber probability of
+\(\alpha_u<t\) for every \(u\in A\) is \(t^{|A|}\).  The outside ordinary
+lower-tail convention is the corresponding outside field of the same support
+definition.
+
+The finite-comparison witness for a lower-tail event is built in the same
+event algebra.  If \(A=\varnothing\), the event is the whole sample space and
+is represented by the trivial coordinate equality \(\alpha_v=\alpha_v\).  If
+\(A\) is obtained from \(A'\) by adjoining \(a\), the event
+\(\{\alpha_u<t\text{ for all }u\in A\}\) is the intersection of the atomic
+finite-comparison event \(\{\alpha_a<t\}\) with the already constructed
+lower-tail event for \(A'\).  Induction on the finite set \(A\) gives the
+declared lower-tail finite-comparison field of the stage.
+
+The firstness-conditioned lower-tail formula is exactly
+\(\noderef{LuriaProductCubeFirstnessLowerTailIndependence}\).  Its statement
+uses \(E=m(v)\setminus\{v\}\), the disjointness of \(A\) from \(m(v)\), the
+ordinary lower-tail section probabilities from
+\(\noderef{LuriaProductCubeLowerTailSectionProbability}\), and the
+cardinality identity \(|E\cup A|=|E|+|A|\) for disjoint finite sets.  Applying
+that helper gives
+\[
+  P^{\rm first}_{v,t}\{\omega:\alpha_u<t\text{ for all }u\in A\}
+    =t^{|A|}
+\]
+whenever \(v\notin A\), \(A\cap m(v)=\varnothing\), and \(0\le t\le1\).
+
+The order facts for firstness-conditioned probabilities follow from the
+corresponding concrete product-cube probability facts.  On a zero firstness
+mass branch, \(P^{\rm first}_{v,t}\) is the ordinary fiber probability, so
+nonnegativity is supplied by \(\noderef{FiniteProductCubeSupport}\), and the
+upper bound by \(1\) is
+\(\noderef{LuriaProductCubeConditionalProbabilityLeOne}\).  On a positive
+firstness mass branch,
+\[
+  P^{\rm first}_{v,t}(B)
+  =
+  \frac{P_{v,t}(F_{v,t}\cap B)}{P_{v,t}(F_{v,t})}.
+\]
+The numerator is nonnegative by the ordinary nonnegativity field of
+\(\noderef{FiniteProductCubeSupport}\), so division by the positive
+denominator gives the exported nonnegativity law.  The numerator is also at
+most \(P_{v,t}(F_{v,t})\) by
+\(\noderef{LuriaProductCubeConditionalProbabilityMonotone}\), and the
+denominator is positive; hence \(P^{\rm first}_{v,t}(B)\le1\).  The same
+normalized formula proves monotonicity: if \(B\) implies \(D\) on the
+\(\alpha_v=t,F_{v,t}\) fiber, then
+\(F_{v,t}\cap B\) implies \(F_{v,t}\cap D\) on the \(\alpha_v=t\) fiber,
+so \(\noderef{LuriaProductCubeConditionalProbabilityMonotone}\) gives the
+numerator inequality, and division by the positive denominator preserves it.
+
+The two positive-mass normalization laws are verified from the same public
+branch formula.  If \(P_{v,t}(F_{v,t})>0\), the outside-\([0,1]\) branch of
+the concrete ordinary conditional probability is impossible, because outside
+that interval the total product-cube conditional probability is \(0\).  Thus
+the firstness-conditioned operator is on its positive normalized branch.  For
+the whole-space event, \(F_{v,t}\cap\Omega=F_{v,t}\), so the quotient is
+\(P_{v,t}(F_{v,t})/P_{v,t}(F_{v,t})=1\).  If a finite-comparison event \(B\)
+agrees with \(F_{v,t}\) on the fiber \(\alpha_v=t\), then
+\(F_{v,t}\cap B\) and \(F_{v,t}\) agree on that same fiber.  The
+fiber-congruence field of \(\noderef{FiniteProductCubeSupport}\) therefore
+identifies their ordinary conditional probabilities.  Substituting this
+identity into the positive branch again gives
+\(P_{v,t}(F_{v,t})/P_{v,t}(F_{v,t})=1\).  These are exactly the two exported
+positive-mass firstness probability laws.
+
+It remains to check the positive-mass finite-sum law.  Assume
+\(p_{v,t}=P_{v,t}(F_{v,t})>0\), let \(S\) be a finite set, let each
+\(B_f\) be a finite-comparison event, and suppose \(G\) agrees on the
+\(\alpha_v=t,F_{v,t}\) fiber with
+\(\sum_{f\in S}{\bf 1}_{B_f}\).  Since \(p_{v,t}>0\), the definition of
+\(E^{\rm first}_{v,t}\) and \(P^{\rm first}_{v,t}\) is the normalized
+positive branch.  By fiber congruence for the ordinary conditional
+expectation in \(C\), the numerator
+\[
+  E_{v,t}({\bf 1}_{F_{v,t}}G)
+\]
+equals
+\[
+  E_{v,t}\!\left(
+    {\bf 1}_{F_{v,t}}
+    \sum_{f\in S}{\bf 1}_{B_f}
+  \right).
+\]
+The event \(F_{v,t}\) is finite-comparison and each \(B_f\) is
+finite-comparison, so each intersection \(F_{v,t}\cap B_f\) is
+finite-comparison.  Ordinary conditional finite linearity in the support
+package \(C\) therefore rewrites this numerator as
+\[
+  \sum_{f\in S} E_{v,t}({\bf 1}_{F_{v,t}\cap B_f}).
+\]
+For each summand, the ordinary probability-as-indicator identity identifies
+the last expectation with \(P_{v,t}(F_{v,t}\cap B_f)\).  Dividing the whole
+finite sum by the positive number \(p_{v,t}\), and distributing division
+over the finite sum, gives
+\[
+  E^{\rm first}_{v,t}(G)
+  =
+  \sum_{f\in S}
+    \frac{P_{v,t}(F_{v,t}\cap B_f)}{p_{v,t}}
+  =
+  \sum_{f\in S} P^{\rm first}_{v,t}(B_f),
+\]
+which is exactly the exported finite-sum law.
+
+The lower-tail firstness stage is therefore obtained by taking the support
+component \(C\), the firstness event \(F_{v,t}\), and the normalized
+firstness-conditioned operators just defined.  All fields of
+\(\noderef{LuriaFiniteProductPriorityLowerTailFirstnessStage}\) have been
+verified for the same product-cube witness, and the realization identities
+chosen at the start give exactly the exported same-witness data in the
+statement.
+\end{proof}

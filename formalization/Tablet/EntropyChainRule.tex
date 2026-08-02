@@ -1,0 +1,145 @@
+\begin{theorem}
+Let \(p\) be a finite probability law on the product
+\(\prod_{i=1}^m \Omega_i\), where each \(\Omega_i\) is finite.  Write
+\(X_i\) for the \(i\)-th coordinate under this law.  Then
+\[
+  \Ent(X_1,\ldots,X_m)
+    =\sum_{i=1}^m \Ent(X_i\mid X_1,\ldots,X_{i-1}).
+\]
+Here the conditional entropy on the right is the conditional entropy of the
+left coordinate in the pushed-forward pair law
+\[
+  x\longmapsto (x_i,(x_j)_{j<i}),
+\]
+with the null-fiber convention of \(\noderef{FiniteConditionalEntropy}\).
+
+Moreover, let \(q\) be any finite probability law on a finite parameter space
+\(\Theta\), and let each \(\theta\in\Theta\) determine an ordering
+\(\pi_\theta\) of \(\{1,\ldots,m\}\).  If \(\theta\) is sampled independently
+of the \(p\)-distributed coordinate vector, then
+\[
+  \Ent(X_1,\ldots,X_m)
+  =
+  \sum_{\theta\in\Theta} q(\theta)
+    \sum_{a=1}^m
+      \Ent\bigl(X_{\pi_\theta^{-1}(a)}
+        \mid (X_j)_{\pi_\theta(j)<a}\bigr).
+\]
+In this second formula the inner conditional entropy is again taken in the
+pushed-forward pair law
+\[
+  x\longmapsto
+    \bigl(x_{\pi_\theta^{-1}(a)},(x_j)_{\pi_\theta(j)<a}\bigr).
+\]
+\end{theorem}
+\begin{proof}
+For \(0\le k\le m\), let \(P_k\) be the prefix law obtained from \(p\) by the
+pushforward map
+\[
+  x\longmapsto (x_1,\ldots,x_k).
+\]
+Thus, by \(\noderef{FinitePushforward}\),
+\[
+  P_k(u)=\sum_{x:(x_1,\ldots,x_k)=u}p(x).
+\]
+Here \(P_0\) is the law of the empty tuple, a law on a singleton, and \(P_m\)
+is the law of the full coordinate vector.  The latter is just \(p\): for a
+full tuple \(u\), the fiber \(\{x:(x_1,\ldots,x_m)=u\}\) contains only
+\(u\), so the displayed formula gives \(P_m(u)=p(u)\).
+
+Fix \(i\in\{1,\ldots,m\}\).  Let \(Q_i\) be the pushed-forward pair law
+\[
+  x\longmapsto (x_i,(x_1,\ldots,x_{i-1})).
+\]
+In the Lean statement this is the law on the left coordinate \(X_i\) and the
+right coordinate \((X_j)_{j<i}\).  By \(\noderef{FinitePushforward}\),
+\[
+  Q_i(a,u)=
+    \sum_{x:x_i=a,\ (x_1,\ldots,x_{i-1})=u}p(x).
+\]
+Apply \(\noderef{EntropyPairChainRule}\) to this joint law \(Q_i\).  It gives
+\[
+  \Ent(Q_i)
+    =\Ent((Q_i)_{\mathrm{right}})
+     +\Ent_{Q_i}(X_i\mid X_1,\ldots,X_{i-1}).
+\]
+The conditional entropy term is exactly the \(i\)-th summand in the theorem:
+\(\noderef{FiniteConditionalEntropy}\) defines conditional entropy for a
+joint law as the entropy of the left coordinate averaged over right-coordinate
+fibers, and its definition uses the null-fiber convention of
+\(\noderef{FiniteConditionalMass}\).  Therefore a prefix \(u\) with right
+marginal \(0\) contributes \(0\), while a nonnull prefix uses the conditional
+masses \(Q_i(a,u)/(Q_i)_{\mathrm{right}}(u)\), exactly as the displayed
+pushed-forward pair law requires.
+
+It remains to identify the two ordinary entropy terms with prefix entropies.
+First, \(\Ent(Q_i)=\Ent(P_i)\) for the prefix of length \(i\) in the paper's
+one-based notation, i.e. the law of \((X_1,\ldots,X_i)\).  Indeed, the map
+\[
+  (a,u)\longmapsto (u,a)
+\]
+from the pair coordinates of \(Q_i\) to the natural prefix coordinates is a
+bijection, with inverse \((x_1,\ldots,x_i)\mapsto
+(x_i,(x_1,\ldots,x_{i-1}))\).  Under this bijection \(Q_i\) is transformed
+into \(P_i\): expanding \(\noderef{FinitePushforward}\), both masses are the
+same sum of \(p(x)\) over the same fiber, merely written in different
+coordinate order.  Since each encoding determines the other everywhere, the
+equality case in \(\noderef{EntropyDeterministicMap}\) gives
+\[
+  \Ent(Q_i)=\Ent(P_i).
+\]
+
+Second, the right marginal of \(Q_i\) is exactly \(P_{i-1}\).  For every
+prefix \(u=(x_1,\ldots,x_{i-1})\), \(\noderef{FiniteMarginalRight}\) and the
+formula for \(Q_i\) give
+\[
+\begin{aligned}
+  (Q_i)_{\mathrm{right}}(u)
+  &=\sum_a Q_i(a,u)\\
+  &=\sum_a\sum_{x:x_i=a,\ (x_1,\ldots,x_{i-1})=u}p(x)\\
+  &=\sum_{x:(x_1,\ldots,x_{i-1})=u}p(x)\\
+  &=P_{i-1}(u).
+\end{aligned}
+\]
+The third equality is just a partition of the same finite fiber according to
+the value of \(x_i\); no term is lost or duplicated.  Hence
+\(\Ent((Q_i)_{\mathrm{right}})=\Ent(P_{i-1})\).
+
+Substituting these two identifications into the pair chain rule gives
+\[
+  \Ent(P_i)
+  =\Ent(P_{i-1})
+   +\Ent(X_i\mid X_1,\ldots,X_{i-1})
+\]
+for every \(i=1,\ldots,m\).  The base \(P_0\) is the singleton pushforward of
+\(p\).  Its unique mass is
+\(\sum_x p(x)=1\) by \(\noderef{FinitePushforward}\) and
+\(\noderef{FiniteProbabilityLaw}\).  Therefore \(\noderef{FiniteEntropy}\)
+gives \(\Ent(P_0)=-1\log 1=0\).  Summing the displayed identities over
+\(i=1,\ldots,m\) telescopes the prefix entropies:
+\[
+  \Ent(P_m)-\Ent(P_0)
+  =\sum_{i=1}^m\Ent(X_i\mid X_1,\ldots,X_{i-1}).
+\]
+Using \(P_m=p\) and \(\Ent(P_0)=0\), this is the displayed fixed-order chain
+rule.
+
+For a fixed ordering \(\pi_\theta\), apply the fixed-order result to the reordered
+sequence
+\[
+  X_{\pi_\theta^{-1}(1)},X_{\pi_\theta^{-1}(2)},\ldots,
+  X_{\pi_\theta^{-1}(m)}.
+\]
+Reordering coordinates is a bijective deterministic encoding of the same
+joint law, so \(\noderef{EntropyDeterministicMap}\) identifies its entropy with
+the entropy of the original coordinate vector.  The prefix before position
+\(a\) in this reordered sequence is precisely the tuple
+\((X_j)_{\pi_\theta(j)<a}\), and the next coordinate is
+\(X_{\pi_\theta^{-1}(a)}\).  Thus the fixed-order identity gives the inner
+equality for this particular \(\theta\).  Multiplying that equality by
+\(q(\theta)\) and summing over the finite parameter space preserves equality.
+Since the ordering law is external and independent of the coordinate vector,
+the left side is the same number \(\Ent(X_1,\ldots,X_m)\) for every
+\(\theta\), and the weights sum to one by \(\noderef{FiniteProbabilityLaw}\).
+The averaged formula follows.
+\end{proof}

@@ -1,0 +1,26 @@
+\begin{definition}
+Let \(V\) be a finite set and let \(m:V\to 2^V\) be the finite firstness-set
+assignment.  A disintegration stage for \(m\) is an ordering stage in the
+sense of \(\noderef{LuriaFiniteProductPriorityOrderingStage}\), with the
+same support package \(C\), the same ordering law, and the same
+firstness-conditioned probability and expectation operators, together with
+the following analytic fiber facts.
+
+First, every bounded finite-comparison function \(G:\Omega\to\mathbb R\)
+satisfies coordinate disintegration over each coordinate:
+\[
+  E(G)=\int_0^1 E_{v,t}(G)\,dt .
+\]
+Second, the coordinate-fiber expectation and probability operators are
+fiber-congruent: if two functions agree on the fiber \(\alpha_v=t\), then
+their \(E_{v,t}\)-expectations agree, and if two events have the same truth
+value on that fiber, then their \(P_{v,t}\)-probabilities agree.  Third,
+the firstness-conditioned expectation satisfies the normalized restriction
+identity for the explicit firstness event
+\[
+  F_{v,t}=\{\omega:\alpha_u(\omega)<t
+      \text{ for every }u\in m(v)\text{ with }u\ne v\},
+\]
+and firstness-conditioned probabilities of finite-comparison events are the
+corresponding firstness-conditioned expectations of indicators.
+\end{definition}

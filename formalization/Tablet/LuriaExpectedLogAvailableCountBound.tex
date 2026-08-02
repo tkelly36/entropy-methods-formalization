@@ -1,0 +1,148 @@
+\begin{lemma}[Expected logarithmic available-count bound]
+Fix a \(k\)-uniform, \(d\)-regular finite hypergraph \(H=(V,E)\) with
+\(k\ge2\), a perfect matching \(X\), the available-edge data of
+\(\noderef{LuriaAvailableEdges}\), and the priority experiment of
+\(\noderef{LuriaPriorityExperiment}\).  For every vertex \(v\in V\) and
+every \(t\in[0,1]\),
+\[
+  \Expect(\log N_v\mid X,\alpha_v=t)
+  \le
+  t^{k-1}
+    \log\!\left(1+|E^B_{X,v}|+d\,t^{k(k-1)}\right).
+\]
+Here \(N_v\) is the available count supplied by
+\(\noderef{LuriaAvailableEdges}\), and \(E^B_{X,v}\) is the finite bad-edge
+set through \(v\) from \(\noderef{LuriaBadEdgesThrough}\).
+\end{lemma}
+\begin{proof}
+Fix \(v\) and \(t\in[0,1]\).  Write
+\[
+  p=\Pr(v\text{ first in }X_v\mid X,\alpha_v=t).
+\]
+The split field in \(\noderef{LuriaPriorityExperiment}\), applied to the
+specific random variable \(\log N_v\), gives the exact identity
+\[
+  \Expect(\log N_v\mid X,\alpha_v=t)
+  =
+  p\,\Expect(\log N_v\mid X,\alpha_v=t,\ v\text{ first})
+  +(1-p)\cdot0 .
+\]
+The first assertion of \(\noderef{LuriaAvailableEdgeBound}\) identifies
+\[
+  p=t^{k-1}.
+\]
+Because \(0\le t\le1\), this number is nonnegative.
+
+First suppose \(p=0\).  Substituting \(p=0\) in the preceding split gives
+\[
+  \Expect(\log N_v\mid X,\alpha_v=t)=0.
+\]
+The right-hand side of the desired inequality is also
+\[
+  t^{k-1}\log(1+|E^B_{X,v}|+d\,t^{k(k-1)})=p\log(\cdots)=0,
+\]
+so the claimed inequality holds in this zero-firstness-mass case.  This
+case includes \(t=0\): since \(k\ge2\), one has \(k-1>0\), and therefore
+\(0^{k-1}=0\).
+
+It remains to assume \(p>0\).  On the first-in-\(X_v\) event, the definition
+\(\noderef{LuriaAvailableEdges}\) says that the true matching edge \(X_v\)
+is automatically available and that \(N_v\) is the cardinality of the
+available-edge set.  Consequently \(N_v\ge1\) on the first event, so
+\(\log N_v\) is evaluated only at positive real values there.  Jensen's
+inequality is applied in the following finite form, using only the
+probability-law surface exported by \(\noderef{LuriaPriorityExperiment}\).
+
+Let \(\mathcal S\) be the finite set of all finite subsets of \(V\), and for
+each \(S\in\mathcal S\) let
+\[
+  C_S=\{\omega:
+       v\text{ is first in }X_v\text{ and }
+       \mathrm{availableEdges}(\alpha_\omega,v)=S\}.
+\]
+The node \(\noderef{LuriaAvailableFiniteComparisonSupport}\) states that the
+available-edge membership events and the functions \(N_v\) and \(\log N_v\)
+are finite-comparison functions.  Equivalently, after refining by the finite
+available-edge sets \(S\), the events \(C_S\) form a finite
+finite-comparison partition of the firstness branch for the values of both
+\(N_v\) and \(\log N_v\).
+Set
+\[
+  w_S=\Pr(C_S\mid X,\alpha_v=t,\ v\text{ first in }X_v).
+\]
+By \(\noderef{LuriaPriorityExperiment}\), each \(w_S\) is nonnegative.
+Since \(p>0\), the same node gives
+\[
+  \sum_{S\in\mathcal S}w_S
+   =\Pr(v\text{ first in }X_v\mid X,\alpha_v=t,\ v\text{ first in }X_v)=1,
+\]
+because the cells \(C_S\) are disjoint and cover the firstness event, the
+firstness-conditioned probability of that event is \(1\), and
+firstness-conditioned expectation is finite-linear on finite sums of their
+indicators.  On every cell \(C_S\), \(\noderef{LuriaAvailableEdges}\) says
+that the matching edge \(X_v\) is available, so \(S\) is nonempty and
+\[
+  n_S:=|S|\ge1 .
+\]
+On \(C_S\) we have \(N_v=n_S\) and \(\log N_v=\log n_S\), while outside the
+union of the cells the firstness-conditioned probability is zero by the
+firstness-concentration field.  Finite linearity and the
+probability-as-indicator identity in
+\(\noderef{LuriaPriorityExperiment}\) therefore give
+\[
+  \Expect(\log N_v\mid X,\alpha_v=t,\ v\text{ first})
+   =\sum_{S\in\mathcal S} w_S\log n_S
+\]
+and
+\[
+  \Expect(N_v\mid X,\alpha_v=t,\ v\text{ first})
+   =\sum_{S\in\mathcal S} w_S n_S .
+\]
+For the finitely many cells with \(w_S=0\), their summands vanish; for the
+remaining cells \(n_S\ge1\).  The usual finite Jensen inequality for the
+concave real logarithm, applied to the nonnegative weights \(w_S\) of total
+mass \(1\) and the positive numbers \(n_S\), gives
+\[
+  \Expect(\log N_v\mid X,\alpha_v=t,\ v\text{ first})
+  \le
+  \log\!\left(
+    \Expect(N_v\mid X,\alpha_v=t,\ v\text{ first})
+  \right).
+\]
+The positive-mass hypothesis needed to speak about this firstness-conditioned
+law is exactly the present assumption \(p>0\).
+
+The second assertion of \(\noderef{LuriaAvailableEdgeBound}\), under the
+same hypotheses \(0\le t\le1\) and \(p>0\), gives
+\[
+  \Expect(N_v\mid X,\alpha_v=t,\ v\text{ first})
+  \le
+  1+|E^B_{X,v}|+d\,t^{k(k-1)} .
+\]
+The quantity inside the logarithm on the right is at least \(1\), because
+\(|E^B_{X,v}|\ge0\), \(d\ge0\), and \(t^{k(k-1)}\ge0\).  The
+firstness-conditioned expectation of \(N_v\) is also at least \(1\), since
+\(N_v\ge1\) pointwise on the first event.  Hence monotonicity of \(\log\) on
+positive reals transports the preceding available-count estimate to
+\[
+  \Expect(\log N_v\mid X,\alpha_v=t,\ v\text{ first})
+  \le
+  \log\!\left(1+|E^B_{X,v}|+d\,t^{k(k-1)}\right).
+\]
+
+Multiplying this inequality by the nonnegative factor \(p=t^{k-1}\) and
+using the split identity again gives
+\[
+\begin{aligned}
+  \Expect(\log N_v\mid X,\alpha_v=t)
+  &=
+    p\,\Expect(\log N_v\mid X,\alpha_v=t,\ v\text{ first})
+      +(1-p)\cdot0 \\
+  &\le
+    p\log\!\left(1+|E^B_{X,v}|+d\,t^{k(k-1)}\right)\\
+  &=
+    t^{k-1}\log\!\left(1+|E^B_{X,v}|+d\,t^{k(k-1)}\right).
+\end{aligned}
+\]
+This is the desired local integrand bound.
+\end{proof}

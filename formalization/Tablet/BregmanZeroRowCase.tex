@@ -1,0 +1,16 @@
+\begin{lemma}[Zero-row Br\'egman case]
+Let \(A\) be a finite zero--one square matrix.  If some row support \(R_i\)
+is empty, equivalently if the row sum \(r_i\) is zero, then
+\[
+  \operatorname{per}(A)=0.
+\]
+\end{lemma}
+\begin{proof}
+By \(\noderef{BregmanRowSupport}\), the hypothesis says that there is a row
+\(i\) for which no column \(j\) satisfies \(a_{ij}=1\).  A permutation
+\(\sigma\) supported by \(A\) would have to satisfy
+\(\sigma(i)\in R_i\), by \(\noderef{BregmanSupportedPermutations}\).  This is
+impossible because \(R_i=\varnothing\).  Thus \(\mathcal S(A)\) is empty.
+Since \(\noderef{BregmanPermanentSupportedPermutations}\) identifies the
+permanent with \(|\mathcal S(A)|\), the permanent is \(0\).
+\end{proof}

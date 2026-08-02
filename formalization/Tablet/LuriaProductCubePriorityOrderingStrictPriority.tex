@@ -1,0 +1,34 @@
+\begin{helper}[Strict priorities determine the sorted order]
+Let \(V\) be finite and let \(\omega\in[0,1]^V\).  If
+\(\omega(v)<\omega(u)\), then the concrete ordering
+\(\noderef{LuriaProductCubePriorityOrdering}\) ranks \(u\) before \(v\):
+\[
+  \mathrm{priorityOrdering}_\omega(u)
+  <
+  \mathrm{priorityOrdering}_\omega(v).
+\]
+\end{helper}
+\begin{proof}
+The ordering in \(\noderef{LuriaProductCubePriorityOrdering}\) is obtained by
+sorting \(V\) by the lexicographic key
+\[
+  x\longmapsto (-\omega(x),b(x)),
+\]
+where \(b:V\simeq\{0,\ldots,|V|-1\}\) is the fixed tie-breaking order.  The
+first coordinate of this key is the negative priority.  If
+\(\omega(v)<\omega(u)\), then \(-\omega(u)<-\omega(v)\).  Hence the key of
+\(u\) is strictly smaller than the key of \(v\) already in its first
+coordinate, independently of the tie-breaking coordinate \(b\).
+
+The finite sorting operation used in
+\(\noderef{LuriaProductCubePriorityOrdering}\) lists the elements in
+nondecreasing order of this key.  In any list sorted by a linear order, an
+element with strictly smaller key must occur at a strictly smaller index than
+an element with strictly larger key; otherwise the sortedness relation between
+the earlier occurrence and the later occurrence would be violated.  Applying
+this to the two keys above shows that \(u\) occurs before \(v\) in the sorted
+list.  The equivalence returned by
+\(\noderef{LuriaProductCubePriorityOrdering}\) records exactly the index of
+each vertex in that sorted list, so its value at \(u\) is strictly smaller
+than its value at \(v\), as claimed.
+\end{proof}

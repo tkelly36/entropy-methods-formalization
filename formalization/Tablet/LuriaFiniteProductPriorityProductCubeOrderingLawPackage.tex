@@ -1,0 +1,88 @@
+\begin{helper}[Product-cube ordering law package]
+Let \(V\) be finite and let \(m:V\to 2^V\).  There is an ordering stage
+\(S\), in the sense of
+\(\noderef{LuriaFiniteProductPriorityOrderingStage}\), whose support package
+is realized by the product cube \([0,1]^V\).  Under one realization
+\[
+  r:S.C.\Omega\simeq \{\alpha:V\to\mathbb R:
+      0\le \alpha(a)\le1\text{ for every }a\},
+\]
+the stored priority coordinates are the product-cube coordinates, the stored
+unconditional expectation is transported from product-cube expectation, the
+stored priority ordering is the concrete decreasing-priority ordering, and
+the stored finite law on orderings is the concrete product-cube ordering law.
+The ordering-stage fields for this same \(S\) are exactly the product-cube
+ordering facts: priority ties have unconditional expectation \(0\), strict
+priority inequalities are respected by the stored ordering map, and the
+stored finite law on orderings is the pushforward law for expectation of
+arbitrary real functions of the ordering.
+\end{helper}
+\begin{proof}
+Choose the lower-tail firstness stage supplied by
+\(\noderef{LuriaFiniteProductPriorityProductCubeLowerTailFirstnessPackage}\).
+Call it \(S\), and write \(C=S.C\).  The cited package states not merely that
+\(C\) has product-cube coordinates, but also that the same realization
+\[
+  r:C.\Omega\simeq\Omega_V
+\]
+transports \(C.\operatorname E\) to
+\(\noderef{LuriaProductCubeUnconditionalExpectation}\), identifies
+\(C.\mathrm{priorityOrdering}\) with
+\(\noderef{LuriaProductCubePriorityOrdering}\), and identifies
+\(C.\mathrm{priorityOrderingLaw}\) with
+\(\noderef{LuriaProductCubePriorityOrderingLaw}\).
+
+We extend this same \(S\) to an ordering stage by adding the three fields in
+\(\noderef{LuriaFiniteProductPriorityOrderingStage}\).  For tie-nullness, fix
+distinct \(u,v\).  The coordinate identity from the chosen realization turns
+the \(C\)-tie indicator
+\[
+  {\bf 1}_{\{C.\alpha_u=C.\alpha_v\}}
+\]
+into the product-cube tie indicator
+\({\bf 1}_{\{\alpha_u=\alpha_v\}}\) after transport by \(r\).  The
+expectation-transport identity from the same package then rewrites the
+\(C\)-expectation of this indicator as the concrete product-cube expectation.
+That concrete expectation is \(0\) by
+\(\noderef{LuriaProductCubePriorityTieExpectationZero}\).  Hence the
+tie-nullness field holds for \(C\).
+
+For strict-priority compatibility, let \(\omega\in C.\Omega\) and suppose
+\[
+  C.\alpha_v(\omega)<C.\alpha_u(\omega).
+\]
+The coordinate identity rewrites this as
+\[
+  r(\omega)_v<r(\omega)_u .
+\]
+The ordering-map identity rewrites \(C.\mathrm{priorityOrdering}(\omega)\)
+as the concrete sorted ordering of \(r(\omega)\).  Applying
+\(\noderef{LuriaProductCubePriorityOrderingStrictPriority}\) to \(r(\omega)\)
+therefore shows that \(u\) is ranked before \(v\), which is exactly the
+second ordering-stage field.
+
+Finally let \(F\) be any real-valued function on the finite type of
+orderings.  The expectation-transport identity and ordering-map identity
+rewrite
+\[
+  C.\operatorname E\bigl(F(C.\mathrm{priorityOrdering})\bigr)
+\]
+as the concrete product-cube expectation of
+\(F(\noderef{LuriaProductCubePriorityOrdering}(\alpha))\).  By
+\(\noderef{LuriaProductCubePriorityOrderingPushforward}\), this equals
+\[
+  \sum_\rho
+    \noderef{LuriaProductCubePriorityOrderingLaw}(\rho)F(\rho).
+\]
+Using the ordering-law identity from the same chosen package replaces the
+concrete law by \(C.\mathrm{priorityOrderingLaw}\).  This is precisely the
+pushforward-expectation field.  Thus the selected lower-tail firstness stage,
+with no change of support component, becomes an ordering stage.
+
+The original realization gives the product-cube realization, priority
+coordinate identity, unconditional-expectation transport, concrete
+ordering-map identity, and concrete ordering-law identity asserted in the
+statement.  The firstness-conditioned probability algebra is deliberately not
+part of this package; it is supplied at the later disintegration stage, where
+the matching-edge normalization and fiber-congruence fields are available.
+\end{proof}

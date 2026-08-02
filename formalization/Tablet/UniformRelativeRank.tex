@@ -1,0 +1,20 @@
+\begin{lemma}[Uniform relative rank]
+Let \(I\) be a finite set, let \(i\in T\subseteq I\), and choose an ordering
+of \(I\) uniformly at random.  The number of elements of \(T\) that occur at
+or after \(i\) is uniform on \(\{1,\ldots,|T|\}\).
+\end{lemma}
+\begin{proof}
+Restrict an ordering of \(I\) to the subset \(T\).  Every ordering of \(T\)
+has exactly the same number of extensions to an ordering of \(I\): after
+choosing the ordered list of the elements of \(T\), insert the elements of
+\(I\setminus T\) in the remaining positions and order them arbitrarily, and
+this count depends only on \(|I|\) and \(|T|\).  Hence a uniformly random
+ordering of \(I\) induces a uniformly random ordering of \(T\).
+
+In a uniformly random ordering of \(T\), the distinguished element \(i\) is
+equally likely to occupy each of the \(|T|\) ranks.  If its rank from the
+beginning is \(a\), then the number of elements of \(T\) at or after \(i\) is
+\(|T|-a+1\).  The map \(a\mapsto |T|-a+1\) is a bijection of
+\(\{1,\ldots,|T|\}\), so this latter number is also uniform on
+\(\{1,\ldots,|T|\}\).
+\end{proof}

@@ -1,0 +1,83 @@
+\begin{lemma}
+For every joint finite law of a pair \((S,T)\),
+\[
+  \Ent(S,T)=\Ent(T)+\Ent(S\mid T).
+\]
+\end{lemma}
+\begin{proof}
+Write \(p_T\) for the right marginal.  By
+\(\noderef{FiniteMarginalRight}\),
+\[
+  p_T(t)=\sum_s p(s,t).
+\]
+By \(\noderef{FiniteProbabilityLaw}\), each joint mass \(p(s,t)\) is
+nonnegative, and every law mass such as \(p_T(t)\) is nonnegative.  Hence, if
+\(p_T(t)=0\), then the displayed sum of nonnegative terms is zero, so each term
+in it is zero: \(p(s,t)=0\) for every \(s\).  Thus a null right fiber
+contributes no positive joint summand to the joint entropy, and it contributes
+zero to the conditional entropy by the null-fiber convention in
+\(\noderef{FiniteConditionalMass}\).
+
+It remains to compute on a fiber with \(p_T(t)>0\).  On such a fiber,
+\(\noderef{FiniteConditionalMass}\) gives
+\[
+  p_{S\mid t}(s)=\frac{p(s,t)}{p_T(t)}.
+\]
+Therefore \(p(s,t)=p_T(t)p_{S\mid t}(s)\).  Also
+\[
+  \sum_s p_{S\mid t}(s)
+    =\sum_s \frac{p(s,t)}{p_T(t)}
+    =\frac{\sum_s p(s,t)}{p_T(t)}
+    =\frac{p_T(t)}{p_T(t)}
+    =1,
+\]
+where the third equality is again \(\noderef{FiniteMarginalRight}\).
+Moreover, if \(p(s,t)>0\), then \(p_T(t)>0\) because \(p_T(t)\) is a sum of
+nonnegative joint masses containing the positive summand \(p(s,t)\); and then
+\(p_{S\mid t}(s)=p(s,t)/p_T(t)>0\).  These are precisely the positivity facts
+needed to apply \(\log(ab)=\log a+\log b\) to
+\(p(s,t)=p_T(t)p_{S\mid t}(s)\) in the positive part of the entropy sum.
+
+Using \(\noderef{FiniteEntropy}\), restrict the joint entropy to positive
+joint masses:
+\[
+\begin{aligned}
+  \Ent(S,T)
+  &=-\sum_{t:p_T(t)>0}\sum_{s:p(s,t)>0}
+      p(s,t)\log p(s,t)\\
+  &=-\sum_{t:p_T(t)>0}\sum_{s:p(s,t)>0}
+      p(s,t)\bigl(\log p_T(t)+\log p_{S\mid t}(s)\bigr).
+\end{aligned}
+\]
+The terms with \(p_T(t)=0\) have been omitted by the null-fiber argument
+above.  Splitting the last line into the two logarithmic parts gives
+\[
+  -\sum_{t:p_T(t)>0}\left(\sum_{s:p(s,t)>0}p(s,t)\right)\log p_T(t)
+  \;-\;
+  \sum_{t:p_T(t)>0}\sum_{s:p(s,t)>0}
+      p(s,t)\log p_{S\mid t}(s).
+\]
+For the first part, adding the zero joint masses back into the inner sum does
+not change it, so \(\sum_{s:p(s,t)>0}p(s,t)=\sum_s p(s,t)=p_T(t)\).  Hence the
+first part is
+\[
+  -\sum_{t:p_T(t)>0} p_T(t)\log p_T(t)=\Ent(T)
+\]
+by \(\noderef{FiniteEntropy}\) applied to the marginal law \(p_T\).
+
+For the second part, on every positive fiber
+\(p(s,t)=p_T(t)p_{S\mid t}(s)\), and terms with
+\(p_{S\mid t}(s)=0\) contribute zero under the same \(0\log0=0\) convention.
+Thus the second part is
+\[
+  \sum_{t:p_T(t)>0} p_T(t)
+    \left(-\sum_s p_{S\mid t}(s)\log p_{S\mid t}(s)\right).
+\]
+The null fibers contribute zero by \(\noderef{FiniteConditionalMass}\), so
+this is exactly \(\Ent(S\mid T)\) as defined in
+\(\noderef{FiniteConditionalEntropy}\).  Combining the two identified parts
+gives
+\[
+  \Ent(S,T)=\Ent(T)+\Ent(S\mid T).
+\]
+\end{proof}

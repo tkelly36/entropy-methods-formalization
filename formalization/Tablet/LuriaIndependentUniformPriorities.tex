@@ -1,0 +1,21 @@
+\begin{definition}
+Let \(V\) be a finite vertex set, let \(\Omega\) be the sample space for
+the priority exposure experiment, and let
+\(\alpha:\Omega\to (V\to[0,1])\) be the priority map.  Let \(X_v\) denote
+the matching edge attached to \(v\), and suppose conditional probability
+operators are provided after conditioning on \(\alpha_v=t\), and after
+conditioning on both \(\alpha_v=t\) and firstness of \(v\) in \(X_v\).
+
+The predicate \( \mathrm{LuriaIndependentUniformPriorities}\) says that
+these data model independent uniform priorities: every priority lies in
+\([0,1]\); for every finite set \(A\subseteq V\setminus\{v\}\) and every
+\(t\in[0,1]\), the conditional probability given \(\alpha_v=t\) that all
+vertices of \(A\) have priority below \(t\) is \(t^{|A|}\); and for every
+finite set \(A\) disjoint from \(X_v\), the same product formula
+\[
+  \Pr(\alpha_u<t\text{ for all }u\in A
+        \mid \alpha_v=t,\ v\text{ first in }X_v)=t^{|A|}
+\]
+holds after additionally conditioning on firstness of \(v\) in \(X_v\),
+provided also that \(v\notin A\).
+\end{definition}

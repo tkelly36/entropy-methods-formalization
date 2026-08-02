@@ -1,0 +1,21 @@
+\begin{lemma}
+Let \(S\) be a finite set with at most one element.  For every finite
+probability law \(p\) on \(S\), one has
+\[
+  \Ent(p)=0 .
+\]
+\end{lemma}
+\begin{proof}
+By \(\noderef{FiniteEntropy}\), the entropy is the finite sum of the terms
+\[
+  \begin{cases}
+  0,&p(s)=0,\\
+  -p(s)\log p(s),&p(s)\ne 0.
+  \end{cases}
+\]
+If \(S\) is empty, this is an empty sum and is therefore \(0\).  Otherwise
+choose the unique element \(s_0\) of \(S\).  Since \(S\) has at most one
+element, the normalization condition in \(\noderef{FiniteProbabilityLaw}\)
+reduces to \(p(s_0)=1\).  The only entropy summand is therefore
+\(-1\log 1=0\).  Hence \(\Ent(p)=0\) in all cases.
+\end{proof}

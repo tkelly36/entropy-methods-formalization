@@ -1,0 +1,60 @@
+\begin{helper}[Zero product-cube section mass passes to intersections]
+Let \(V\) be finite, fix a coordinate \(v\in V\) and \(t\in\mathbb R\), and
+let \(F,B\subseteq\Omega_V\) be finite-comparison events for the product cube
+\(\Omega_V\).  If
+\[
+  \noderef{LuriaProductCubeConditionalProbability}_{v,t}(F)=0,
+\]
+then
+\[
+  \noderef{LuriaProductCubeConditionalProbability}_{v,t}(F\cap B)=0 .
+\]
+\end{helper}
+\begin{proof}
+By \(\noderef{LuriaProductCubeConditionalProbability}\), the conditional
+probability is the product-cube section integral of the event indicator, with
+the section obtained by fixing the \(v\)-coordinate equal to \(t\).  If
+\(t\notin[0,1]\), the totalized conditional expectation used in that
+definition is \(0\), so the conclusion is immediate.
+
+Assume \(0\le t\le1\).  First build the event \(F\cap B\) as a
+finite-comparison event: the hypotheses say that \(F\) and \(B\) are
+finite-comparison events, and the intersection constructor in
+\(\noderef{LuriaProductCubeFiniteComparisonEvent}\) gives the same property
+for \(F\cap B\).
+
+Apply \(\noderef{LuriaProductCubeSectionFiniteComparisonEvent}\) twice, once
+to \(F\) and once to \(F\cap B\).  It gives finite-comparison events
+\(D_F,D_{F\cap B}\subseteq\Omega_V\) on the section cube such that, for every
+section point \(\eta\),
+\[
+  D_F(\eta)\iff
+  F(\operatorname{update}(\eta,v,t))
+\]
+and
+\[
+  D_{F\cap B}(\eta)\iff
+  F(\operatorname{update}(\eta,v,t))\wedge
+  B(\operatorname{update}(\eta,v,t)).
+\]
+Now \(\noderef{LuriaProductCubeAnalyticFieldFacts}\) applies to the
+finite-comparison events \(D_F\) and \(D_{F\cap B}\), so the two section
+events are measurable.  Therefore their indicators have integrals equal to
+the product-cube measures of the corresponding section sets.
+
+Pointwise on the section,
+\[
+  0\le {\bf 1}_{F\cap B}\le {\bf 1}_F .
+\]
+Equivalently, the measurable section set for \(F\cap B\) is a subset of the
+measurable section set for \(F\).  The hypothesis says that the conditional
+probability of \(F\) is \(0\), hence the real measure of the section set for
+\(F\) is \(0\).  The product-cube measure is finite by
+\(\noderef{LuriaProductCubeMeasureNormalization}\), so a measurable set whose
+real measure is \(0\) has measure \(0\), not infinite measure.  Measure
+monotonicity on subsets then gives measure \(0\) for the section set of
+\(F\cap B\).  Converting this measure back to the integral of the section
+indicator and then through
+\(\noderef{LuriaProductCubeConditionalProbability}\) gives
+\(\noderef{LuriaProductCubeConditionalProbability}_{v,t}(F\cap B)=0\).
+\end{proof}

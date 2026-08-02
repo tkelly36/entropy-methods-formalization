@@ -1,0 +1,32 @@
+\begin{theorem}[Br\'egman--Minc]
+The following two assertions hold for every finite zero--one square matrix
+\(A=(a_{ij})_{i,j\in[n]}\), with row supports \(R_i=\{j:a_{ij}=1\}\) and row
+sums \(r_i=|R_i|\).
+\begin{enumerate}[(i)]
+  \item If some row sum \(r_i\) is zero, then
+  \[
+    \operatorname{per}(A)=0.
+  \]
+  \item If every \(r_i\) is positive, then
+  \[
+    \operatorname{per}(A)
+      \leq \prod_{i=1}^n (r_i!)^{1/r_i}.
+  \]
+\end{enumerate}
+These are separate assertions; in particular the product bound is stated only
+under the positive-row hypothesis and no expression \(1/0\) is formed.
+\end{theorem}
+\begin{proof}
+The zero-row assertion is exactly \(\noderef{BregmanZeroRowCase}\): an empty
+row support prevents any supported permutation, so the permanent is zero.
+
+For the positive-row assertion, assume \(r_i>0\) for every row.  Then
+\(\noderef{BregmanPositiveRowCase}\) applies and gives
+\[
+  \operatorname{per}(A)
+    \leq \prod_i (r_i!)^{1/r_i}.
+\]
+The two cited lemmas prove the two branches under their own hypotheses, so
+together they prove the stated two-part Br\'egman--Minc theorem while keeping
+the zero-row and positive-row cases separate.
+\end{proof}

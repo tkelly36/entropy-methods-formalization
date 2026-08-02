@@ -1,0 +1,43 @@
+\begin{lemma}[Fixed-row rank average in Br\'egman's argument]
+Let \(A\) be a finite zero--one square matrix, let
+\(\sigma\in\mathcal S(A)\), and fix a row \(i\).  If the row ordering is
+chosen uniformly at random, then
+\[
+  \Expect_\prec
+    \log\left|\{j:\sigma(j)\in R_i\text{ and }i\preceq j\}\right|
+  =
+  {1\over |R_i|}\log(|R_i|!).
+\]
+\end{lemma}
+\begin{proof}
+Put
+\[
+  T_i(\sigma)=\{j:\sigma(j)\in R_i\}.
+\]
+Since \(\sigma\in\mathcal S(A)\), the defining support condition in
+\(\noderef{BregmanSupportedPermutations}\) gives \(\sigma(i)\in R_i\), so
+\(i\in T_i(\sigma)\).  The permutation \(\sigma\) restricts to a bijection
+from \(T_i(\sigma)\) onto \(R_i\): if \(j\in T_i(\sigma)\), then
+\(\sigma(j)\in R_i\), while for any \(a\in R_i\) the row
+\(\sigma^{-1}(a)\) lies in \(T_i(\sigma)\), and these two maps are inverse
+because \(\sigma\) is a permutation.  Hence \(|T_i(\sigma)|=|R_i|\).
+
+For a uniformly random ordering \(\prec\) of all rows, the quantity
+\[
+  \left|\{j\in T_i(\sigma): i\preceq j\}\right|
+\]
+is exactly the relative tail rank of \(i\) inside the subset
+\(T_i(\sigma)\).  By \(\noderef{UniformRelativeRank}\), this rank is
+uniform on \(\{1,\ldots,|T_i(\sigma)|\}\).  Therefore its logarithmic
+expectation is
+\[
+  {1\over |T_i(\sigma)|}\sum_{s=1}^{|T_i(\sigma)|}\log s.
+\]
+Replacing \(|T_i(\sigma)|\) by \(|R_i|\) and applying
+\(\noderef{BregmanRankLogAverage}\) gives
+\[
+  {1\over |R_i|}\sum_{s=1}^{|R_i|}\log s
+  ={1\over |R_i|}\log(|R_i|!),
+\]
+which is the claimed identity.
+\end{proof}

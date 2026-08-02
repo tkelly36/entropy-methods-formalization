@@ -1,0 +1,23 @@
+\begin{lemma}
+For every real number \(u>0\),
+\[
+  \log u\geq 1-u^{-1},
+\]
+and equality holds if and only if \(u=1\).
+\end{lemma}
+\begin{proof}
+Let
+\[
+  \phi(u)=\log u-1+u^{-1}
+\]
+on the interval \(u>0\).  Then
+\[
+  \phi'(u)=u^{-1}-u^{-2}={u-1\over u^2}.
+\]
+Since \(u^2>0\) on this interval, \(\phi'(u)<0\) for \(0<u<1\),
+\(\phi'(u)=0\) for \(u=1\), and \(\phi'(u)>0\) for \(u>1\).  Hence
+\(\phi\) is decreasing on \((0,1]\) and increasing on \([1,\infty)\), so
+its global minimum on \(u>0\) is attained uniquely at \(u=1\).  Finally
+\(\phi(1)=\log 1-1+1=0\).  Thus \(\phi(u)\geq0\), which is exactly
+\(\log u\geq1-u^{-1}\), and equality is possible exactly at \(u=1\).
+\end{proof}

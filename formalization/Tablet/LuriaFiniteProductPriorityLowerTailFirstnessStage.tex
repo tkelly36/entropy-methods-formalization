@@ -1,0 +1,52 @@
+\begin{definition}
+Let \(V\) be a finite set and let \(m:V\to 2^V\) be the finite firstness-set
+assignment.  A lower-tail and firstness stage for \(m\) is a concrete Luria
+product priority stage in the sense of
+\(\noderef{LuriaFiniteProductPriorityConcreteStage}\), with the same support
+package \(C\), the same firstness-conditioned probability operator
+\(P^{\mathrm{first}}_{v,t}\), and the same firstness-conditioned expectation
+operator \(E^{\mathrm{first}}_{v,t}\), together with the following two
+additional in-range product formulas.
+
+First, for every \(v\in V\), real \(t\), and finite \(A\subseteq V\), if
+\(v\notin A\) and \(0\le t\le1\), then
+\[
+  P_{v,t}\{\omega:\alpha_u(\omega)<t\text{ for every }u\in A\}=t^{|A|}.
+\]
+Second, if in addition \(A\cap m(v)=\varnothing\), then
+\[
+  P^{\mathrm{first}}_{v,t}
+    \{\omega:\alpha_u(\omega)<t\text{ for every }u\in A\}=t^{|A|}.
+\]
+All inherited data and conventions of the concrete stage remain part of this
+same package: the firstness event \(F_{v,t}\), its finite-comparison
+witness, the firstness normalization identity, the probability-as-indicator
+identity for finite-comparison events, the ordinary and firstness outside
+\([0,1]\) lower-tail conventions, and the finite-comparison normal-form
+certificate.  The stage also records that every lower-tail event
+\[
+  \{\omega:\alpha_u(\omega)<t\text{ for every }u\in A\}
+\]
+is finite-comparison, with the displayed conditioning vertex providing a
+trivial finite-comparison witness when \(A\) is empty.  It also records two
+order facts for firstness-conditioned probabilities.  Every
+finite-comparison event has
+\[
+  P^{\mathrm{first}}_{v,t}(B)\le 1.
+\]
+Moreover, on the positive firstness-mass branch, if \(B\) and \(D\) are
+finite-comparison events and \(B\) implies \(D\) on the fiber
+\(\alpha_v=t\) together with \(F_{v,t}\), then
+\[
+  P^{\mathrm{first}}_{v,t}(B)\le P^{\mathrm{first}}_{v,t}(D).
+\]
+The stage also records the positive-mass firstness finite-sum
+law: whenever \(P_{v,t}(F_{v,t})>0\), \(S\) is a finite family, each
+\(B_f\) is finite-comparison, and \(G\) agrees on
+\(\alpha_v=t\) and \(F_{v,t}\) with \(\sum_{f\in S}{\bf 1}_{B_f}\), then
+\[
+  E^{\mathrm{first}}_{v,t}(G)
+  =
+  \sum_{f\in S} P^{\mathrm{first}}_{v,t}(B_f).
+\]
+\end{definition}

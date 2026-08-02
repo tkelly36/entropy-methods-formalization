@@ -1,0 +1,32 @@
+\begin{lemma}[Positive-row Br\'egman case]
+Let \(A\) be a finite zero--one square matrix.  If every row sum
+\(r_i=|R_i|\) is positive, then
+\[
+  \operatorname{per}(A)
+    \leq \prod_i (r_i!)^{1/r_i}.
+\]
+\end{lemma}
+\begin{proof}
+If \(\mathcal S(A)\) is empty, then
+\(\operatorname{per}(A)=|\mathcal S(A)|=0\) by
+\(\noderef{BregmanPermanentSupportedPermutations}\), and the displayed inequality is
+immediate because every factor on the right is nonnegative.
+
+It remains to handle the case \(\mathcal S(A)\ne\varnothing\).  In that case
+\(\noderef{BregmanPositiveEntropyBound}\) gives
+\[
+  \log|\mathcal S(A)|\leq \sum_i {1\over r_i}\log(r_i!).
+\]
+Since every \(r_i\) is positive, each \(r_i!\) is positive, and the logarithm
+law rewrites the right side as
+\[
+  \log\prod_i (r_i!)^{1/r_i}.
+\]
+The exponential function is increasing, so exponentiating yields
+\[
+  |\mathcal S(A)|\leq \prod_i (r_i!)^{1/r_i}.
+\]
+Finally \(|\mathcal S(A)|=\operatorname{per}(A)\) by
+\(\noderef{BregmanPermanentSupportedPermutations}\), which is the desired
+inequality.
+\end{proof}

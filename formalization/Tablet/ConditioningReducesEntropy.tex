@@ -1,0 +1,146 @@
+\begin{theorem}
+For finite-valued \(X,Y,Z\),
+\[
+  \Ent(X\mid Y,Z)\leq\Ent(X\mid Y)\leq\Ent(X).
+\]
+Equality holds in the second inequality exactly when \(X\) and \(Y\) are
+independent.  Equality holds in the first exactly when \(X\) and \(Z\) are
+conditionally independent given \(Y\).
+\end{theorem}
+\begin{proof}
+Apply the entropy-defect identity
+\(\noderef{EntropyDefectRelativeEntropy}\) to the two-variable joint law of
+\((X,Y)\).  Using \(\noderef{EntropyPairChainRule}\) to rewrite
+\(\Ent(X,Y)=\Ent(Y)+\Ent(X\mid Y)\), the defect becomes
+\[
+  \Ent(X)-\Ent(X\mid Y)
+  =
+  \DKL{\Law(X,Y)}{\Law(X)\otimes\Law(Y)}.
+\]
+Nonnegativity and the equality case in
+\(\noderef{RelativeEntropyNonnegative}\) give
+\(\Ent(X\mid Y)\leq\Ent(X)\), with equality exactly when the joint law equals
+the product law, namely independence as in
+\(\noderef{FinitePairIndependence}\).
+
+For the first inequality write \(p\) for the joint law on
+\(S\times(T\times U)\), with a point denoted \((x,(y,z))\).  Let
+\[
+  q=\noderef{FinitePushforward}(p,(x,(y,z))\mapsto (x,y))
+\]
+be the joint law of \((X,Y)\).  For \(y\in T\), put
+\[
+  a_y=q_Y(y)=\sum_{x,z}p(x,(y,z)),
+\]
+where the equality is the fiber formula for the pushforward in
+\(\noderef{FinitePushforward}\), equivalently the right marginal convention of
+\(\noderef{FiniteMarginalRight}\).  If \(a_y=0\), then every summand
+\(p(x,(y,z))\) is zero: each summand is nonnegative by
+\(\noderef{FiniteProbabilityLaw}\), and their finite sum is zero.  Hence
+every \((Y,Z)=(y,z)\) fiber is also null, and all conditional masses over
+those fibers are zero by the null-fiber convention in
+\(\noderef{FiniteConditionalMass}\).  Thus such a \(y\) contributes zero to
+both conditional-entropy sums below.
+
+Now fix \(y\) with \(a_y>0\).  Let \(r_y\) be the conditional law of
+\((X,Z)\) on the fiber \(Y=y\):
+\[
+  r_y(x,z)=\frac{p(x,(y,z))}{a_y}.
+\]
+Its \(X\)-marginal is the conditional law of \(X\) given \(Y=y\).  Indeed,
+using \(\noderef{FiniteConditionalMass}\), \(\noderef{FinitePushforward}\),
+and the definition of \(q\),
+\[
+  (r_y)_X(x)=\sum_z \frac{p(x,(y,z))}{a_y}
+    =\frac{q(x,y)}{q_Y(y)}
+    =q_{X\mid y}(x).
+\]
+Its \(Z\)-marginal is
+\[
+  (r_y)_Z(z)=\sum_x \frac{p(x,(y,z))}{a_y}
+    =\frac{p_{Y,Z}(y,z)}{a_y}.
+\]
+If this \(Z\)-marginal is positive, then \(p_{Y,Z}(y,z)>0\), and the
+conditional law of \(X\) given \(Z=z\) inside \(r_y\) is
+\[
+  \frac{r_y(x,z)}{(r_y)_Z(z)}
+  =
+  \frac{p(x,(y,z))/a_y}{p_{Y,Z}(y,z)/a_y}
+  =
+  \frac{p(x,(y,z))}{p_{Y,Z}(y,z)}
+  =
+  p_{X\mid (y,z)}(x),
+\]
+the original conditional law of \(X\) over the \((Y,Z)=(y,z)\) fiber, again
+by \(\noderef{FiniteConditionalMass}\).  If \((r_y)_Z(z)=0\), then
+\(p_{Y,Z}(y,z)=0\), so both the conditional law inside \(r_y\) and the
+original conditional law over \((y,z)\) are the all-zero null-fiber law by
+\(\noderef{FiniteConditionalMass}\).  This proves the required nested
+conditional-mass compatibility.
+
+Apply the two-variable entropy-defect identity
+\(\noderef{EntropyDefectRelativeEntropy}\) to the law \(r_y\) of
+\((X,Z)\).  After rewriting the joint entropy by
+\(\noderef{EntropyPairChainRule}\), it gives
+\[
+  \Ent_{r_y}(X)-\Ent_{r_y}(X\mid Z)
+  =
+  \DKL{r_y}{(r_y)_X\otimes (r_y)_Z}.
+\]
+The right side is nonnegative by \(\noderef{RelativeEntropyNonnegative}\), and
+it is zero exactly when \(r_y=(r_y)_X\otimes(r_y)_Z\).
+
+Multiplying this identity by \(a_y\) and summing over the positive \(Y\)-fibers
+gives exactly the global conditional-entropy defect.  The first term is
+\[
+  \sum_{y:a_y>0} a_y\,\Ent_{r_y}(X)
+  =
+  \sum_y q_Y(y)\left(-\sum_x q_{X\mid y}(x)\log q_{X\mid y}(x)\right)
+  =
+  \noderef{FiniteConditionalEntropy}(q),
+\]
+because positive fibers use the marginal identity \((r_y)_X=q_{X\mid y}\) just
+proved, while null fibers contribute zero by
+\(\noderef{FiniteConditionalMass}\).  The second term is
+\[
+  \sum_{y:a_y>0} a_y\,\Ent_{r_y}(X\mid Z)
+  =
+  \sum_{y,z} p_{Y,Z}(y,z)
+       \left(-\sum_x p_{X\mid (y,z)}(x)\log p_{X\mid (y,z)}(x)\right)
+  =
+  \noderef{FiniteConditionalEntropy}(p).
+\]
+Here we used \((r_y)_Z(z)=p_{Y,Z}(y,z)/a_y\), so
+\(a_y(r_y)_Z(z)=p_{Y,Z}(y,z)\), and the nested conditional-mass compatibility
+identifies the inner conditional masses; the null \(y\)- and \((y,z)\)-fibers
+again contribute zero by \(\noderef{FiniteConditionalMass}\).  Therefore
+\[
+  \noderef{FiniteConditionalEntropy}(q)
+    -\noderef{FiniteConditionalEntropy}(p)
+  =
+  \sum_{y:a_y>0}
+    a_y\,\DKL{r_y}{(r_y)_X\otimes(r_y)_Z}
+  \ge 0.
+\]
+Since \(q=\noderef{FinitePushforward}(p,(x,(y,z))\mapsto (x,y))\), this is
+the asserted inequality
+\[
+  \Ent(X\mid Y,Z)\leq \Ent(X\mid Y).
+\]
+
+Finally consider equality in this first inequality.  The displayed identity
+expresses the defect as a finite sum of terms
+\(a_y\,\DKL{r_y}{(r_y)_X\otimes(r_y)_Z}\) with \(a_y>0\) and with the relative
+entropy nonnegative by \(\noderef{RelativeEntropyNonnegative}\).  Such a sum
+is zero if and only if every summand is zero.  By the equality case in
+\(\noderef{RelativeEntropyNonnegative}\), this is equivalent, for every
+positive-mass \(Y=y\) fiber, to
+\[
+  r_y(x,z)=(r_y)_X(x)(r_y)_Z(z)
+  \quad\text{for all }x,z.
+\]
+This is exactly the factorization condition in
+\(\noderef{FiniteConditionalIndependence}\).  Hence equality in
+\(\Ent(X\mid Y,Z)\leq\Ent(X\mid Y)\) holds exactly when \(X\) and \(Z\) are
+conditionally independent given \(Y\).
+\end{proof}

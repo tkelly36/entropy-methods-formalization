@@ -1,0 +1,55 @@
+\begin{helper}[Product-cube priority ties have zero expectation]
+Let \(V\) be finite, and let \(u,v\in V\) be distinct.  Under the product
+cube priority measure on \([0,1]^V\), the unconditional expectation of the
+indicator of the tie event \(\{\omega:\omega(u)=\omega(v)\}\) is \(0\):
+\[
+  \operatorname E\bigl[{\bf 1}_{\{\omega:\omega(u)=\omega(v)\}}\bigr]=0.
+\]
+\end{helper}
+\begin{proof}
+By \(\noderef{LuriaProductCubeFiniteComparisonEvent}\), a coordinate equality
+\(\alpha_u=\alpha_v\) is an atomic finite-comparison event.  Hence the tie
+event
+\[
+  B=\{\omega:\omega(u)=\omega(v)\}
+\]
+is finite-comparison.  By
+\(\noderef{LuriaProductCubeBoundedFiniteComparison}\), the indicator
+\({\bf 1}_B\) is therefore a bounded finite-comparison function.  Thus the
+one-coordinate disintegration theorem
+\(\noderef{LuriaProductCubeCoordinateDisintegration}\) applies to
+\({\bf 1}_B\).
+
+Disintegrate in the \(u\)-coordinate.  For a fixed value \(t\in[0,1]\), the
+definition \(\noderef{LuriaProductCubeConditionalExpectation}\) identifies
+the section integrand with the product-cube integral of
+\[
+  \eta\longmapsto
+  {\bf 1}_{B}\bigl(\operatorname{update}(\eta,u,t)\bigr).
+\]
+Because \(u\ne v\), updating the \(u\)-coordinate leaves the \(v\)-coordinate
+unchanged.  Therefore this section is the event
+\[
+  \{\eta:\eta(v)=t\}
+\]
+inside the product cube.  The measure node
+\(\noderef{LuriaProductCubeMeasure}\) states that the cube measure is the
+finite product of normalized Lebesgue measure on the coordinate intervals.
+In that finite product, the set \(\{\eta:\eta(v)=t\}\) is a singleton in the
+one \(v\)-coordinate and the full interval in every other coordinate.  The
+one-dimensional Lebesgue measure of the singleton \(\{t\}\) is \(0\), while
+all unrestricted coordinates have total mass \(1\); finite products of
+measures therefore give section measure \(0\).  Since
+\(\noderef{LuriaProductCubeUnconditionalExpectation}\) defines expectation as
+integration against this same product measure, the section expectation of
+the indicator is \(0\) for every \(t\in[0,1]\).
+
+The totalized conditional expectation is also \(0\) for \(t\notin[0,1]\) by
+\(\noderef{LuriaProductCubeConditionalExpectation}\), although the
+disintegration integral only uses \(0\le t\le1\).  Hence the integrand in
+the disintegration formula is identically \(0\) on the interval of
+integration.  The interval integral of the zero function is \(0\), and
+\(\noderef{LuriaProductCubeCoordinateDisintegration}\) identifies that
+integral with the unconditional expectation of the original tie indicator.
+Therefore the unconditional expectation of the tie event is \(0\).
+\end{proof}

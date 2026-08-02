@@ -1,0 +1,133 @@
+\begin{lemma}[Entropy integral bound]
+Let \(k\geq2\), and let \(H=(V,E)\) be a \(k\)-uniform, \(d\)-regular
+finite hypergraph with \(|V|=n\) and maximum codegree \(\Delta\).  If
+\(M(H)>0\), then
+\[
+  \log M(H)
+    \leq n\int_0^1 t^{k-1}
+      \log\!\left(1+d\,t^{k(k-1)}+\binom{k}{2}\Delta\right)\,dt .
+\]
+\end{lemma}
+\begin{proof}
+By \(\noderef{HypergraphPerfectMatchingCount}\), the hypothesis \(M(H)>0\)
+means that the finite type of perfect matchings \(\PM(H)\) is nonempty.
+Choose \(X\) uniformly from this finite type.  The entropy of this uniform
+law is \(\log|\PM(H)|=\log M(H)\), by the uniform equality clause of
+\(\noderef{EntropyRangeBound}\) together with the definition of
+\(M(H)\) in \(\noderef{HypergraphPerfectMatchingCount}\).
+
+For each perfect matching \(X\), take the available-edge data
+\(\mathcal A_X\) of \(\noderef{LuriaAvailableEdges}\).  Then
+\(\noderef{LuriaPriorityExperimentConstruction}\) supplies, for this same
+\(X\), the independent uniform priority experiment with a fixed deterministic
+tie-breaking rule, and its statement identifies the experiment's ordering law
+with the canonical product-cube law
+\[
+  q=\noderef{LuriaProductCubePriorityOrderingLaw}.
+\]
+Thus, after choosing such an experiment for each perfect matching \(X\), the
+ordering-law field is this same \(q\) for every \(X\).  The matching \(X\)
+enters only through the available-edge and firstness data, not through the
+law of the priority-induced ordering.
+
+Now apply
+\(\noderef{LuriaCoordinateSupportAvailableBridge}\) to the family
+\((\mathcal A_X,\mathcal E_X)_{X\in\PM(H)}\) and to this common ordering law
+\(q\).  That node is precisely the public form of the paper's fixed-order
+chain-rule and coordinate-support comparison, averaged over priorities whose
+ordering law is independent of the uniformly chosen matching.  It gives
+\[
+  \log M(H)
+  \le
+  \mathbb E_{X\sim\mathrm{Unif}(\PM(H))}
+    \sum_{v\in V}
+      \mathbb E_{\omega\sim\mathcal E_X}\log N_v(\omega,X),
+\]
+where
+\[
+  N_v(\omega,X)
+  =
+  \mathcal A_X.\mathrm{availableCount}
+    (\alpha_\omega,v).
+\]
+
+We estimate the inner expectation for fixed \(X\) and \(v\).  The definition
+of a Luria priority experiment \(\noderef{LuriaPriorityExperiment}\) records
+the unit-interval disintegration identity
+\[
+  \mathbb E_{\omega\sim\mathcal E_X}\log N_v(\omega,X)
+  =
+  \int_0^1
+    \mathbb E(\log N_v\mid X,\alpha_v=t)\,dt .
+\]
+For every \(t\in[0,1]\), the helper
+\(\noderef{LuriaExpectedLogAvailableCountBound}\) gives the complete
+firstness-conditioned expected-log estimate
+\[
+  \mathbb E(\log N_v\mid X,\alpha_v=t)
+  \le
+  t^{k-1}
+    \log\!\left(1+|E^B_{X,v}|+d\,t^{k(k-1)}\right).
+\]
+This cited helper is where the paper's conditioning on
+\(\alpha_v=t\), the firstness split, the available-edge estimate, and
+Jensen's inequality for the concave logarithm are proved from the exported
+priority-experiment interface.  Substituting its pointwise bound into the
+displayed disintegration identity and then summing over the finite vertex set
+gives
+\[
+  \log M(H)
+  \le
+  \mathbb E_{X\sim\mathrm{Unif}(\PM(H))}
+    \int_0^1 t^{k-1}
+      \sum_{v\in V}
+        \log\!\left(1+|E^B_{X,v}|+d\,t^{k(k-1)}\right)\,dt .
+\]
+The only exchanges made here are the finite sum over \(V\), the finite
+average over \(\PM(H)\), and the unit-interval disintegrations supplied by
+\(\noderef{LuriaPriorityExperiment}\).
+
+Before applying the vertex-average Jensen step, handle the case
+\(V=\varnothing\).  Then \(n=0\).  Since \(k\ge2\), the empty set is not a
+\(k\)-edge, by \(k\)-uniformity \(\noderef{HypergraphKUniform}\).  A perfect
+matching is a collection of hyperedges whose union is \(V\) and whose edges
+are pairwise disjoint \(\noderef{HypergraphPerfectMatching}\), so when
+\(V=\varnothing\) the only perfect matching is the empty matching.  Hence
+\(M(H)=1\) by \(\noderef{HypergraphPerfectMatchingCount}\), the left side is
+\(\log 1=0\), and the right side is \(0\) times the integral, also \(0\).
+The desired inequality is therefore an equality in this case.
+
+It remains to consider \(n>0\).  Now fix \(X\) and \(t\).  Applying Jensen
+again to the concave function \(\log\) over the nonempty finite vertex set
+\(V\) yields
+\[
+  \sum_{v\in V}\log\!\left(1+|E_{X,v}^B|+d\,t^{k(k-1)}\right)
+  \leq
+  n\log\!\left(
+    1+d\,t^{k(k-1)}+\frac1n\sum_{v\in V}|E_{X,v}^B|
+  \right).
+\]
+The bad-edge count \(\noderef{LuriaBadEdgeCount}\) gives
+\(\sum_v |E_{X,v}^B|\leq n\binom{k}{2}\Delta\).  Since \(n>0\), division by
+\(n\) gives
+\[
+  \frac1n\sum_{v\in V}|E_{X,v}^B|
+  \leq \binom{k}{2}\Delta .
+\]
+Both logarithm arguments are at least \(1\), so monotonicity of \(\log\) on
+positive reals shows that the last Jensen display is at most
+\[
+  n\log\!\left(1+d\,t^{k(k-1)}+\binom{k}{2}\Delta\right).
+\]
+This bound is independent of the particular matching \(X\).  Substituting it
+into the preceding expectation over \(X\) removes that expectation and gives
+\[
+  \log M(H)
+  \leq
+  n\int_0^1 t^{k-1}
+    \log\!\left(1+d\,t^{k(k-1)}+\binom{k}{2}\Delta\right)\,dt .
+\]
+The left side is the same \(\log M(H)\) identified at the start from
+\(\noderef{HypergraphPerfectMatchingCount}\) and
+\(\noderef{EntropyRangeBound}\), so this is the claimed inequality.
+\end{proof}

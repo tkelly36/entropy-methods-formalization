@@ -1,0 +1,66 @@
+\begin{lemma}
+If \(p\) is a law on a nonempty finite type \(S\), then
+\[
+  0\leq \Ent(p)\leq \log |S|.
+\]
+Equality holds in the upper bound if and only if
+\(p(s)=1/|S|\) for every \(s\in S\).  In particular, a uniform random element
+of \(S\) has entropy \(\log |S|\).
+\end{lemma}
+\begin{proof}
+We first prove the lower bound.  Fix \(s\in S\), and put \(a=p(s)\).  The
+definition \(\noderef{FiniteProbabilityLaw}\) gives \(0\leq a\).  It also
+gives
+\[
+  1=\sum_{t\in S}p(t)=p(s)+\sum_{t\ne s}p(t).
+\]
+Every term in the second sum is nonnegative by the same
+\(\noderef{FiniteProbabilityLaw}\) condition, so
+\(\sum_{t\ne s}p(t)\geq0\), and therefore \(a=p(s)\leq1\).  Thus
+\(a\in[0,1]\).  For such a real number the elementary inequality
+\(-a\log a\geq0\) holds; at \(a=0\) this is interpreted using the
+\(0\log0=0\) convention recorded in \(\noderef{FiniteEntropy}\).  Hence
+each entropy summand is nonnegative.  Summing these nonnegative summands over
+the finite set \(S\), and using the equivalent full-sum convention in
+\(\noderef{FiniteEntropy}\), gives \(0\leq\Ent(p)\).
+
+For the upper bound, let \(U_S\) be the uniform law from
+\(\noderef{UniformProbabilityLaw}\).  Before applying relative entropy
+nonnegativity to \(\DKL{p}{U_S}\), we verify the required absolute
+continuity \(p\ll U_S\).  By \(\noderef{AbsolutelyContinuous}\), this means
+that whenever \(U_S(s)=0\), one has \(p(s)=0\).  Since \(S\) is nonempty and
+finite, \(|S|>0\), so \(|S|^{-1}>0\).  The formula in
+\(\noderef{UniformProbabilityLaw}\) says \(U_S(s)=|S|^{-1}\) for every
+\(s\).  Therefore \(U_S(s)>0\) for every \(s\), and the premise
+\(U_S(s)=0\) is impossible.  The null-mass implication holds vacuously, so
+\(p\ll U_S\).
+
+Now \(\noderef{EntropyRelativeUniform}\) gives
+\[
+  \Ent(p)=\log |S|-\DKL{p}{U_S}.
+\]
+Applying \(\noderef{RelativeEntropyNonnegative}\) to the just-verified
+relation \(p\ll U_S\) gives \(\DKL{p}{U_S}\geq0\).  Subtracting a
+nonnegative number from \(\log |S|\) gives
+\[
+  \Ent(p)\leq\log |S|.
+\]
+
+It remains to identify equality in the upper bound.  If
+\(\Ent(p)=\log |S|\), then the displayed identity gives
+\(\DKL{p}{U_S}=0\).  The equality clause of
+\(\noderef{RelativeEntropyNonnegative}\), again applied using
+\(p\ll U_S\), says that this happens exactly when \(p=U_S\), meaning
+\[
+  p(s)=U_S(s)
+\]
+for every \(s\in S\).  By \(\noderef{UniformProbabilityLaw}\), this is the
+same as \(p(s)=|S|^{-1}\) for every \(s\).  Conversely, if
+\(p(s)=|S|^{-1}\) for every \(s\), then \(p=U_S\) by
+\(\noderef{UniformProbabilityLaw}\).  The equality clause of
+\(\noderef{RelativeEntropyNonnegative}\) gives \(\DKL{p}{U_S}=0\), and the
+identity from \(\noderef{EntropyRelativeUniform}\) then gives
+\(\Ent(p)=\log |S|\).  Thus equality in the upper bound holds if and only if
+\(p\) is uniform.  In particular, for the uniform law itself the entropy is
+\(\log |S|\).
+\end{proof}

@@ -1,0 +1,26 @@
+\begin{lemma}
+If \(q\ll p\) are finite laws on \(S\) and \(f\colon S\to T\), then the
+pushforward laws satisfy
+\[
+  f_*q\ll f_*p.
+\]
+\end{lemma}
+\begin{proof}
+Fix \(t\in T\) and suppose \((f_*p)(t)=0\).  By
+\(\noderef{FinitePushforward}\), this mass is the fiber sum
+\[
+  (f_*p)(t)=\sum_{s:f(s)=t} p(s).
+\]
+For every point \(s\) in this fiber, \(\noderef{FiniteProbabilityLaw}\) gives
+\(p(s)\ge 0\).  Thus the displayed finite sum is a finite sum of nonnegative
+real numbers, and it is equal to zero.  A finite sum of nonnegative real
+numbers can vanish only if every summand vanishes: otherwise one positive
+summand, together with nonnegativity of all the remaining summands, would make
+the whole sum positive.  Hence \(p(s)=0\) for every \(s\) with \(f(s)=t\).
+Since \(q\ll p\), \(\noderef{AbsolutelyContinuous}\) gives \(q(s)=0\) for
+each such \(s\).  Applying \(\noderef{FinitePushforward}\) again,
+\[
+  (f_*q)(t)=\sum_{s:f(s)=t} q(s)=0,
+\]
+because every summand in that fiber is zero.  Hence \(f_*q\ll f_*p\).
+\end{proof}

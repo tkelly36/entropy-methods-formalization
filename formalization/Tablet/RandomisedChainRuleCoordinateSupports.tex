@@ -1,0 +1,174 @@
+\begin{lemma}[Randomised chain rule for coordinate supports]
+Let \(A\) and \(I\) be finite sets, let
+\(\varnothing\ne\mathcal X\subseteq A^I\), and for an ordering \(\prec\) of
+\(I\) and \(x\in\mathcal X\) put
+\[
+  A_i^{\prec,x}
+    =\{y_i:y\in\mathcal X\text{ and }y_j=x_j\text{ for every }j\prec i\}.
+\]
+Let \(q\) be any finite probability law on a finite set \(\Omega\), and let
+each \(\omega\in\Omega\) determine an ordering \(\prec_\omega\) of \(I\).
+Let \(U_{\mathcal X}\) be the uniform law on \(\mathcal X\).  If
+\(\omega\sim q\) and \(x\sim U_{\mathcal X}\) are sampled independently, then
+\[
+  \log|\mathcal X|
+    \leq
+    \sum_{\omega\in\Omega}q(\omega)
+      \sum_{x\in\mathcal X}U_{\mathcal X}(x)
+        \sum_{i\in I}\log|A_i^{\prec_\omega,x}|.
+\]
+\end{lemma}
+\begin{proof}
+The definition of \(U_{\mathcal X}\) is supplied by
+\(\noderef{UniformProbabilityLaw}\), and the independent joint law of
+\(\omega\) and \(x\) is the product weighting described by
+\(\noderef{FinitePiProductLaw}\).
+
+First pass from the uniform law on the subtype \(\mathcal X\) to a law on the
+ambient coordinate space \(A^I\).  Let
+\[
+  \iota\colon \mathcal X\longrightarrow A^I
+\]
+be the inclusion map, and let \(p=\iota_*U_{\mathcal X}\).  By
+\(\noderef{FinitePushforward}\),
+\[
+  p(z)=\sum_{x\in\mathcal X:\iota(x)=z}U_{\mathcal X}(x).
+\]
+Thus \(p(z)=U_{\mathcal X}(z)\) when \(z\in\mathcal X\), after identifying
+\(z\) with the corresponding subtype element, and \(p(z)=0\) when
+\(z\notin\mathcal X\).  Choose any \(x_0\in\mathcal X\), which exists by the
+hypothesis \(\mathcal X\ne\varnothing\), and define
+\[
+  r(z)=
+  \begin{cases}
+  z,&z\in\mathcal X,\\
+  x_0,&z\notin\mathcal X .
+  \end{cases}
+\]
+Then \(r(\iota(x))=x\) for every \(x\in\mathcal X\).  Since all \(p\)-mass is
+on \(\iota(\mathcal X)\), the equality clause of
+\(\noderef{EntropyDeterministicMap}\) applies to the deterministic map
+\(\iota\) and its almost-sure inverse \(r\), giving
+\[
+  \Ent(p)=\Ent(U_{\mathcal X}).
+\]
+The law \(U_{\mathcal X}\) is uniform on the nonempty finite type
+\(\mathcal X\), so \(\noderef{EntropyRangeBound}\) and
+\(\noderef{UniformProbabilityLaw}\) give
+\[
+  \Ent(p)=\Ent(U_{\mathcal X})=\log|\mathcal X|.
+\]
+
+Fix \(\omega\in\Omega\), and write its ordering as \(\prec_\omega\).  Apply
+the finite chain rule \(\noderef{EntropyChainRule}\) to the coordinate vector
+with law \(p\), revealed in the order \(\prec_\omega\).  Its left side is the
+ambient entropy \(\Ent(p)=\log|\mathcal X|\), just computed, and the
+\(i\)-th summand is the conditional entropy of the \(i\)-th coordinate given
+the tuple of earlier coordinates.  In the notation of
+\(\noderef{EntropyChainRule}\), this conditional entropy is taken in the
+pushed-forward pair law
+\[
+  z\longmapsto
+    \bigl(z_i,(z_j)_{j\prec_\omega i}\bigr),
+\]
+with the null-fiber convention of \(\noderef{FiniteConditionalEntropy}\).
+
+Now fix the same \(\omega\), a coordinate \(i\in I\), and a prefix value
+\(u=(u_j)_{j\prec_\omega i}\).  The \(u\)-fiber consists of the points
+\[
+  F_u=\{z\in A^I:z_j=u_j\text{ for every }j\prec_\omega i\}.
+\]
+Its probability under \(p\) is, by \(\noderef{FinitePushforward}\), the sum
+of \(U_{\mathcal X}(x)\) over those \(x\in\mathcal X\) whose earlier
+coordinates equal \(u\).  If this prefix probability is \(0\), then
+\(\noderef{FiniteConditionalEntropy}\) and
+\(\noderef{FiniteConditionalMass}\) make the corresponding conditional
+entropy contribution equal to \(0\), so it contributes nothing to the sum.
+
+Assume instead that the prefix probability is positive.  Then some
+\(x\in\mathcal X\) lies in that prefix fiber, because the prefix mass is a sum
+of the nonnegative masses from \(\noderef{FiniteProbabilityLaw}\) and
+\(\noderef{UniformProbabilityLaw}\).  For any such representative \(x\), the
+set \(A_i^{\prec_\omega,x}\) is nonempty: it contains \(x_i\), using
+\(y=x\) in its definition.  Moreover \(A_i^{\prec_\omega,x}\) depends only
+on the earlier coordinates of \(x\).  Indeed, if \(x,x'\in\mathcal X\) have
+the same earlier coordinates, then the defining condition
+\[
+  y_j=x_j\quad(j\prec_\omega i)
+\]
+is identical to the condition \(y_j=x'_j\) for all \(j\prec_\omega i\), and
+therefore
+\[
+  A_i^{\prec_\omega,x}=A_i^{\prec_\omega,x'}.
+\]
+Thus the finite set attached to this prefix fiber is well-defined, no matter
+which \(x\) in the fiber is chosen.
+
+The conditional support of the \(i\)-th coordinate on the positive prefix
+fiber is contained in this set.  To see this, let \(a\in A\) have positive
+conditional mass in the \(u\)-fiber.  By the conditional-mass formula in
+\(\noderef{FiniteConditionalMass}\), the numerator in the joint atom
+\((a,u)\) is positive.  Expanding that joint atom with
+\(\noderef{FinitePushforward}\), there is a point \(z\in A^I\) with
+\(z_i=a\), \(z_j=u_j\) for every \(j\prec_\omega i\), and \(p(z)>0\).  The
+formula for the ambient law \(p=\iota_*U_{\mathcal X}\) then forces
+\(z\in\mathcal X\).  Since the chosen representative \(x\) has
+\(x_j=u_j=z_j\) for every earlier \(j\), the definition of
+\(A_i^{\prec_\omega,x}\) gives \(a=z_i\in A_i^{\prec_\omega,x}\).
+
+Therefore \(\noderef{ConditionalEntropyRangeBound}\) applies to the
+\(i\)-th coordinate conditioned on the prefix value \(u\): its fiber entropy
+is at most \(\log |A_i^{\prec_\omega,x}|\), where \(x\) is any point of
+\(\mathcal X\) in that prefix fiber.  Multiplying by the prefix-fiber
+probability and summing over all prefix fibers gives
+\[
+  \Ent_p(X_i\mid (X_j)_{j\prec_\omega i})
+  \le
+  \sum_u p_{\mathrm{prefix}}(u)\log |A_i^{\prec_\omega,x_u}|,
+\]
+where \(x_u\) is an arbitrary representative of a positive \(u\)-fiber; null
+fibers contribute \(0\).  Replace each prefix probability by its
+\(\noderef{FinitePushforward}\) expansion:
+\[
+  p_{\mathrm{prefix}}(u)
+  =
+  \sum_{x\in\mathcal X:\ x_j=u_j\ (j\prec_\omega i)}
+    U_{\mathcal X}(x).
+\]
+Because \(A_i^{\prec_\omega,x}\) is constant on this prefix fiber, the
+corresponding summand becomes
+\[
+  \sum_{x\in\mathcal X:\ x_j=u_j\ (j\prec_\omega i)}
+    U_{\mathcal X}(x)\log |A_i^{\prec_\omega,x}|.
+\]
+Summing over all prefix values \(u\) partitions the finite set
+\(\mathcal X\) according to its earlier coordinates.  Hence
+\[
+  \Ent_p(X_i\mid (X_j)_{j\prec_\omega i})
+  \le
+  \sum_{x\in\mathcal X}U_{\mathcal X}(x)\log |A_i^{\prec_\omega,x}|.
+\]
+
+Now sum this inequality over all \(i\in I\) and substitute it into the fixed
+ordering chain-rule identity.  This gives, for the fixed \(\omega\),
+\[
+  \log|\mathcal X|
+    \leq
+      \sum_{i\in I}\sum_{x\in\mathcal X}
+        U_{\mathcal X}(x)\log|A_i^{\prec_\omega,x}|.
+\]
+Since the index sets are finite, this is the same as
+\[
+  \log|\mathcal X|
+    \leq
+      \sum_{x\in\mathcal X}U_{\mathcal X}(x)
+        \sum_{i\in I}\log|A_i^{\prec_\omega,x}|.
+\]
+
+Finally multiply this inequality by \(q(\omega)\) and sum over
+\(\omega\in\Omega\).  The weights \(q(\omega)\) are nonnegative and sum to
+one by \(\noderef{FiniteProbabilityLaw}\), so the left side remains
+\(\log|\mathcal X|\).  Independence is exactly the use of the product weights
+\(q(\omega)U_{\mathcal X}(x)\) on the right, which gives the stated nested
+finite expectation.
+\end{proof}

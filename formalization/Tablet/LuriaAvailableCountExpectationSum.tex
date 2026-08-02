@@ -1,0 +1,57 @@
+\begin{lemma}[Expected available count as a sum of edge probabilities]
+Fix a \(k\)-uniform, \(d\)-regular finite hypergraph \(H=(V,E)\), a perfect
+matching \(X\), the available-edge data of
+\(\noderef{LuriaAvailableEdges}\), and the priority experiment of
+\(\noderef{LuriaPriorityExperiment}\).  For every vertex \(v\) and every
+real \(t\) for which the first-in-\(X_v\) event has positive conditional
+probability given \(\alpha_v=t\),
+\[
+  \Expect{N_v\mid X,\alpha_v=t,\ v\text{ first in }X_v}
+  =
+  \sum_{\substack{f\in E\\ v\in f}}
+    \Pr\!\left(
+      f\text{ is available for }v
+      \mid X,\alpha_v=t,\ v\text{ first in }X_v
+    \right).
+\]
+Equivalently, the named conditional expected available count in the
+priority experiment is the finite sum, over the edges of \(H\) containing
+\(v\), of the named conditional edge-availability probabilities under this
+positive-mass hypothesis.
+\end{lemma}
+\begin{proof}
+Fix \(v\) and \(t\), and assume
+\[
+  \Pr(v\text{ first in }X_v\mid\alpha_v=t)>0 .
+\]
+By \(\noderef{LuriaAvailableEdges}\), on the first-in-\(X_v\) event the
+available count \(N_v\) is the cardinality of the finite set of available
+edges for \(v\).  The same definition says that an edge can be in this
+available set only if it is an edge of \(H\) and contains \(v\).  Hence, on
+the conditioning event \(\alpha_v=t\) and \(v\) first in \(X_v\), the
+random variable \(N_v\) is the finite sum of the indicators
+\[
+  {\bf 1}_{\{f\text{ is available for }v\}}
+\]
+as \(f\) ranges over the finite set of edges of \(H\) that contain \(v\).
+
+The structure \(\noderef{LuriaPriorityExperiment}\) defines
+\[
+  \Expect{N_v\mid X,\alpha_v=t,\ v\text{ first in }X_v}
+\]
+to be the conditional expectation, after imposing those two conditions, of
+the available-count random variable from \(\noderef{LuriaAvailableEdges}\).
+It also defines the edge-availability probability of \(f\) to be the
+conditional probability, under the same two conditions, of the event that
+\(f\) belongs to the available-edge set for \(v\).
+
+Apply the positive-mass firstness-conditioned finite indicator-sum principle
+from \(\noderef{LuriaPriorityExperiment}\) to the displayed finite sum of
+indicators.  Its positive-mass premise is exactly the assumption above, and
+its finite-comparison premise is supplied by the same priority-experiment
+definition for every edge-availability event.  The conditional expectation
+of the indicator of the event ``\(f\) is available for \(v\)'' is exactly
+the corresponding conditional probability by the probability-as-indicator
+field in \(\noderef{LuriaPriorityExperiment}\).  Summing these equalities
+over all edges \(f\in E\) with \(v\in f\) gives the claimed identity.
+\end{proof}

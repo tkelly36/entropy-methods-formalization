@@ -1,0 +1,34 @@
+\begin{lemma}
+For \(p\in[0,1]\), the entropy of the Bernoulli law is the binary entropy:
+\[
+  \Ent(\operatorname{Ber}(p))=h(p)
+  =-p\log p-(1-p)\log(1-p),
+\]
+with the endpoint convention \(0\log0=0\).
+\end{lemma}
+\begin{proof}
+By \(\noderef{BernoulliLaw}\), the two masses of \(\operatorname{Ber}(p)\)
+are \(p\) and \(1-p\).  Since \(0\leq p\leq1\), both masses are
+nonnegative and their sum is \(1\).  Applying the finite entropy definition
+\(\noderef{FiniteEntropy}\), the entropy is the sum of the two contributions
+\[
+  \Ent(\operatorname{Ber}(p))
+  =
+  \begin{cases}
+    0, & p=0,\\
+    -p\log p, & p\neq0
+  \end{cases}
+  +
+  \begin{cases}
+    0, & 1-p=0,\\
+    -(1-p)\log(1-p), & 1-p\neq0.
+  \end{cases}
+\]
+If \(p=0\), the first contribution is \(0\) and the displayed analytic
+formula has the same value because the term \(-p\log p\) vanishes.  If
+\(p=1\), the second contribution is \(0\) and the analytic formula again has
+the same value because the term \(-(1-p)\log(1-p)\) vanishes.  In all other
+cases both masses are nonzero, so the two displayed cases reduce directly to
+\(-p\log p-(1-p)\log(1-p)\).  This is exactly \(h(p)\) by
+\(\noderef{BinaryEntropy}\).
+\end{proof}

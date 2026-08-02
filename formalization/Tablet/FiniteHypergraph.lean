@@ -1,0 +1,6 @@
+import Tablet.Preamble
+
+-- [TABLET NODE: FiniteHypergraph]
+structure FiniteHypergraph (V : Type*) [Fintype V] [DecidableEq V] where
+-- BODY
+  edges : Finset (Finset V)

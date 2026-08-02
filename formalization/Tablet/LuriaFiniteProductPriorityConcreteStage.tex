@@ -1,0 +1,40 @@
+\begin{definition}
+Let \(V\) be a finite set and let \(m:V\to 2^V\) be the finite family of
+sets whose priorities are used for firstness.  A concrete Luria product
+priority stage for \(m\) consists of one finite product cube support package
+\(C\), two total firstness-conditioned operators
+\[
+  P^{\mathrm{first}}_{v,t}(B)
+  \quad\text{and}\quad
+  E^{\mathrm{first}}_{v,t}(G),
+\]
+and explicit support data tying these operators to the same cube \(C\).
+
+The stage includes the firstness event
+\[
+  F_{v,t}=\{\omega:\alpha_u(\omega)<t
+      \text{ for every }u\in m(v)\text{ with }u\ne v\},
+\]
+as an event of the finite-comparison algebra of \(C\).  It states that
+firstness-conditioned probabilities of finite-comparison events are
+expectations of their indicators, that the normalized restriction identity
+\[
+  E_{v,t}({\bf 1}_{F_{v,t}}G)
+    =P_{v,t}(F_{v,t})E^{\mathrm{first}}_{v,t}(G)
+\]
+holds for every bounded finite-comparison function \(G\), and that both the
+ordinary and firstness-conditioned lower-tail probabilities use the total
+outside-fiber convention \(0\) when \(t<0\) or \(1<t\).  It also states that
+the firstness-conditioned expectation operator is linear on every finite
+linear combination of indicators of finite-comparison events.
+
+Finally, the stage contains a non-opaque normal-form certificate for the
+finite-comparison predicate of \(C\): whenever
+\(G:\Omega\to\mathbb R\) satisfies \(C.\mathrm{boundedFiniteComparison}(G)\),
+there are a finite index set \(I\), real coefficients \(a_i\), and
+finite-comparison events \(B_i\) such that
+\[
+  G(\omega)=\sum_{i\in I} a_i{\bf 1}_{B_i}(\omega)
+  \qquad\text{for every }\omega\in\Omega.
+\]
+\end{definition}

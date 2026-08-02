@@ -1,0 +1,62 @@
+\begin{theorem}[Luria]
+Fix an integer \(k\geq2\).  For every \(m\in\mathbb N\), let \(H_m\) be a
+\(k\)-uniform, \(d_m\)-regular finite hypergraph on \(n_m\geq1\) vertices,
+and put \(\Delta_m=\Delta_2(H_m)\).  Suppose
+\[
+  d_m\longrightarrow\infty
+  \qquad\text{and}\qquad
+  \frac{\Delta_m}{d_m}\longrightarrow0.
+\]
+Then, for every real \(\varepsilon>0\), for all sufficiently large \(m\),
+\[
+  M(H_m)
+    \leq
+    \exp\!\left(
+      \frac{n_m}{k}
+      \bigl(\log d_m-(k-1)+\varepsilon\bigr)
+    \right).
+\]
+All natural numbers in this formula are coerced to real numbers.
+\end{theorem}
+\begin{proof}
+Fix \(\varepsilon>0\).  By the Luria integral limit
+\(\noderef{LuriaIntegralLimit}\), there is \(m_0\) such that for every
+\(m\geq m_0\),
+\[
+  k\int_0^1 t^{k-1}
+    \log\!\left(1+d_m t^{k(k-1)}+\binom{k}{2}\Delta_m\right)\,dt
+    -\log d_m
+  \leq -(k-1)+\varepsilon .
+\]
+Equivalently, for every \(m\ge m_0\),
+\[
+  \int_0^1 t^{k-1}
+    \log\!\left(1+d_m t^{k(k-1)}+\binom{k}{2}\Delta_m\right)\,dt
+  \leq
+  \frac1k\bigl(\log d_m-(k-1)+\varepsilon\bigr).
+\]
+
+Now fix \(m\ge m_0\).  If \(M(H_m)=0\), then the desired inequality is
+immediate because the right-hand side is positive.  Otherwise
+\(M(H_m)>0\), and the entropy integral bound
+\(\noderef{LuriaEntropyIntegralBound}\), applied using
+\(\noderef{HypergraphKUniform}\), \(\noderef{HypergraphDRegular}\),
+\(\noderef{HypergraphMaxCodegree}\), and
+\(\noderef{HypergraphPerfectMatchingCount}\), gives
+\[
+  \log M(H_m)
+  \leq
+  n_m\int_0^1 t^{k-1}
+    \log\!\left(1+d_m t^{k(k-1)}+\binom{k}{2}\Delta_m\right)\,dt .
+\]
+Combining this with the preceding integral estimate yields
+\[
+  \log M(H_m)
+  \leq
+  \frac{n_m}{k}\bigl(\log d_m-(k-1)+\varepsilon\bigr).
+\]
+Exponentiating both sides, using monotonicity of the exponential, gives the
+claimed bound for \(M(H_m)\).  Since the choice of \(m_0\) depended only on
+\(\varepsilon\), this is exactly the quantified eventual-\(\varepsilon\)
+conclusion.
+\end{proof}
