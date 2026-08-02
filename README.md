@@ -28,6 +28,8 @@ is its public mirror.
 - `formalization/` contains the completed, buildable Lean/Trellis artifact;
   its `legacy-bregman-entropy/` subdirectory preserves the stopped,
   superseded tablet as an explicitly non-buildable migration reference.
+- `library/` republishes the checked declarations under the collision-free
+  `EntropyMethodsFormalization` namespace for pinned downstream imports.
 - `docs/` contains the static completed-run formalization viewer.
 - `PROJECT_BRIEF.md` fixes the target registry and exact asymptotic interface.
 - `TRELLIS_HUMAN_INPUT.md` records the formalization hierarchy and soundness

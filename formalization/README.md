@@ -14,7 +14,9 @@ lake build Tablet
 Lean and natural-language TeX files. The correspondence, faithfulness,
 soundness, substantiveness, deviation, and approved-axiom reports record the
 release checks. The public viewer in `../docs/` also includes per-target axiom
-output and links back to these sources.
+output and links back to these sources. Downstream projects should use the
+collision-free package in `../library/`, which republishes these declarations
+under `EntropyMethodsFormalization`.
 
 `legacy-bregman-entropy/` preserves the superseded Bregman-only tablet as an
 advisory migration reference. It is deliberately outside the active tablet

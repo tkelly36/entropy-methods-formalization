@@ -11,6 +11,8 @@ paper/*.synctex.gz
 # Lean build products
 formalization/.lake/
 formalization/lake-packages/
+library/.lake/
+library/lake-packages/
 
 # Local system files
 .DS_Store
